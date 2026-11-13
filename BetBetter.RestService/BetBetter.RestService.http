@@ -1,0 +1,6 @@
+@BetBetter.RestService_HostAddress = http://localhost:5167
+
+GET {{BetBetter.RestService_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
