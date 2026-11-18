@@ -1,3 +1,6 @@
 <Solution>
-  <Project Path="BetBetter/BetBetter.csproj" />
+  <Project Path="BetBetter.DataAccess.Test/BetBetter.DataAccess.Test.csproj" Id="bc5568d4-28e5-49d6-bbc0-def4f3541341" />
+  <Project Path="BetBetter.DataAccess/BetBetter.DataAccess.csproj" Id="762ba8eb-4256-46c4-8d69-2b5544d7cb12" />
+  <Project Path="BetBetter.RestService/BetBetter.RestService.csproj" Id="36b7f753-ea24-4110-a026-a90c6f4458e2" />
+  <Project Path="BetBetter/BetBetter.MVC.csproj" />
 </Solution>
