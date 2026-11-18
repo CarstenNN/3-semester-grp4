@@ -1,9 +1,0 @@
-{
-
-  "ConnectionStrings": {
-
-    "GameBuddyConnection": "Server=; Database=; User Id=; Password=; TrustServerCertificate=True"
-
-  }
-
-} 
