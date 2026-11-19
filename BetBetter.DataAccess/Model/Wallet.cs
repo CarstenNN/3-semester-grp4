@@ -4,7 +4,7 @@ using System.Text;
 
 namespace BetBetter.DataAccess.Model
 {
-    internal class Wallet
+    public class Wallet
     {
         public decimal Balance { get; set; }
         public decimal deposit { get; set; }
