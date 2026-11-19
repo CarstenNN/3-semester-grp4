@@ -10,5 +10,7 @@ namespace BetBetter.DataAccess.DatabaseAccess
         IEnumerable<Account>? GetAccountAll();
         Account? GetAccountById(int targetId);
 
+        Account? GetAccountByEmail(string targetEmail);
+        
     }
 }
