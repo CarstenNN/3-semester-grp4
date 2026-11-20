@@ -10,8 +10,8 @@ namespace BetBetter.DataAccess.Test
 {
     public class TestBetBetterAccess
     {
-        private IConfiguration _inConfig;
-        private AccountAccess _accountAccess;
+        private readonly IConfiguration _inConfig;
+        private readonly AccountAccess _accountAccess;
 
         public TestBetBetterAccess()
         {
@@ -20,7 +20,7 @@ namespace BetBetter.DataAccess.Test
         }
 
         [Fact]
-        public void TryConnectTest()
+        public void TryConnect_Test()
         {
             //Arrange
             TryConnect try1 = new();
@@ -35,14 +35,14 @@ namespace BetBetter.DataAccess.Test
         }
 
         [Fact]
-        public void GetAccountAllTest()
+        public void GetAccountAll_Test()
         {
             //Arrange
             bool anyAccounts = false;
 
             //Act
             IEnumerable<Account>? foundAccounts = _accountAccess.GetAccountAll();
-            if (foundAccounts is not null && foundAccounts.Count() > 0)
+            if (foundAccounts is not null && foundAccounts.Any())
             {
                 anyAccounts = true;
             }
@@ -52,7 +52,7 @@ namespace BetBetter.DataAccess.Test
         }
 
         [Fact]
-        public void GetAccountByIdTest_1Firstname()
+        public void GetAccountById1_Test_Firstname()
         {
             //Arrange
             int targetId = 1;
@@ -65,7 +65,7 @@ namespace BetBetter.DataAccess.Test
             Assert.Equal("Mikkel", foundAccount.Firstname);
         }
         [Fact]
-        public void GetAccountByIdTest_2Lastname()
+        public void GetAccountById2_Test_Lastname()
         {
             //Arrange
             int targetId = 2;

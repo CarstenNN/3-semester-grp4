@@ -1,0 +1,84 @@
+--DROP TABLE [Transaction];
+--DROP TABLE Bet;
+--DROP TABLE [Match];
+--DROP TABLE TeamLeague;
+--DROP TABLE Account;
+--DROP TABLE Team;
+--DROP TABLE League;
+
+create table League(
+id int IDENTITY(1,1),
+leaguename varchar(20) not null,
+season varchar(10) not null
+
+CONSTRAINT LeagueId PRIMARY KEY (id)
+);
+
+create table Team(
+id int IDENTITY(1,1),
+teamname varchar(20) not null,
+country varchar(20) not null
+
+CONSTRAINT TeamId PRIMARY KEY (id)
+);
+
+create table TeamLeague(
+teamId int not null,
+leagueId int not null,
+
+CONSTRAINT TeamLeagueId PRIMARY KEY (teamId, leagueId),
+CONSTRAINT FK_TeamLeague_Team FOREIGN KEY (teamId) REFERENCES Team(id),
+CONSTRAINT FK_TeamLeague_League FOREIGN KEY (leagueId) REFERENCES League(id)
+);
+
+create table [Match](
+id int IDENTITY(1,1),
+team1Id int not null,
+team2Id int not null,
+kickoff DateTime not null,
+odds1 decimal(4,2) not null,
+oddsx decimal(4,2) not null,
+odds2 decimal(4,2) not null,
+finalresult varchar(10) DEFAULT ('0-0')
+
+CONSTRAINT MatchId PRIMARY KEY (id),
+
+CONSTRAINT FK_Match_Team1 FOREIGN KEY (team1Id) REFERENCES Team(id),
+CONSTRAINT FK_Match_Team2 FOREIGN KEY (team2Id) REFERENCES Team(id)
+);
+
+create table Account (
+id int IDENTITY(1,1) not null,
+firstname varchar(20) not null,
+lastname varchar(20) not null,
+email varchar(64) not null,
+phone int not null,
+dateofbirth date not null,
+[role] varchar(5) not null,
+balance decimal(8,2) not null,
+
+CONSTRAINT AccountId PRIMARY KEY (id)
+);
+
+create table Bet (
+id int IDENTITY(1,1) not null,
+accountId int not null,
+matchId int not null,
+amount decimal(8,2) not null,
+OddsAtPlacement decimal(4,2) not null,
+
+CONSTRAINT BetId PRIMARY KEY (id),
+
+CONSTRAINT FK_AccountId FOREIGN KEY (accountId) REFERENCES Account(id),
+CONSTRAINT FK_MatchId FOREIGN KEY (matchId) REFERENCES [Match](id)
+);
+
+create table [Transaction] (
+id int IDENTITY(1,1),
+accountId int not null,
+amount decimal(18, 2) not null,
+[date] datetime DEFAULT SYSDATETIME(),
+
+CONSTRAINT TransactionId PRIMARY KEY (id),
+CONSTRAINT FK_AccountTransactionId FOREIGN KEY (AccountId) REFERENCES Account(id)
+);
