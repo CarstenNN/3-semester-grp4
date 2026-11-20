@@ -1,6 +1,6 @@
 ﻿namespace BetBetter.MVC.Controllers
 {
-    public interface AccountControllerIF
+    public interface IAccountController
     {
         /*
          * Interface for Account related controller operations
