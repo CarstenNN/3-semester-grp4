@@ -49,8 +49,8 @@ namespace BetBetter.DataAccess.DatabaseAccess
             using (SqlCommand readCommand = new(queryString, con))
             {
                 //Prepare SQL
-                SqlParameter idParameter = new("@email", targetEmail);
-                readCommand.Parameters.Add(idParameter);
+                SqlParameter emailParameter = new("@email", targetEmail);
+                readCommand.Parameters.Add(emailParameter);
 
                 con.Open();
 

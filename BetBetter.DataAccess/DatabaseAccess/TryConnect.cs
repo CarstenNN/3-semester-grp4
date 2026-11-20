@@ -9,7 +9,7 @@ namespace BetBetter.DataAccess.DatabaseAccess
     public class TryConnect
     {
         private SqlConnection? conn;
-        public List<ConnectionState>? TryConnection(string connectionString)
+        public List<ConnectionState>? TryConnection(string? connectionString)
         {
 
             List<ConnectionState>? connStates = null;
