@@ -62,7 +62,7 @@ namespace BetBetter.RestService.Controllers
                 }
                 else
                 {
-                    foundReturn = new StatusCodeResult(500); // Internal server error
+                    foundReturn = NotFound();
                 }
             }
             return foundReturn;

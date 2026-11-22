@@ -8,7 +8,7 @@ namespace BetBetter.RestService.BusinessLogic
     {
         private readonly IAccountAccess _accountAccess;
 
-        AccountLogic(IAccountAccess inAccountAccess)
+        public AccountLogic(IAccountAccess inAccountAccess)
         {
             _accountAccess = inAccountAccess;
         }
@@ -28,10 +28,7 @@ namespace BetBetter.RestService.BusinessLogic
             bool withId = true;
             try
             {
-                if (foundAccounts is not null && foundAccounts.Any())
-                {
-                    foundAccounts = ModelConvert.AccountDTOConvert.GetAccountDTOCollection(_accountAccess.GetAccountAll(), withId);
-                }
+                foundAccounts = ModelConvert.AccountDTOConvert.GetAccountDTOCollection(_accountAccess.GetAccountAll(), withId);
             }
             catch
             {
@@ -58,7 +55,6 @@ namespace BetBetter.RestService.BusinessLogic
                     {
                         foundAccountDTO = ModelConvert.AccountDTOConvert.GetAccountDTO(foundAccount, withId);
                     }
-                    foundAccountDTO = new AccountDTO();
                 }
             }
             catch
