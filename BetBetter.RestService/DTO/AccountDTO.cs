@@ -1,0 +1,40 @@
+﻿namespace BetBetter.RestService.DTO
+{
+    public class AccountDTO
+    {
+        public int Id { get; set; }
+        public string Firstname { get; set; }
+        public string Lastname { get; set; }
+        public string Email { get; set; }
+        public int Phone { get; set; }
+        public DateOnly DateOfBirth { get; set; }
+        public string Role { get; set; }
+        public double Balance { get; set; }
+
+        public AccountDTO(int inId, string inFirstname, string inLastname, string inEmail, int inPhone, DateOnly inDateOfBirth, string inRole, double inBalance)
+        {
+            Id = inId;
+            Firstname = inFirstname;
+            Lastname = inLastname;
+            Email = inEmail;
+            Phone = inPhone;
+            DateOfBirth = inDateOfBirth;
+            Role = inRole;
+            Balance = inBalance;
+        }
+
+        public AccountDTO() { }
+
+        public AccountDTO(string firstname, string lastname, string email, int phone, DateOnly dateOfBirth, string role, double balance)
+        {
+            Firstname = firstname;
+            Lastname = lastname;
+            Email = email;
+            Phone = phone;
+            DateOfBirth = dateOfBirth;
+            Role = role;
+            Balance = balance;
+        }
+    }
+}
+

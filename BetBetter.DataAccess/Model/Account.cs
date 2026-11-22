@@ -6,6 +6,7 @@ namespace BetBetter.DataAccess.Model
 {
     public class Account
     {
+        public int Id { get; set; }
         public string Firstname { get; set; }
         public string Lastname { get; set; }
         public string Email { get; set; }
@@ -14,8 +15,9 @@ namespace BetBetter.DataAccess.Model
         public string Role { get; set; }
         public double Balance { get; set; }
 
-        public Account(string inFirstname, string inLastname, string inEmail, int inPhone, DateOnly inDateOfBirth, string inRole, double inBalance)
+        public Account(int inId, string inFirstname, string inLastname, string inEmail, int inPhone, DateOnly inDateOfBirth, string inRole, double inBalance)
         {
+            Id = inId;
             Firstname = inFirstname;
             Lastname = inLastname;
             Email = inEmail;
