@@ -101,7 +101,7 @@ namespace BetBetter.DataAccess.DatabaseAccess
             int tempPhone;
             DateOnly tempDateOfBirth;
             string tempRole;
-            double tempBalance;
+            decimal tempBalance;
 
             // Fetch values
             tempFirstname = accountReader.GetString(accountReader.GetOrdinal("firstname"));
@@ -110,7 +110,7 @@ namespace BetBetter.DataAccess.DatabaseAccess
             tempPhone = accountReader.GetInt32(accountReader.GetOrdinal("phone"));
             tempDateOfBirth = DateOnly.FromDateTime(accountReader.GetDateTime(accountReader.GetOrdinal("dateOfBirth")));
             tempRole = accountReader.GetString(accountReader.GetOrdinal("role"));
-            tempBalance = (double)accountReader.GetDecimal(accountReader.GetOrdinal("balance"));
+            tempBalance = accountReader.GetDecimal(accountReader.GetOrdinal("balance"));
 
             // Create object
             foundAccount = new(tempFirstname, tempLastname, tempEmail, tempPhone, tempDateOfBirth, tempRole, tempBalance);
