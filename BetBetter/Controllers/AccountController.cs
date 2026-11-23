@@ -1,34 +1,34 @@
-﻿//using System.Data.SqlTypes;
-using Microsoft.Data.SqlClient;
+﻿using BetBetter.DataAccess.DatabaseAccess;
+using BetBetter.DataAccess.Model;
+using Microsoft.Extensions.Configuration;
 
 
 namespace BetBetter.MVC.Controllers;
-namespace BetBetter.DataAccess.DatabaseAccess;
-{
-    public class AccountController
-    {
+
         /*
          * Controller for Account related operations
          */
-        private AccountDB _accountDB;
+    public class AccountController : IAccountController
+    {
 
+        private readonly AccountAccess _accountAccess;
 
-
-        /*
+         /*
          * Constructor for the Account Controller
          */
-        public AccountCtrl() 
+        public AccountController(IConfiguration configuration) 
         {
-            try
-            {
-                _accountDB = new AccountDB();
-            }
-            catch (SqlException);
-            {
-                throw;
-            }
+            _accountAccess = new AccountAccess(configuration);
 
         }
 
+        public Account? GetAccountById(int id)
+        {
+            return _accountAccess.GetAccountById(id);
+        }
+
+        public Account? GetAccountByEmail(string email)
+        {
+            return _accountAccess.GetAccountByEmail(email);
+        }
     }
-}

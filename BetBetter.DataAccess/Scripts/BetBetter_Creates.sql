@@ -66,6 +66,7 @@ accountId int not null,
 matchId int not null,
 amount decimal(8,2) not null,
 OddsAtPlacement decimal(4,2) not null,
+selection string(1) not null,
 
 CONSTRAINT BetId PRIMARY KEY (id),
 

@@ -42,7 +42,7 @@ namespace BetBetter.DataAccess.DatabaseAccess
         public Account? GetAccountByEmail(string targetEmail)
         {
 
-            Account foundAccount;
+            Account? foundAccount = null;
 
             string queryString = "Select * from Account where email = @email";
             using (SqlConnection con = new(_connectionString))
@@ -56,7 +56,6 @@ namespace BetBetter.DataAccess.DatabaseAccess
 
                 //Execute read
                 SqlDataReader accountReader = readCommand.ExecuteReader();
-                foundAccount = new Account();
 
                 if (accountReader.Read())
                 {
@@ -68,7 +67,7 @@ namespace BetBetter.DataAccess.DatabaseAccess
 
         public Account? GetAccountById(int targetId)
         {
-            Account foundAccount;
+            Account? foundAccount = null;
 
             string queryString = "Select * from Account where id = @id";
             using (SqlConnection con = new(_connectionString))
@@ -82,7 +81,6 @@ namespace BetBetter.DataAccess.DatabaseAccess
 
                 //Execute read
                 SqlDataReader accountReader = readCommand.ExecuteReader();
-                foundAccount = new Account();
 
                 if (accountReader.Read())
                 {
@@ -101,7 +99,7 @@ namespace BetBetter.DataAccess.DatabaseAccess
             int tempPhone;
             DateOnly tempDateOfBirth;
             string tempRole;
-            double tempBalance;
+            decimal tempBalance;
 
             // Fetch values
             tempFirstname = accountReader.GetString(accountReader.GetOrdinal("firstname"));
@@ -110,7 +108,7 @@ namespace BetBetter.DataAccess.DatabaseAccess
             tempPhone = accountReader.GetInt32(accountReader.GetOrdinal("phone"));
             tempDateOfBirth = DateOnly.FromDateTime(accountReader.GetDateTime(accountReader.GetOrdinal("dateOfBirth")));
             tempRole = accountReader.GetString(accountReader.GetOrdinal("role"));
-            tempBalance = (double)accountReader.GetDecimal(accountReader.GetOrdinal("balance"));
+            tempBalance = (decimal)accountReader.GetDecimal(accountReader.GetOrdinal("balance"));
 
             // Create object
             foundAccount = new(tempFirstname, tempLastname, tempEmail, tempPhone, tempDateOfBirth, tempRole, tempBalance);
