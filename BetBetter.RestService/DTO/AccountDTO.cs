@@ -9,9 +9,9 @@
         public int Phone { get; set; }
         public DateOnly DateOfBirth { get; set; }
         public string Role { get; set; }
-        public double Balance { get; set; }
+        public decimal Balance { get; set; }
 
-        public AccountDTO(int inId, string inFirstname, string inLastname, string inEmail, int inPhone, DateOnly inDateOfBirth, string inRole, double inBalance)
+        public AccountDTO(int inId, string inFirstname, string inLastname, string inEmail, int inPhone, DateOnly inDateOfBirth, string inRole, decimal inBalance)
         {
             Id = inId;
             Firstname = inFirstname;
@@ -25,7 +25,7 @@
 
         public AccountDTO() { }
 
-        public AccountDTO(string firstname, string lastname, string email, int phone, DateOnly dateOfBirth, string role, double balance)
+        public AccountDTO(string firstname, string lastname, string email, int phone, DateOnly dateOfBirth, string role, decimal balance)
         {
             Firstname = firstname;
             Lastname = lastname;
