@@ -13,9 +13,9 @@ namespace BetBetter.DataAccess.Model
         public int Phone { get; set; }
         public DateOnly DateOfBirth { get; set; }
         public string Role { get; set; }
-        public double Balance { get; set; }
+        public decimal Balance { get; set; }
 
-        public Account(int inId, string inFirstname, string inLastname, string inEmail, int inPhone, DateOnly inDateOfBirth, string inRole, double inBalance)
+        public Account(int inId, string inFirstname, string inLastname, string inEmail, int inPhone, DateOnly inDateOfBirth, string inRole, decimal inBalance)
         {
             Id = inId;
             Firstname = inFirstname;

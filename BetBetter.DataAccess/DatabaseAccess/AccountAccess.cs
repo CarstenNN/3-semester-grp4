@@ -94,15 +94,15 @@ namespace BetBetter.DataAccess.DatabaseAccess
 
         private Account GetAccountFromReader(SqlDataReader accountReader)
         {
-            Account foundAccount;
             int tempId;
+            Account foundAccount;
             string tempFirstname;
             string tempLastname;
             string tempEmail;
             int tempPhone;
             DateOnly tempDateOfBirth;
             string tempRole;
-            double tempBalance;
+            decimal tempBalance;
 
             // Fetch values
             tempId = accountReader.GetInt32(accountReader.GetOrdinal("id"));
@@ -112,10 +112,10 @@ namespace BetBetter.DataAccess.DatabaseAccess
             tempPhone = accountReader.GetInt32(accountReader.GetOrdinal("phone"));
             tempDateOfBirth = DateOnly.FromDateTime(accountReader.GetDateTime(accountReader.GetOrdinal("dateOfBirth")));
             tempRole = accountReader.GetString(accountReader.GetOrdinal("role"));
-            tempBalance = (double)accountReader.GetDecimal(accountReader.GetOrdinal("balance"));
+            tempBalance = accountReader.GetDecimal(accountReader.GetOrdinal("balance"));
 
             // Create object
-            foundAccount = new(tempId, tempFirstname, tempLastname, tempEmail, tempPhone, tempDateOfBirth, tempRole, tempBalance);
+            foundAccount = new (tempId, tempFirstname, tempLastname, tempEmail, tempPhone, tempDateOfBirth, tempRole, tempBalance);
 
             return foundAccount;
         }
