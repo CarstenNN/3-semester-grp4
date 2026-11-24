@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using static BetBetter.DataAccess.Model.Transaction;
 
 namespace BetBetter.DataAccess.Model
 {
@@ -27,5 +28,54 @@ namespace BetBetter.DataAccess.Model
             Balance = inBalance;
         }
         public Account() { }
+
+        // En konto kan have mange transaktioner, derfor er der en ICollection af Transaction
+        // Transaktionerne er tilknyttet kontoen via AccountId, som er en foreign key i Transaction klassen
+        // En transaktion skal altid tilhøre en konto
+
+        public ICollection<Transaction> Transactions { get; set; }
+             = new List<Transaction>();
+
+        public void Deposit(decimal amount)
+        {
+
+            if (amount <= 0)
+            {
+                throw new ArgumentNullException("Balance must be higher than 0");
+            }
+
+            Balance = Balance + amount;
+
+            Transactions.Add(new Transaction
+            {
+                AccountId = Id,
+                Amount = amount,
+                Date = DateTime.Now,
+                Type = TransactionType.Deposit
+            });
+        }
+
+        public void Withdraw(decimal amount)
+        {
+            if (amount <= 0)
+            {
+                throw new ArgumentNullException("Amount must be higher than 0");
+            }
+
+            if (Balance < amount)
+            {
+                throw new InvalidOperationException("Insufficient funds in your balance");
+            }
+
+            Balance = Balance - amount;
+
+            Transactions.Add(new Transaction
+            {
+                AccountId = Id,
+                Amount = amount,
+                Date = DateTime.Now,
+                Type = TransactionType.Withdrawal
+            });
+        }
     }
 }
