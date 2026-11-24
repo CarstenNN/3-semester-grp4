@@ -8,12 +8,12 @@ using Microsoft.Extensions.Configuration;
 
 namespace BetBetter.DataAccess.Test
 {
-    public class TestBetBetterAccess
+    public class TestAccountAccess
     {
         private readonly IConfiguration _inConfig;
         private readonly AccountAccess _accountAccess;
 
-        public TestBetBetterAccess()
+        public TestAccountAccess()
         {
             _inConfig = ConfigurationHelper.GetIConfigurationRoot();
             _accountAccess = new(_inConfig);
