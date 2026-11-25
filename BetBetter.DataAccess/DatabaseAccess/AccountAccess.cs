@@ -4,6 +4,7 @@ using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
 using System.Collections.Generic;
 using System.Text;
+using Dapper;
 
 namespace BetBetter.DataAccess.DatabaseAccess
 {
@@ -16,106 +17,33 @@ namespace BetBetter.DataAccess.DatabaseAccess
         {
             _connectionString = inConfig.GetConnectionString("BetBetterConnection");
         }
+
         public IEnumerable<Account>? GetAccountAll()
         {
-            List<Account>? foundAccounts;
-            Account readAccount;
-            //
-            string queryString = "SELECT * FROM Account";
             using (SqlConnection con = new(_connectionString))
-            using (SqlCommand readCommand = new(queryString, con))
             {
-                con.Open();
-                // Execute read
-                SqlDataReader accountReader = readCommand.ExecuteReader();
-                // Collect data
-                foundAccounts = [];
-                while (accountReader.Read())
-                {
-                    readAccount = GetAccountFromReader(accountReader);
-                    foundAccounts.Add(readAccount);
-                }
+                string queryString = "SELECT * FROM Account";
+                return con.Query<Account>(queryString).ToList();
+
             }
-            return foundAccounts;
         }
 
         public Account? GetAccountByEmail(string targetEmail)
         {
-
-            Account? foundAccount = null;
-
-            string queryString = "Select * from Account where email = @email";
             using (SqlConnection con = new(_connectionString))
-            using (SqlCommand readCommand = new(queryString, con))
             {
-                //Prepare SQL
-                SqlParameter emailParameter = new("@email", targetEmail);
-                readCommand.Parameters.Add(emailParameter);
-
-                con.Open();
-
-                //Execute read
-                SqlDataReader accountReader = readCommand.ExecuteReader();
-
-                if (accountReader.Read())
-                {
-                    foundAccount = GetAccountFromReader(accountReader);
-                }
+                string queryString = "Select * from Account where email = @email";
+                return con.Query<Account>(queryString, new { email = targetEmail }).FirstOrDefault();
             }
-            return foundAccount;
         }
 
         public Account? GetAccountById(int targetId)
         {
-            Account? foundAccount = null;
-
-            string queryString = "Select * from Account where id = @id";
             using (SqlConnection con = new(_connectionString))
-            using (SqlCommand readCommand = new(queryString, con))
             {
-                //Prepare SQL
-                SqlParameter idParameter = new("@id", targetId);
-                readCommand.Parameters.Add(idParameter);
-
-                con.Open();
-
-                //Execute read
-                SqlDataReader accountReader = readCommand.ExecuteReader();
-
-                if (accountReader.Read())
-                {
-                    foundAccount = GetAccountFromReader(accountReader);
-                }
+                string queryString = "Select * from Account where id = @id";
+                return con.Query<Account>(queryString, new { id = targetId }).FirstOrDefault();
             }
-            return foundAccount;
-        }
-
-        private Account GetAccountFromReader(SqlDataReader accountReader)
-        {
-            int tempId;
-            Account foundAccount;
-            string tempFirstname;
-            string tempLastname;
-            string tempEmail;
-            int tempPhone;
-            DateOnly tempDateOfBirth;
-            string tempRole;
-            decimal tempBalance;
-
-            // Fetch values
-            tempId = accountReader.GetInt32(accountReader.GetOrdinal("id"));
-            tempFirstname = accountReader.GetString(accountReader.GetOrdinal("firstname"));
-            tempLastname = accountReader.GetString(accountReader.GetOrdinal("lastname"));
-            tempEmail = accountReader.GetString(accountReader.GetOrdinal("email"));
-            tempPhone = accountReader.GetInt32(accountReader.GetOrdinal("phone"));
-            tempDateOfBirth = DateOnly.FromDateTime(accountReader.GetDateTime(accountReader.GetOrdinal("dateOfBirth")));
-            tempRole = accountReader.GetString(accountReader.GetOrdinal("role"));
-            tempBalance = accountReader.GetDecimal(accountReader.GetOrdinal("balance"));
-
-            // Create object
-            foundAccount = new (tempId, tempFirstname, tempLastname, tempEmail, tempPhone, tempDateOfBirth, tempRole, tempBalance);
-
-            return foundAccount;
         }
     }
 }
