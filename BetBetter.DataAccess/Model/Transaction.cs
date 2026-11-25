@@ -20,9 +20,6 @@ namespace BetBetter.DataAccess.Model
         // Foreign key til Account, fortæller hvilken konto transaktionen tilhører
         public int AccountId { get; set; }
 
-        // Account må ikke være null, da en transaktion altid skal tilhøre en konto
-        public Account Account { get; set; } = null!;
-
 
         public enum TransactionType
         {

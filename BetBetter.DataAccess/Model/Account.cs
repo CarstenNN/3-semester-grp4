@@ -15,8 +15,9 @@ namespace BetBetter.DataAccess.Model
         public DateOnly DateOfBirth { get; set; }
         public string Role { get; set; }
         public decimal Balance { get; set; }
+        public int? BettingGroupId { get; set; } // Nullable, da en konto ikke nødvendigvis skal være tilknyttet en bettinggruppe
 
-        public Account(int inId, string inFirstname, string inLastname, string inEmail, int inPhone, DateOnly inDateOfBirth, string inRole, decimal inBalance)
+        public Account(int inId, string inFirstname, string inLastname, string inEmail, int inPhone, DateOnly inDateOfBirth, string inRole, decimal inBalance, int? bettingGroup)
         {
             Id = inId;
             Firstname = inFirstname;
@@ -26,6 +27,7 @@ namespace BetBetter.DataAccess.Model
             DateOfBirth = inDateOfBirth;
             Role = inRole;
             Balance = inBalance;
+            BettingGroupId = bettingGroup;
         }
         public Account() { }
 
