@@ -22,7 +22,7 @@ namespace BetBetter.DataAccess.Model
 
         // Account må ikke være null, da en transaktion altid skal tilhøre en konto
         public Account Account { get; set; } = null!;
-        
+
 
         public enum TransactionType
         {
