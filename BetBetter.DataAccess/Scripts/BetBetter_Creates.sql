@@ -1,10 +1,19 @@
---DROP TABLE [Transaction];
---DROP TABLE Bet;
---DROP TABLE [Match];
---DROP TABLE TeamLeague;
---DROP TABLE Account;
---DROP TABLE Team;
---DROP TABLE League;
+DROP TABLE [Transaction];
+DROP TABLE Bet;
+DROP TABLE [Match];
+DROP TABLE TeamLeague;
+DROP TABLE Account;
+DROP TABLE Team;
+DROP TABLE League;
+DROP TABLE BettingGroup
+
+create table BettingGroup(
+id int IDENTITY(1,1),
+groupname varchar(20) NOT NULL,
+maxMembers int NOT NULL
+
+CONSTRAINT BettingGroupId PRIMARY KEY (id)
+);
 
 create table League(
 id int IDENTITY(1,1),
@@ -53,11 +62,14 @@ firstname varchar(20) not null,
 lastname varchar(20) not null,
 email varchar(64) not null,
 phone int not null,
-dateofbirth date not null,
+dateOfBirth date not null,
 [role] varchar(5) not null,
 balance decimal(8,2) not null,
+bettinggroupId int
 
 CONSTRAINT AccountId PRIMARY KEY (id)
+
+CONSTRAINT FK_BettingGroupId FOREIGN KEY (bettingGroupId) REFERENCES BettingGroup(id)
 );
 
 create table Bet (
@@ -65,8 +77,7 @@ id int IDENTITY(1,1) not null,
 accountId int not null,
 matchId int not null,
 amount decimal(8,2) not null,
-OddsAtPlacement decimal(4,2) not null,
-selection string(1) not null,
+oddsAtPlacement decimal(4,2) not null,
 
 CONSTRAINT BetId PRIMARY KEY (id),
 
