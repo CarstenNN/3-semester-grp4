@@ -6,14 +6,16 @@ using System.Text;
 namespace BetBetter.DataAccess.Model
 {
 
-    public enum TransactionType
-    {
-        Deposit,
-        Withdraw
-    }
+
 
     public class Transaction
     {
+
+        public enum TransactionType
+        {
+            Deposit,
+            Withdraw
+        }
 
         public int Id { get; set; }
 

@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
-using System.Transactions;
+using BetBetter.DataAccess.Model;
 
 namespace BetBetter.DataAccess.DatabaseAccess
 {

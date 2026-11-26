@@ -69,6 +69,7 @@ namespace BetBetter.DataAccess.DatabaseAccess
             tempOdds2 = matchReader.GetDecimal(matchReader.GetOrdinal("odds2"));
 
             // Denne kode bruges til at håndtere situationer, hvor kolonnen finalresult i SQL-databasen indeholder NULL.
+            // På nuværende tidspunkt er finalResult sat til, not null i SQL så tjekket udnødvendigt, men nice to have hvis vi vil tillade null på et senere tidspunkt.
             int resultOrdinal = matchReader.GetOrdinal("finalresult");
             tempFinalResult = matchReader.IsDBNull(resultOrdinal)
                 ? string.Empty
