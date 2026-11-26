@@ -3,5 +3,4 @@
   <Project Path="BetBetter.DataAccess/BetBetter.DataAccess.csproj" Id="762ba8eb-4256-46c4-8d69-2b5544d7cb12" />
   <Project Path="BetBetter.RestService/BetBetter.RestService.csproj" Id="36b7f753-ea24-4110-a026-a90c6f4458e2" />
   <Project Path="BetBetter/BetBetter.MVC.csproj" />
-  <Project Path="TransactionTest/TransactionTest.csproj" Id="7e854ea5-c91b-472d-a068-5dafa73e1439" />
 </Solution>

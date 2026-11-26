@@ -75,7 +75,7 @@ namespace BetBetter.DataAccess.Model
                 AccountId = Id,
                 Amount = amount,
                 Date = DateTime.Now,
-                Type = TransactionType.Withdrawal
+                Type = TransactionType.Withdraw
             });
         }
     }

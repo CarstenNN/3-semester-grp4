@@ -5,11 +5,19 @@ using System.Text;
 
 namespace BetBetter.DataAccess.Model
 {
+
+    public enum TransactionType
+    {
+        Deposit,
+        Withdraw
+    }
+
     public class Transaction
     {
 
-        // Unikt id for hver transaktion
-        public int TransaktionId { get; set; }
+        public int Id { get; set; }
+
+        public int AccountId { get; set; }
 
         public decimal Amount { get; set; }
 
@@ -17,18 +25,28 @@ namespace BetBetter.DataAccess.Model
 
         public TransactionType Type { get; set; }
 
-        // Foreign key til Account, fortæller hvilken konto transaktionen tilhører
-        public int AccountId { get; set; }
 
-        // Account må ikke være null, da en transaktion altid skal tilhøre en konto
-        public Account Account { get; set; } = null!;
-
-
-        public enum TransactionType
+        public Transaction ()
         {
-            Deposit,
-            Withdrawal
+
         }
+
+        public Transaction (int inAccountId, decimal inAmount, TransactionType inType)
+        {
+            AccountId = inAccountId;
+            Amount = inAmount;
+            Type = inType;
+        }
+
+
+
+        // Foreign key til Account, fortæller hvilken konto transaktionen tilhøre
+        
+        //// Account må ikke være null, da en transaktion altid skal tilhøre en konto
+        //public Account Account { get; set; } = null!;
+
+
+
 
     }
 }
