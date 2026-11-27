@@ -72,8 +72,20 @@ namespace BetBetter.RestService.Controllers
 
         // POST api/<BettingGroupsController>
         [HttpPost]
-        public void Post([FromBody] string value)
+        public ActionResult<int> AddBettingGroup([FromBody] CreateBettingGroupDTO bettingGroupDTO)
         {
+            ActionResult<int> foundReturn;
+
+            try
+            {
+                int newId = _bettingGroupLogic.AddBettingGroup(bettingGroupDTO);
+                foundReturn = CreatedAtAction(nameof(GetBettingGroupById), new { id = newId }, newId);
+            }
+            catch (ArgumentException ex)
+            {
+                foundReturn = BadRequest(ex.Message);
+            }
+            return foundReturn;
         }
 
         // PUT api/<BettingGroupsController>/5
@@ -82,10 +94,34 @@ namespace BetBetter.RestService.Controllers
         {
         }
 
-        // DELETE api/<BettingGroupsController>/5
-        [HttpDelete("{id}")]
-        public void Delete(int id)
+        [HttpPost("/join")]
+        public IActionResult JoinBettingGroup([FromBody] JoinBettingGroupDTO joinRequest)
         {
+            if (joinRequest.AccountId <= 0 || joinRequest.BettingGroupId <= 0)
+            {
+                throw new ArgumentException("Invalid account ID or betting group ID.");
+            }
+            bool success = _membershipLogic.JoinBettingGroup(joinRequest.AccountId, joinRequest.BettingGroupId);
+            if (success)
+            {
+                return Ok("Successfully joined the betting group.");
+            }
+            else
+            {
+                return BadRequest("Failed to join the betting group.");
+            }
+        }
+
+        // DELETE api/<BettingGroupsController>/leave/5
+        [HttpDelete("/leave/{id}")]
+        public IActionResult LeaveBettingGroup(int id)
+        {
+            if(id <= 0)
+            {
+                throw new ArgumentException("Invalid account ID.");
+            }
+            _membershipLogic.LeaveBettingGroup(id);
+            return Ok("Successfully left the betting group.");
         }
     }
 }

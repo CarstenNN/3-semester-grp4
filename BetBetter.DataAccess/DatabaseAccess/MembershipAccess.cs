@@ -98,8 +98,17 @@ namespace BetBetter.DataAccess.DatabaseAccess
         {
             using (SqlConnection con = new(_connectionString))
             {
-                string queryString = "UPDATE Account SET bettingGroupId = NULL WHERE id = @accountId";
-                con.Execute(queryString, new { accountId });
+                con.Open();
+
+                int rowsAffected = con.Execute(
+                    "UPDATE Account " +
+                    "SET bettingGroupId = NULL " +
+                    "WHERE id = @accountId AND bettingGroupId IS NOT NULL", new { accountId });
+
+                if(rowsAffected == 0)
+                {
+                    throw new ArgumentException("Account not found or not a member of any betting group.");
+                }
             }
         }
     }

@@ -7,7 +7,7 @@ namespace BetBetter.RestService.BusinessLogic
         IEnumerable<BettingGroupDTO>? GetBettingGroupAll();
         BettingGroupDTO? GetBettingGroupById(int id);
         BettingGroupDTO? GetBettingGroupByName(string name);
-        int AddBettingGroup(BettingGroupDTO bettingGroup);
+        int AddBettingGroup(CreateBettingGroupDTO bettingGroup);
         bool UpdateBettingGroup(BettingGroupDTO bettingGroup);
         bool DeleteBettingGroupById(int id);
     }

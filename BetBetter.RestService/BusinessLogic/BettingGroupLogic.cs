@@ -12,15 +12,26 @@ namespace BetBetter.RestService.BusinessLogic
         {
             _bettingGroupAccess = bettingGroupAccess;
         }
-        public int AddBettingGroup(BettingGroupDTO bettingGroup)
+        public int AddBettingGroup(CreateBettingGroupDTO bettingGroup)
         {
-            throw new NotImplementedException();
+            if(string.IsNullOrEmpty(bettingGroup.GroupName) || bettingGroup.MaxMembers <= 0)
+            {
+                throw new ArgumentException("Invalid betting group data.");
+            }
+
+            return _bettingGroupAccess.AddBettingGroup(ModelConvert.BettingGroupDTOConvert.ConvertToBettingGroup(bettingGroup));
+          
         }
 
         public bool DeleteBettingGroupById(int id)
         {
-            throw new NotImplementedException();
+            if(id <= 0)
+            {
+                throw new ArgumentException("Invalid betting group ID.");
+            }
+            return _bettingGroupAccess.DeleteBettingGroupById(id);
         }
+        
 
         public IEnumerable<BettingGroupDTO>? GetBettingGroupAll()
         {
@@ -28,7 +39,7 @@ namespace BetBetter.RestService.BusinessLogic
 
             try
             {
-                foundBettingGroups = ModelConvert.BettingGroupDTOConvert.GetBettingGroupDTOCollection(_bettingGroupAccess.GetBettingGroupAll());
+                foundBettingGroups = ModelConvert.BettingGroupDTOConvert.ConvertToBettingGroupDTOCollection(_bettingGroupAccess.GetBettingGroupAll());
             }
             catch
             {
@@ -47,7 +58,7 @@ namespace BetBetter.RestService.BusinessLogic
                 {
                     if (foundBettingGroup.Id > 0)
                     {
-                        foundBettingGroupDTO = ModelConvert.BettingGroupDTOConvert.GetBettingGroupDTO(foundBettingGroup);
+                        foundBettingGroupDTO = ModelConvert.BettingGroupDTOConvert.ConvertToBettingGroupDTO(foundBettingGroup);
                     }
                 }
             }
@@ -68,7 +79,7 @@ namespace BetBetter.RestService.BusinessLogic
                 {
                     if (foundBettingGroup.Id > 0)
                     {
-                        foundBettingGroupDTO = ModelConvert.BettingGroupDTOConvert.GetBettingGroupDTO(foundBettingGroup);
+                        foundBettingGroupDTO = ModelConvert.BettingGroupDTOConvert.ConvertToBettingGroupDTO(foundBettingGroup);
                     }
                 }
             }

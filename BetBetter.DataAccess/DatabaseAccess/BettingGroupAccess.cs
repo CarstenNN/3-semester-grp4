@@ -1,4 +1,6 @@
-﻿using BetBetter.DataAccess.Model;
+﻿
+
+using BetBetter.DataAccess.Model;
 using System;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
@@ -16,6 +18,30 @@ namespace BetBetter.DataAccess.DatabaseAccess
         public BettingGroupAccess(IConfiguration inConfig)
         {
             _connectionString = inConfig.GetConnectionString("BetBetterConnection");
+        }
+
+        public int AddBettingGroup(BettingGroup bettingGroup)
+        {
+            using (SqlConnection con = new(_connectionString))
+            {
+                int newId = con.QuerySingle<int>(
+            "INSERT INTO BettingGroup (groupName, maxMembers) " +
+            "OUTPUT INSERTED.id " +
+            "VALUES (@GroupName, @MaxMembers)",
+            bettingGroup);
+
+                return newId;
+            }
+        }
+
+        public bool DeleteBettingGroupById(int id)
+        {
+            using (SqlConnection con = new(_connectionString))
+            {
+                string queryString = "DELETE FROM BettingGroup WHERE id = @id";
+                var rowsAffected = con.Execute(queryString, new { id = id });
+                return rowsAffected == 1;
+            }
         }
 
         public IEnumerable<BettingGroup> GetBettingGroupAll()
