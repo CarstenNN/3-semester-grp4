@@ -148,5 +148,37 @@ namespace BetBetter.DataAccess.Test
 
             Assert.Equal(0.00m, accountAfter.Balance);
         }
+
+        [Fact]
+        public void Deposit_OperationFails_RollsBackBalance()
+        {
+            // Simuleret fejl indsat i deposit(). husk at udkommentere midlertidig exception efter kørsel af test
+            
+            // Arrange
+            int accountId = 1;
+            decimal amount = 100.00m;
+
+            Account? accountBefore = _accountAccess.GetAccountById(accountId);
+
+            Assert.NotNull(accountBefore);
+
+            decimal balanceBefore = accountBefore.Balance;
+
+            Transaction newTransaction = new(accountId,amount,Transaction.TransactionType.Deposit);
+
+            // Act & Assert
+            InvalidOperationException exception =
+                Assert.Throws<InvalidOperationException>(() =>
+                    _transactionAccess.Deposit(newTransaction));
+
+            Assert.Equal("Simuleret fejl til rollback-test",exception.Message);
+
+            Account? accountAfter = _accountAccess.GetAccountById(accountId);
+
+            Assert.NotNull(accountAfter);
+
+            Assert.Equal(balanceBefore, accountAfter.Balance);
+        }
+
     }
 }
