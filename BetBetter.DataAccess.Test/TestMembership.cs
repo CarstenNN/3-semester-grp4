@@ -7,18 +7,20 @@ using System.Text;
 
 namespace BetBetter.DataAccess.Test
 {
-    public class TestBettingGroupMembership
+    public class TestMembership
     {
         private readonly IConfiguration _inConfig;
+        private readonly MembershipAccess _membershipAccess;
         private readonly AccountAccess _accountAccess;
-        private readonly BettingGroupAccess _bettingGroupAccess;
+      
 
 
-        public TestBettingGroupMembership()
+        public TestMembership()
         {
             _inConfig = ConfigurationHelper.GetIConfigurationRoot();
+            _membershipAccess = new(_inConfig);
             _accountAccess = new(_inConfig);
-            _bettingGroupAccess = new(_inConfig);
+
         }
 
         [Fact]
@@ -29,7 +31,7 @@ namespace BetBetter.DataAccess.Test
             int bettingGroupId = 1;
 
             // Act
-            _bettingGroupAccess.JoinBettingGroup(accountId, bettingGroupId);
+            _membershipAccess.JoinBettingGroup(accountId, bettingGroupId);
             Account? foundAccount = _accountAccess.GetAccountById(accountId);
 
             // Assert
@@ -42,10 +44,10 @@ namespace BetBetter.DataAccess.Test
         {
             // Arrange
             int accountId = 1;
-            _bettingGroupAccess.JoinBettingGroup(accountId, 1);
+            _membershipAccess.JoinBettingGroup(accountId, 1);
 
             // Act
-            _bettingGroupAccess.LeaveBettingGroup(accountId);
+            _membershipAccess.LeaveBettingGroup(accountId);
             Account? foundAccount = _accountAccess.GetAccountById(accountId);
 
             // Assert

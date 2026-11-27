@@ -11,7 +11,6 @@ namespace BetBetter.DataAccess.DatabaseAccess
         IEnumerable<BettingGroup> GetBettingGroupAll();
         BettingGroup? GetBettingGroupById(int targetId);
         BettingGroup? GetBettingGroupByName(string targetGroupname);
-        void JoinBettingGroup(int accountId, int bettingGroupId);
-        void LeaveBettingGroup(int accountId);
+       
     }
 }

@@ -45,23 +45,5 @@ namespace BetBetter.DataAccess.DatabaseAccess
                 return con.Query<BettingGroup>(queryString, new { groupname = targetGroupName }).FirstOrDefault();
             }
         }
-
-        public void JoinBettingGroup(int accountId, int bettingGroupId)
-        {
-            using (SqlConnection con = new(_connectionString))
-            {
-                string queryString = "UPDATE Account SET bettingGroupId = @bettingGroupId WHERE id = @accountId";
-                con.Execute(queryString, new { bettingGroupId, accountId });
-            }
-        }
-
-        public void LeaveBettingGroup(int accountId)
-        {
-            using (SqlConnection con = new(_connectionString))
-            {
-                string queryString = "UPDATE Account SET bettingGroupId = NULL WHERE id = @accountId";
-                con.Execute(queryString, new { accountId });
-            } 
-        }
     }
 }
