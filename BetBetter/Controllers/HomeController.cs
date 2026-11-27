@@ -20,7 +20,6 @@ namespace BetBetter.Controllers
         }
 
         [HttpPost]
-        [ValidateAntiForgeryToken]
         public async Task<IActionResult> PlaceBet([FromBody] BetRequest request)
         {
             if (request is null || request.MatchId <= 0 || request.Amount <= 0)
