@@ -15,7 +15,7 @@ namespace BetBetter.RestService.ModelConvert
                 {
                     if (account is not null)
                     {
-                        tempDTO = GetAccountDTO(account, withId);
+                        tempDTO = ModelConvert.AccountDTOConvert.ConvertToAccountDTO(account, withId);
                         accountDTOCollection.Add(tempDTO);
                     }
                 }
@@ -23,19 +23,19 @@ namespace BetBetter.RestService.ModelConvert
             return accountDTOCollection;
         }
 
-        public static AccountDTO? GetAccountDTO(Account inAccount, bool withId)
+        public static AccountDTO? ConvertToAccountDTO(Account inAccount, bool withId)
         {
             AccountDTO? aAccountDTO = null;
             if (inAccount is not null)
             {
                 if (withId)
                 {
-                    aAccountDTO = new AccountDTO(inAccount.Id, inAccount.Firstname, inAccount.Lastname, inAccount.Email, inAccount.Phone, inAccount.DateOfBirth, inAccount.Role, inAccount.Balance);
+                    aAccountDTO = new AccountDTO(inAccount.Id, inAccount.Firstname, inAccount.Lastname, inAccount.Email, inAccount.Phone, inAccount.DateOfBirth, inAccount.Role, inAccount.Balance, inAccount.BettingGroupId);
 
                 }
                 else
                 {
-                    aAccountDTO = new AccountDTO(inAccount.Firstname, inAccount.Lastname, inAccount.Email, inAccount.Phone, inAccount.DateOfBirth, inAccount.Role, inAccount.Balance);
+                    aAccountDTO = new AccountDTO(inAccount.Firstname, inAccount.Lastname, inAccount.Email, inAccount.Phone, inAccount.DateOfBirth, inAccount.Role, inAccount.Balance, inAccount.BettingGroupId);
                 }
             }
             return aAccountDTO;
