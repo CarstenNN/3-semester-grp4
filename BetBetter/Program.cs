@@ -3,6 +3,12 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
+// BetBetterApi HttpClient
+builder.Services.AddHttpClient("BetBetterApi", client =>
+{
+    client.BaseAddress = new Uri(builder.Configuration["BetBetterApiUrl"] ?? "http://localhost:5167");
+});
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

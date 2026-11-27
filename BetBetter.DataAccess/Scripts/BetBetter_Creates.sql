@@ -78,8 +78,10 @@ accountId int not null,
 matchId int not null,
 amount decimal(8,2) not null,
 oddsAtPlacement decimal(4,2) not null,
+selection char(1) not null,
 
 CONSTRAINT BetId PRIMARY KEY (id),
+CONSTRAINT CHKC_Bet_Selection CHECK (selection IN ('1', 'X', '2')),
 
 CONSTRAINT FK_AccountId FOREIGN KEY (accountId) REFERENCES Account(id),
 CONSTRAINT FK_MatchId FOREIGN KEY (matchId) REFERENCES [Match](id)

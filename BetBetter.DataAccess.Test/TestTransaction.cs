@@ -8,7 +8,7 @@ namespace TestTransaction
         public void DepositBalance()
         {
             // Arrange
-            var account = new Account
+            var account = new Account()
 
             {
                 Id = 1,

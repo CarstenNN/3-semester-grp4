@@ -1,8 +1,42 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
-}
+﻿<div class="bet-card">
+    <h1> FCK vs AaB </h1>
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+    <div class="teams">
+        <div class="team">FCK</div>
+        <div class="vs">X</div>
+        <div class="team">AaB</div>
+    </div>
+
+    <div class="bet-buttons">
+        <button type="button" onclick="placeBet('FCK', '1')">
+            Bet on FCK<br>
+            1.85
+         </button>
+
+        <button type="button" onclick="placeBet('Draw', 'X')">
+            Bet on Draw<br>
+            3.40
+         </button>
+
+        <button type="button" onclick="placeBet('AaB', '2')">
+            Bet on AaB<br>
+            2.10
+         </button>
+    </div>
+    
+    <p id="result"></p>
+
+    <dialog id="bet-dialog">
+        <form id="bet-form">
+            <h2 id="bet-title">Place your bet</h2>
+            <label for="bet-amount">Bet amount</label>
+            <input id="bet-amount" name="amount" type="number" min="0.01" step="0.01" required />
+            <p id="bet-error" role="alert"></p> <!-- error message will be displayed here -->
+            @Html.AntiForgeryToken()
+            <div class="bet-dialog-buttons">
+                <button type="button" id="cancel-bet">Cancel</button>
+                <button type="submit">Confirm</button>
+            </div>
+        </form>
+    </dialog>
 </div>

@@ -11,6 +11,8 @@ builder.Services.AddSwaggerGen();
 
 builder.Services.AddScoped<IAccountLogic, AccountLogic>();
 builder.Services.AddScoped<IAccountAccess, AccountAccess>();
+builder.Services.AddScoped<IBetLogic, BetLogic>();
+builder.Services.AddScoped<IBetAccess, BetAccess>();
 
 var app = builder.Build();
 

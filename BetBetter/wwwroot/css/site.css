@@ -1,31 +1,129 @@
-html {
-  font-size: 14px;
+main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
 }
 
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+.main-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
 }
 
 body {
-  margin-bottom: 60px;
+  font-family: Arial, sans-serif;
+  background-color: #1e293b;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+.bet-card {
+    background-color: #334155;
+    padding: 30px;
+    border-radius: 12px;
+    width: 600px;
+    text-align: center;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+.teams {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    width: 100%;
+    margin: 20px 10px, 0;
+}
+
+.team {
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.vs {
+    font-size: 32px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.bet-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center
+}
+
+.bet-buttons button {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 150px;
+    font-size: 16px;
+}
+
+.bet-buttons button:hover {
+    background-color: #1d4ed8;
+}
+
+.bet-buttons span {
+    display: block;
+    margin-top: 5px;
+    font-weight: bold;
+}
+
+#result {
+    margin-top: 20px;
+    font-size: 18px;
+}
+
+#bet-dialog {
+    width: 320px;
+    border: none;
+    border-radius: 12px;
+    padding: 24px;
+    background-color: #334155;
+    color: white;
+}
+
+#bet-dialog::backdrop {
+    background: rgba(15, 23, 42, 0.75);
+}
+
+#bet-dialog form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#bet-dialog h2 {
+    margin: 0 0 4px;
+}
+
+#bet-amount {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #94a3b8;
+}
+
+.bet-dialog-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.bet-dialog-buttons button {
+    border: none;
+    border-radius: 6px;
+    padding: 8px 14px;
+    cursor: pointer;
 }
