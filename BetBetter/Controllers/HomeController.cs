@@ -24,12 +24,12 @@ namespace BetBetter.Controllers
         {
             if (request is null || request.MatchId <= 0 || request.Amount <= 0)
             {
-                return BadRequest(new { error = "Enter a valid match and bet amount greater than 0." });
+                return BadRequest(new { error = "Tilføj en gyldig kamp og en værdi større end 0." });
             }
 
             if (request.Selection is not ("1" or "X" or "2"))
             {
-                return BadRequest(new { error = "Invalid bet selection." });
+                return BadRequest(new { error = "Ugyldig bet valg." });
             }
 
             var bet = new
