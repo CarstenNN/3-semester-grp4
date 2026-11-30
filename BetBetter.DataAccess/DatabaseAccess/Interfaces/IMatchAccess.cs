@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Text;
 
 
-namespace BetBetter.DataAccess.DatabaseAccess
+namespace BetBetter.DataAccess.DatabaseAccess.Interfaces
 {
     public interface IMatchAccess
     {

@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using Dapper;
+using BetBetter.DataAccess.DatabaseAccess.Interfaces;
 
 namespace BetBetter.DataAccess.DatabaseAccess
 {

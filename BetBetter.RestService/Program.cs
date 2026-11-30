@@ -1,4 +1,5 @@
 using BetBetter.DataAccess.DatabaseAccess;
+using BetBetter.DataAccess.DatabaseAccess.Interfaces;
 using BetBetter.RestService.BusinessLogic;
 using Microsoft.Extensions.Caching.Memory;
 
