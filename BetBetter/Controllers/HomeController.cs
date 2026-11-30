@@ -1,4 +1,5 @@
 using BetBetter.Models;
+using BetBetter.MVC.Models;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 using System.Net.Http.Json;
@@ -76,12 +77,5 @@ namespace BetBetter.Controllers
         {
             return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
         }
-    }
-
-    public class BetRequest
-    {
-        public int MatchId { get; set; }
-        public decimal Amount { get; set; }
-        public string Selection { get; set; } = string.Empty;
     }
 }
