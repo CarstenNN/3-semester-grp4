@@ -27,7 +27,7 @@
 
         public AccountDTO() { }
 
-        public AccountDTO(string firstname, string lastname, string email, int phone, DateOnly dateOfBirth, string role, decimal balance)
+        public AccountDTO(string firstname, string lastname, string email, int phone, DateOnly dateOfBirth, string role, decimal balance, int? bettingGroupId = null)
         {
             Firstname = firstname;
             Lastname = lastname;
@@ -36,6 +36,7 @@
             DateOfBirth = dateOfBirth;
             Role = role;
             Balance = balance;
+            BettingGroupId = bettingGroupId;
         }
     }
 }

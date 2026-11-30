@@ -1,5 +1,6 @@
 using BetBetter.DataAccess.DatabaseAccess;
 using BetBetter.RestService.BusinessLogic;
+using Microsoft.Extensions.Caching.Memory;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -11,6 +12,10 @@ builder.Services.AddSwaggerGen();
 
 builder.Services.AddScoped<IAccountLogic, AccountLogic>();
 builder.Services.AddScoped<IAccountAccess, AccountAccess>();
+builder.Services.AddScoped<IBettingGroupLogic, BettingGroupLogic>();
+builder.Services.AddScoped<IBettingGroupAccess, BettingGroupAccess>();
+builder.Services.AddScoped<IMembershipLogic, MembershipLogic>();
+builder.Services.AddScoped<IMembershipAccess, MembershipAccess>();
 
 var app = builder.Build();
 

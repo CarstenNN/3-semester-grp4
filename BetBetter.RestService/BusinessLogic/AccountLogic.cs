@@ -53,7 +53,7 @@ namespace BetBetter.RestService.BusinessLogic
                 {
                     if (foundAccount.Id > 0)
                     {
-                        foundAccountDTO = ModelConvert.AccountDTOConvert.GetAccountDTO(foundAccount, withId);
+                        foundAccountDTO = ModelConvert.AccountDTOConvert.ConvertToAccountDTO(foundAccount, withId);
                     }
                 }
             }
