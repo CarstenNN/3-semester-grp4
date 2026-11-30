@@ -11,7 +11,7 @@ namespace BetBetter.DataAccess.Test
         {
             const int accountId = 1;
             const int matchId = 1;
-            const decimal betAmount = 10.00m;
+            const decimal betAmount = 10;
 
             IConfiguration configuration = ConfigurationHelper.GetIConfigurationRoot();
             AccountAccess accountAccess = new(configuration);
@@ -20,7 +20,7 @@ namespace BetBetter.DataAccess.Test
             Account? accountBeforeBet = accountAccess.GetAccountById(accountId);
             Assert.NotNull(accountBeforeBet);
 
-            Bet chosenBet = new(accountId, matchId, betAmount, 0m, "1");
+            Bet chosenBet = new(accountId, matchId, betAmount, 0, "1");
             int betId = betAccess.CreateBet(chosenBet);
 
             Account? accountAfterBet = accountAccess.GetAccountById(accountId);
