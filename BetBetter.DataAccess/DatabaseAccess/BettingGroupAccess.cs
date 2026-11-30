@@ -1,6 +1,4 @@
-﻿
-
-using BetBetter.DataAccess.Model;
+﻿using BetBetter.DataAccess.Model;
 using System;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
@@ -39,7 +37,7 @@ namespace BetBetter.DataAccess.DatabaseAccess
             using (SqlConnection con = new(_connectionString))
             {
                 string queryString = "DELETE FROM BettingGroup WHERE id = @id";
-                var rowsAffected = con.Execute(queryString, new { id = id });
+                var rowsAffected = con.Execute(queryString, new { id });
                 return rowsAffected == 1;
             }
         }

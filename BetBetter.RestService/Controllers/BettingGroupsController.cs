@@ -89,12 +89,12 @@ namespace BetBetter.RestService.Controllers
         }
 
         // PUT api/<BettingGroupsController>/5
-        [HttpPut("{id}")]
-        public void Put(int id, [FromBody] string value)
-        {
-        }
+        //[HttpPut("{id}")]
+        //public void Put(int id, [FromBody] string value)
+        //{
+        //}
 
-        [HttpPost("/join")]
+        [HttpPut("/join")]
         public IActionResult JoinBettingGroup([FromBody] JoinBettingGroupDTO joinRequest)
         {
             if (joinRequest.AccountId <= 0 || joinRequest.BettingGroupId <= 0)
@@ -102,6 +102,7 @@ namespace BetBetter.RestService.Controllers
                 throw new ArgumentException("Invalid account ID or betting group ID.");
             }
             bool success = _membershipLogic.JoinBettingGroup(joinRequest.AccountId, joinRequest.BettingGroupId);
+
             if (success)
             {
                 return Ok("Successfully joined the betting group.");
@@ -112,14 +113,15 @@ namespace BetBetter.RestService.Controllers
             }
         }
 
-        // DELETE api/<BettingGroupsController>/leave/5
-        [HttpDelete("/leave/{id}")]
+        // PUT api/<BettingGroupsController>/leave/5
+        [HttpPut("/leave/{id}")]
         public IActionResult LeaveBettingGroup(int id)
         {
-            if(id <= 0)
+            if (id <= 0)
             {
                 throw new ArgumentException("Invalid account ID.");
             }
+
             _membershipLogic.LeaveBettingGroup(id);
             return Ok("Successfully left the betting group.");
         }

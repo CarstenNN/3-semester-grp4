@@ -31,22 +31,25 @@ namespace BetBetter.DataAccess.DatabaseAccess
                             "FROM BettingGroup with (UPDLOCK, HOLDLOCK) " +
                             "WHERE id = @bettingGroupId", new { bettingGroupId }, transaction);
 
-                        if (maxMembers == null)
+                        if (maxMembers == null || maxMembers < 2)
                         {
                             transaction.Commit();
                             return false;
                         }
+
                         // Tjekker om account allerede er medlem af en bettinggruppe
                         int? currentGroupId = con.QueryFirstOrDefault<int?>(
                             "SELECT bettingGroupId " +
                             "FROM Account with (UPDLOCK, HOLDLOCK) " +
                             "WHERE id = @accountId", new { accountId }, transaction);
 
+                        // Tjekker om account findes
                         int accountExists = con.QueryFirstOrDefault<int>(
                             "SELECT COUNT(*) " +
                             "FROM Account " +
                             "WHERE id = @accountId", new { accountId }, transaction);
-                        if (accountExists == 0)
+
+                        if (accountExists == 0 || accountExists > 1)
                         {
                             // Accounten findes ikke
                             transaction.Commit();
@@ -59,7 +62,7 @@ namespace BetBetter.DataAccess.DatabaseAccess
                             return false;
                         }
 
-                        // Accounten findes og er ikke medlem af en bettinggruppe
+                        // Accounten findes og er ikke medlem af en bettinggruppe, så vi kan komme videre
 
 
                         // Tjekker hvor mange medlemmer der allerede er i bettinggruppen
@@ -68,6 +71,7 @@ namespace BetBetter.DataAccess.DatabaseAccess
                             "FROM Account " +
                             "WHERE bettingGroupId = @bettingGroupId", new { bettingGroupId }, transaction);
 
+                        // Hvis gruppen er fyldt, kan vi ikke tilføje accounten
                         if (currentMembers >= maxMembers)
                         {
                             transaction.Commit();
@@ -100,12 +104,14 @@ namespace BetBetter.DataAccess.DatabaseAccess
             {
                 con.Open();
 
+                // Sætter bettingGroupId til null på account, så account ikke er en del af gruppen
                 int rowsAffected = con.Execute(
                     "UPDATE Account " +
                     "SET bettingGroupId = NULL " +
                     "WHERE id = @accountId AND bettingGroupId IS NOT NULL", new { accountId });
 
-                if(rowsAffected == 0)
+                // Hvis ingen rækker er ændret, så er account ikke blevet opdateret
+                if (rowsAffected == 0)
                 {
                     throw new ArgumentException("Account not found or not a member of any betting group.");
                 }

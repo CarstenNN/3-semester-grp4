@@ -25,16 +25,6 @@ namespace BetBetter.RestService.ModelConvert
             return bettingGroupDTOs;
         }
 
-        public static BettingGroup ConvertToBettingGroup(BettingGroupDTO bettingGroupDTO)
-        {
-            return new BettingGroup
-            {
-                Id = bettingGroupDTO.Id,
-                GroupName = bettingGroupDTO.GroupName,
-                MaxMembers = bettingGroupDTO.MaxMembers
-            };
-        }
-
         public static BettingGroup ConvertToBettingGroup(CreateBettingGroupDTO createDTO)
         {
             return new BettingGroup
