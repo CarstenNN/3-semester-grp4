@@ -96,13 +96,9 @@ namespace BetBetter.DataAccess.DatabaseAccess
 
                         // Insert bet
                         string insertQuery = @"
-                            INSERT INTO Bet
-                            (accountId, matchId, amount,
-                             oddsAtPlacement, selection)
+                            INSERT INTO Bet (accountId, matchId, amount, oddsAtPlacement, selection)
                             OUTPUT INSERTED.id
-                            VALUES
-                            (@accountId, @matchId, @amount,
-                             @odds, @selection)";
+                            VALUES (@accountId, @matchId, @amount, @odds, @selection)";
 
                         int betId;
 
