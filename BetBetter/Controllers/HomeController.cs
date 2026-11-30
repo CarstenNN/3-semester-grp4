@@ -32,6 +32,7 @@ namespace BetBetter.Controllers
                 return BadRequest(new { error = "Ugyldig bet valg." });
             }
 
+            // Hardcoded account som placere et bet, og det er account 1, som er til test formål. I den rigtig applikation ville man hente accountId fra den loggede bruger.
             var bet = new
             {
                 accountId = 1,
