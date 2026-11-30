@@ -1,4 +1,4 @@
-﻿using BetBetter.DataAccess.DatabaseAccess;
+﻿using BetBetter.DataAccess.DatabaseAccess.Interfaces;
 using BetBetter.DataAccess.Model;
 using BetBetter.RestService.DTO;
 

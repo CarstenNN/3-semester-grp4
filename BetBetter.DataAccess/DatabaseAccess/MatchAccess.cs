@@ -1,4 +1,5 @@
-﻿using BetBetter.DataAccess.Model;
+﻿using BetBetter.DataAccess.DatabaseAccess.Interfaces;
+using BetBetter.DataAccess.Model;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
 using System;

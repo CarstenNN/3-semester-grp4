@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 using BetBetter.DataAccess.DatabaseAccess;
+using BetBetter.DataAccess.DatabaseAccess.Interfaces;
 using BetBetter.DataAccess.Model;
 using Microsoft.Extensions.Configuration;
 using Xunit;
