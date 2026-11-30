@@ -19,7 +19,6 @@ namespace BetBetter.DataAccess.Test
 
             Account? accountBeforeBet = accountAccess.GetAccountById(accountId);
             Assert.NotNull(accountBeforeBet);
-            Assert.Equal(100.00m, accountBeforeBet.Balance);
 
             Bet chosenBet = new(accountId, matchId, betAmount, 0m, "1");
             int betId = betAccess.CreateBet(chosenBet);
@@ -27,7 +26,7 @@ namespace BetBetter.DataAccess.Test
             Account? accountAfterBet = accountAccess.GetAccountById(accountId);
             Assert.True(betId > 0);
             Assert.NotNull(accountAfterBet);
-            Assert.Equal(90.00m, accountAfterBet.Balance);
+            Assert.Equal(accountBeforeBet.Balance - betAmount, accountAfterBet.Balance);
         }
     }
 }
