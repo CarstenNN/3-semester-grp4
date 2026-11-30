@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Security.Principal;
 using System.Text;
 using static BetBetter.DataAccess.Model.Transaction;
 
@@ -76,7 +77,7 @@ namespace BetBetter.DataAccess.Model
                 AccountId = Id,
                 Amount = amount,
                 Date = DateTime.Now,
-                Type = TransactionType.Withdrawal
+                Type = TransactionType.Withdraw
             });
         }
     }
