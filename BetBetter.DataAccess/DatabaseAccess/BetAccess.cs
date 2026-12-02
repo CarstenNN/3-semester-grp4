@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Text;
 using BetBetter.DataAccess.Model;
 using Microsoft.Data.SqlClient;
@@ -17,7 +18,7 @@ namespace BetBetter.DataAccess.DatabaseAccess
                 ?? throw new InvalidOperationException("Connectionstring mangler");
         }
 
-        public int CreateBet(Bet newBet)
+        public int CreateBet(Bet newBet, IsolationLevel isolationLevel = IsolationLevel.Serializable)
         {
             // Validate input
             if (newBet == null)
@@ -35,14 +36,14 @@ namespace BetBetter.DataAccess.DatabaseAccess
             {
                 con.Open();
 
-                using (SqlTransaction transaction = con.BeginTransaction())
+                using (SqlTransaction transaction = con.BeginTransaction(isolationLevel))
                 {
                     try
                     {
                         // Find match and selected odds
                         string matchQuery = @"
                             SELECT kickoff, odds1, oddsx, odds2
-                            FROM [Match] WITH (UPDLOCK)
+                            FROM [Match]
                             WHERE id = @matchId";
 
                         decimal selectedOdds;
