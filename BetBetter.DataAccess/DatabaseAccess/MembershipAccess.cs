@@ -29,7 +29,7 @@ namespace BetBetter.DataAccess.DatabaseAccess
                         // Finder maksimalt antal medlemmer for bettinggruppen
                         int? maxMembers = con.QueryFirstOrDefault<int?>(
                             "SELECT maxMembers " +
-                            "FROM BettingGroup with (UPDLOCK, HOLDLOCK) " +
+                            "FROM BettingGroup " +
                             "WHERE id = @bettingGroupId", new { bettingGroupId }, transaction);
 
                         if (maxMembers == null || maxMembers < 2)
@@ -41,7 +41,7 @@ namespace BetBetter.DataAccess.DatabaseAccess
                         // Tjekker om account allerede er medlem af en bettinggruppe
                         int? currentGroupId = con.QueryFirstOrDefault<int?>(
                             "SELECT bettingGroupId " +
-                            "FROM Account with (UPDLOCK, HOLDLOCK) " +
+                            "FROM Account " +
                             "WHERE id = @accountId", new { accountId }, transaction);
 
                         // Tjekker om account findes
@@ -53,13 +53,13 @@ namespace BetBetter.DataAccess.DatabaseAccess
                         if (accountExists == 0 || accountExists > 1)
                         {
                             // Accounten findes ikke
-                            transaction.Commit();
+                            transaction.Rollback();
                             return false;
                         }
                         if (currentGroupId != null)
                         {
                             // Accounten er allerede medlem af en bettinggruppe
-                            transaction.Commit();
+                            transaction.Rollback();
                             return false;
                         }
 
@@ -75,9 +75,10 @@ namespace BetBetter.DataAccess.DatabaseAccess
                         // Hvis gruppen er fyldt, kan vi ikke tilføje accounten
                         if (currentMembers >= maxMembers)
                         {
-                            transaction.Commit();
+                            transaction.Rollback();
                             return false;
                         }
+
                         // Opdaterer accountens bettingGroupId, hvis der er plads i gruppen
                         int rowsAffected = con.Execute(
                             "UPDATE Account " +
