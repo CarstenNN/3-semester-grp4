@@ -29,7 +29,7 @@ namespace BetBetter.DataAccess.DatabaseAccess
                         // Finder maksimalt antal medlemmer for bettinggruppen
                         int? maxMembers = con.QueryFirstOrDefault<int?>(
                             "SELECT maxMembers " +
-                            "FROM BettingGroup with (UPDLOCK, HOLDLOCK) " +
+                            "FROM BettingGroup " +
                             "WHERE id = @bettingGroupId", new { bettingGroupId }, transaction);
 
                         if (maxMembers == null || maxMembers < 2)
@@ -41,7 +41,7 @@ namespace BetBetter.DataAccess.DatabaseAccess
                         // Tjekker om account allerede er medlem af en bettinggruppe
                         int? currentGroupId = con.QueryFirstOrDefault<int?>(
                             "SELECT bettingGroupId " +
-                            "FROM Account with (UPDLOCK, HOLDLOCK) " +
+                            "FROM Account " +
                             "WHERE id = @accountId", new { accountId }, transaction);
 
                         // Tjekker om account findes
