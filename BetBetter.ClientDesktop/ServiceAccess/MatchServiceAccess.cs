@@ -53,7 +53,7 @@ namespace BetBetter.ClientDesktop.ServiceAccess
 
                 else
                 {
-                    Debug.WriteLine("Errer: HTTP statuscode is out of the 200-range");
+                    Debug.WriteLine("Error: HTTP statuscode is out of the 200-range");
                 }
             }
             catch (Exception ex)
