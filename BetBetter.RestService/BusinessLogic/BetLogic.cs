@@ -13,6 +13,14 @@ namespace BetBetter.RestService.BusinessLogic
             _betAccess = betAccess;
         }
 
+        public IEnumerable<Bet> GetActiveBets(int accountId)
+        {
+            if (accountId <= 0)
+                throw new ArgumentOutOfRangeException(nameof(accountId));
+
+            return _betAccess.GetActiveBets(accountId);
+        }
+
         public bool PlaceBet(BetDTO bet)
         {
             if (bet.AccountId <= 0 || bet.MatchId <= 0)

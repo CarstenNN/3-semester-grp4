@@ -15,63 +15,67 @@ function placeBet(outcome, selection) {
     amountInput.focus();
 }
 
-document.querySelectorAll("[data-place-bet]").forEach((button) => {
-    button.addEventListener("click", () => {
-        placeBet(button.dataset.placeBet, button.dataset.selection);
-    });
-});
+const betForm = document.getElementById("bet-form");
 
-document.getElementById("cancel-bet").addEventListener("click", () => {
-    document.getElementById("bet-dialog").close();
-});
-
-document.getElementById("bet-form").addEventListener("submit", async (event) => {
-    event.preventDefault();
-
-    const form = event.currentTarget;
-    const amountInput = document.getElementById("bet-amount");
-    const confirmButton = form.querySelector('button[type="submit"]');
-    const amount = Number(amountInput.value);
-
-    if (!Number.isFinite(amount) || amount <= 0) {
-        amountInput.setCustomValidity("Tilføj en værdi større end 0.");
-        amountInput.reportValidity();
-        return;
-    }
-
-    amountInput.setCustomValidity("");
-    confirmButton.disabled = true;
-    document.getElementById("bet-error").textContent = "";
-
-    const token = form.querySelector('input[name="__RequestVerificationToken"]').value;
-
-    try {
-        const response = await fetch("/Home/PlaceBet", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                "RequestVerificationToken": token
-            },
-            body: JSON.stringify({
-                matchId: 1,
-                amount,
-                selection: selectedSelection
-            })
+if (betForm) {
+    document.querySelectorAll("[data-place-bet]").forEach((button) => {
+        button.addEventListener("click", () => {
+            placeBet(button.dataset.placeBet, button.dataset.selection);
         });
+    });
 
-        const data = await response.json();
+    document.getElementById("cancel-bet").addEventListener("click", () => {
+        document.getElementById("bet-dialog").close();
+    });
 
-        if (!response.ok) {
-            throw new Error(data.error || "Det skete en fejl ved placering af bet.");
+    betForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const form = event.currentTarget;
+        const amountInput = document.getElementById("bet-amount");
+        const confirmButton = form.querySelector('button[type="submit"]');
+        const amount = Number(amountInput.value);
+
+        if (!Number.isFinite(amount) || amount <= 0) {
+            amountInput.setCustomValidity("Tilføj en værdi større end 0.");
+            amountInput.reportValidity();
+            return;
         }
 
-        document.getElementById("bet-dialog").close();
-        document.getElementById("result").textContent =
-            `Du har placeret et bet på ${selectedOutcome}. Held og lykke!`;
-    } catch (error) {
-        document.getElementById("bet-error").textContent =
-            error instanceof Error ? error.message : "En ikke ventet fejl opstod.";
-    } finally {
-        confirmButton.disabled = false;
-    }
-});
+        amountInput.setCustomValidity("");
+        confirmButton.disabled = true;
+        document.getElementById("bet-error").textContent = "";
+
+        const token = form.querySelector('input[name="__RequestVerificationToken"]').value;
+
+        try {
+            const response = await fetch("/Home/PlaceBet", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "RequestVerificationToken": token
+                },
+                body: JSON.stringify({
+                    matchId: 1,
+                    amount,
+                    selection: selectedSelection
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || "Det skete en fejl ved placering af bet.");
+            }
+
+            document.getElementById("bet-dialog").close();
+            document.getElementById("result").textContent =
+                `Du har placeret et bet på ${selectedOutcome}. Held og lykke!`;
+        } catch (error) {
+            document.getElementById("bet-error").textContent =
+                error instanceof Error ? error.message : "En ikke ventet fejl opstod.";
+        } finally {
+            confirmButton.disabled = false;
+        }
+    });
+}

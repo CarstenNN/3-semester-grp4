@@ -1,0 +1,42 @@
+<div class="bet-card">
+    <h1> FCK vs AaB </h1>
+
+    <div class="teams">
+        <div class="team">1</div>
+        <div class="vs">X</div>
+        <div class="team">2</div>
+    </div>
+
+    <div class="bet-buttons">
+        <button type="button" data-place-bet="FCK" data-selection="1">
+            Bet on FCK<br>
+            3.20
+         </button>
+
+        <button type="button" data-place-bet="Draw" data-selection="X">
+            Bet on Draw<br>
+            3.50
+         </button>
+
+        <button type="button" data-place-bet="AaB" data-selection="2">
+            Bet on AaB<br>
+            2.10
+         </button>
+    </div>
+
+    <p id="result"></p>
+
+    <dialog id="bet-dialog">
+        <form id="bet-form">
+            <h2 id="bet-title">Place your bet</h2>
+            <label for="bet-amount">Bet amount</label>
+            <input id="bet-amount" name="amount" type="number" min="0.01" step="0.01" required />
+            <p id="bet-error" role="alert"></p> <!-- error message will be displayed here -->
+            @Html.AntiForgeryToken()
+            <div class="bet-dialog-buttons">
+                <button type="button" id="cancel-bet">Cancel</button>
+                <button type="submit">Confirm</button>
+            </div>
+        </form>
+    </dialog>
+</div>

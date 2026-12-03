@@ -14,6 +14,15 @@ namespace BetBetter.RestService.Controllers
             _betLogic = betLogic;
         }
 
+        [HttpGet("account/{accountId:int}/active")]
+        public IActionResult GetActiveBets(int accountId)
+        {
+            if (accountId <= 0)
+                return BadRequest("Account id must be greater than 0.");
+
+            return Ok(_betLogic.GetActiveBets(accountId));
+        }
+
         [HttpPost]
         public IActionResult PlaceBet([FromBody] BetDTO bet)
         {

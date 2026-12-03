@@ -10,6 +10,16 @@
     <link rel="stylesheet" href="~/BetBetter.styles.css" asp-append-version="true" />
 </head>
 <body>
+    <header class="site-header">
+        <nav class="site-nav" aria-label="Main navigation">
+            <a class="site-brand" asp-controller="Home" asp-action="Index">BetBetter</a>
+            <div class="site-nav-links">
+                <a asp-controller="Home" asp-action="Index">Home</a>
+                <a asp-controller="Home" asp-action="Account">Account</a>
+                <a asp-controller="Home" asp-action="PlaceBetPage">Place bet</a>
+            </div>
+        </nav>
+    </header>
     <main role="main">
         @RenderBody()
     </main>

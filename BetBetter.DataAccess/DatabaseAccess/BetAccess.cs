@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Text;
 using BetBetter.DataAccess.Model;
+using Dapper;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
 
@@ -16,6 +17,30 @@ namespace BetBetter.DataAccess.DatabaseAccess
         {
             _connectionString = inConfig.GetConnectionString("BetBetterConnection")
                 ?? throw new InvalidOperationException("Connectionstring mangler");
+        }
+
+        public IEnumerable<Bet> GetActiveBets(int accountId)
+        {
+            const string query = @"
+                SELECT b.id AS Id,
+                       b.accountId AS AccountId,
+                       b.matchId AS MatchId,
+                       b.amount AS Amount,
+                       b.oddsAtPlacement AS OddsAtPlacement,
+                       b.selection AS Selection,
+                       m.kickoff AS Kickoff,
+                       team1.teamname AS Team1Name,
+                       team2.teamname AS Team2Name
+                FROM Bet b
+                INNER JOIN [Match] m ON m.id = b.matchId
+                INNER JOIN Team team1 ON team1.id = m.team1Id
+                INNER JOIN Team team2 ON team2.id = m.team2Id
+                WHERE b.accountId = @accountId
+                  AND m.kickoff > GETDATE()
+                ORDER BY m.kickoff";
+
+            using SqlConnection connection = new(_connectionString);
+            return connection.Query<Bet>(query, new { accountId }).ToList();
         }
 
         public int CreateBet(Bet newBet, IsolationLevel isolationLevel = IsolationLevel.Serializable)

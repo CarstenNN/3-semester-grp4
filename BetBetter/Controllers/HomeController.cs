@@ -15,9 +15,63 @@ namespace BetBetter.Controllers
             _httpClientFactory = httpClientFactory;
         }
 
+        public async Task<IActionResult> Account()
+        {
+            const int accountId = 1;
+            var model = new AccountDashboardViewModel();
+            var client = _httpClientFactory.CreateClient("BetBetterApi");
+
+            try
+            {
+                using var accountResponse = await client.GetAsync($"api/Accounts/{accountId}");
+                if (accountResponse.StatusCode == System.Net.HttpStatusCode.NoContent)
+                {
+                    model.ErrorMessage = "No account was found.";
+                    return View(model);
+                }
+
+                if (!accountResponse.IsSuccessStatusCode)
+                {
+                    model.ErrorMessage = "Could not load the account details.";
+                    return View(model);
+                }
+
+                model.Account = await accountResponse.Content.ReadFromJsonAsync<AccountViewModel>();
+                if (model.Account is null)
+                {
+                    model.ErrorMessage = "No account was found.";
+                    return View(model);
+                }
+
+                using var betsResponse = await client.GetAsync($"api/Bets/account/{accountId}/active");
+                if (!betsResponse.IsSuccessStatusCode)
+                {
+                    model.ErrorMessage = "Could not load active bets.";
+                    return View(model);
+                }
+
+                model.ActiveBets = await betsResponse.Content.ReadFromJsonAsync<List<ActiveBetViewModel>>() ?? [];
+            }
+            catch (HttpRequestException)
+            {
+                model.ErrorMessage = "The REST API is unavailable. Start the REST project to load account details.";
+            }
+            catch (TaskCanceledException)
+            {
+                model.ErrorMessage = "The REST API request timed out while loading account details.";
+            }
+
+            return View(model);
+        }
+
         public IActionResult Index()
         {
             return View();
+        }
+
+        public IActionResult PlaceBetPage()
+        {
+            return View("PlaceBet");
         }
 
         [HttpPost]

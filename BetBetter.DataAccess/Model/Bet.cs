@@ -18,7 +18,11 @@ namespace BetBetter.DataAccess.Model
 
         public string Selection { get; set; }
 
+        public DateTime Kickoff { get; set; }
 
+        public string Team1Name { get; set; } = string.Empty;
+
+        public string Team2Name { get; set; } = string.Empty;
 
         public Bet(int inAccountId, int inMatchId,
                    decimal inAmount, decimal inOddsAtPlacement,

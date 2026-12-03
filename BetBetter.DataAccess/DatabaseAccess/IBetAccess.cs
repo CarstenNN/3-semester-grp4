@@ -9,5 +9,6 @@ namespace BetBetter.DataAccess.DatabaseAccess
     public interface IBetAccess
     {
         int CreateBet(Bet newBet, IsolationLevel isolationLevel = IsolationLevel.Serializable);
+        IEnumerable<Bet> GetActiveBets(int accountId);
     }
 }
