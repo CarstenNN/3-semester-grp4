@@ -17,7 +17,7 @@
         <p class="account-name">@Model.Account.Firstname @Model.Account.Lastname</p>
         <section class="balance-panel" aria-labelledby="balance-heading">
             <h2 id="balance-heading">Balance</h2>
-            <p class="balance-value">@Model.Account.Balance.ToString("C")</p>
+            <p class="balance-value">@Model.Account.Balance.ToString("C")</p> @* C = Currency format ekesmepl 100.00 kr. stort C er valuta *@
         </section>
 
         <section class="active-bets" aria-labelledby="active-bets-heading">
@@ -33,7 +33,7 @@
                     {
                         <article class="active-bet">
                             <h3>@bet.Team1Name vs @bet.Team2Name</h3>
-                            <p>Kick-off: @bet.Kickoff.ToString("g")</p>
+                            <p>Kick-off: @bet.Kickoff.ToString("g")</p> @* g = General date / time format eksempel 03-12-2026 19:00 *@
                             <p>Selection: @bet.Selection · Bet: @bet.Amount.ToString("C") · Odds: @bet.OddsAtPlacement</p>
                         </article>
                     }
