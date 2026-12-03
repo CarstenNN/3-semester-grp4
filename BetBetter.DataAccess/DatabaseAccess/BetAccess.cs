@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Data;
 using BetBetter.DataAccess.DatabaseAccess.Interfaces;
 using BetBetter.DataAccess.Model;
 using Microsoft.Data.SqlClient;
@@ -18,14 +19,17 @@ namespace BetBetter.DataAccess.DatabaseAccess
                 ?? throw new InvalidOperationException("Connectionstring mangler");
         }
 
-        public int CreateBet(Bet newBet)
+        public async Task<int> CreateBetAsync(Bet newBet)
         {
-            // Validate input
+            // Validate user input
             if (newBet == null)
                 throw new ArgumentNullException(nameof(newBet));
 
             if (newBet.Amount <= 0)
                 throw new ArgumentException("Indsatsen skal være over 0");
+
+            if (newBet.OddsAtPlacement <= 1)
+                throw new ArgumentException("Ugyldigt odds");
 
             if (newBet.Selection != "1" &&
                 newBet.Selection != "X" &&
@@ -34,17 +38,16 @@ namespace BetBetter.DataAccess.DatabaseAccess
 
             using (SqlConnection con = new(_connectionString))
             {
-                con.Open();
+                await con.OpenAsync();
 
-                using (SqlTransaction transaction = con.BeginTransaction())
+                using (SqlTransaction transaction = (SqlTransaction) await con.BeginTransactionAsync(IsolationLevel.RepeatableRead))
                 {
                     try
                     {
                         // Find match and selected odds
                         string matchQuery = @"
                             SELECT kickoff, odds1, oddsx, odds2
-                            FROM [Match] WITH (UPDLOCK)
-                            WHERE id = @matchId";
+                            FROM [Match] WHERE id = @matchId";
 
                         decimal selectedOdds;
 
@@ -52,9 +55,9 @@ namespace BetBetter.DataAccess.DatabaseAccess
                         {
                             matchCommand.Parameters.AddWithValue("@matchId", newBet.MatchId);
 
-                            using (SqlDataReader reader = matchCommand.ExecuteReader())
+                            using (SqlDataReader reader = await matchCommand.ExecuteReaderAsync())
                             {
-                                if (!reader.Read())
+                                if (!await reader.ReadAsync())
                                     throw new InvalidOperationException("Kampen findes ikke");
 
                                 DateTime kickoff = reader.GetDateTime(0);
@@ -75,6 +78,9 @@ namespace BetBetter.DataAccess.DatabaseAccess
                         if (selectedOdds <= 1)
                             throw new InvalidOperationException("Ugyldigt odds på kampen");
 
+                        if (newBet.OddsAtPlacement != selectedOdds)
+                            throw new InvalidOperationException("Oddset er ændret. Accepter det nye odds og prøv igen");
+
                         // Deduct balance only if sufficient
                         string balanceQuery = @"
                             UPDATE Account
@@ -88,7 +94,7 @@ namespace BetBetter.DataAccess.DatabaseAccess
 
                             balanceCommand.Parameters.AddWithValue("@accountId", newBet.AccountId);
 
-                            int rowsAffected = balanceCommand.ExecuteNonQuery();
+                            int rowsAffected = await balanceCommand.ExecuteNonQueryAsync();
 
                             if (rowsAffected != 1)
                                 throw new InvalidOperationException("Konto findes ikke eller saldo er for lav");
@@ -114,15 +120,15 @@ namespace BetBetter.DataAccess.DatabaseAccess
 
                             insertCommand.Parameters.AddWithValue("@selection", newBet.Selection);
 
-                            betId = Convert.ToInt32(insertCommand.ExecuteScalar());
+                            betId = Convert.ToInt32(await insertCommand.ExecuteScalarAsync());
                         }
 
-                        transaction.Commit();
+                        await transaction.CommitAsync();
                         return betId;
                     }
                     catch
                     {
-                        transaction.Rollback();
+                        await transaction.RollbackAsync();
                         throw;
                     }
                 }
