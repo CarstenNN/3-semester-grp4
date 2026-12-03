@@ -11,6 +11,11 @@ namespace BetBetter.Controllers
             return View();
         }
 
+        public IActionResult PlaceBet()
+        {
+            return View();
+        }
+
         public IActionResult Privacy()
         {
             return View();
