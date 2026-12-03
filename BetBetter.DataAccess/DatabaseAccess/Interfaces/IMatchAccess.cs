@@ -9,5 +9,6 @@ namespace BetBetter.DataAccess.DatabaseAccess.Interfaces
     public interface IMatchAccess
     {
         Match? GetMatchById(int targetId);
+        IEnumerable<Match>? GetMatchesAll();
     }
 }
