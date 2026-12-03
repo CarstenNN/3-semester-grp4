@@ -1,1 +1,44 @@
 ﻿@model BetBetter.MVC.Models.AccountViewModel
+
+@{
+    ViewData["Title"] = "Account";
+}
+
+<section class="dashboard-card">
+    <h1>My account</h1>
+
+    @if (Model.ErrorMessage is not null)
+    {
+        <p class="dashboard-error" role="alert">@Model.ErrorMessage</p>
+    }
+
+    @if (Model.Account is not null)
+    {
+        <p class="account-name">@Model.Account.Firstname @Model.Account.Lastname</p>
+        <section class="balance-panel" aria-labelledby="balance-heading">
+            <h2 id="balance-heading">Balance</h2>
+            <p class="balance-value">@Model.Account.Balance.ToString("C")</p> @* C = Currency format ekesmepl 100.00 kr. stort C er valuta *@
+        </section>
+
+        <section class="active-bets" aria-labelledby="active-bets-heading">
+            <h2 id="active-bets-heading">Active bets</h2>
+            @if (Model.ActiveBets.Count == 0)
+            {
+                <p>You have no active bets.</p>
+            }
+            else
+            {
+                <div class="active-bet-list">
+                    @foreach (var bet in Model.ActiveBets)
+                    {
+                        <article class="active-bet">
+                            <h3>@bet.Team1Name vs @bet.Team2Name</h3>
+                            <p>Kick-off: @bet.Kickoff.ToString("g")</p> @* g = General date / time format eksempel 03-12-2026 19:00 *@
+                            <p>Selection: @bet.Selection · Bet: @bet.Amount.ToString("C") · Odds: @bet.OddsAtPlacement</p>
+                        </article>
+                    }
+                </div>
+            }
+        </section>
+    }
+</section>
