@@ -5,6 +5,7 @@ namespace BetBetter.RestService.BusinessLogic
     {
         IEnumerable<AccountDTO>? GetAllAccounts();
         AccountDTO? GetById(int id);
+        AccountDTO? GetByEmail(string email);
         AccountDTO? GetByFirstName(string firstName);
         int AddAccount(AccountDTO account);
         bool UpdateAccount(AccountDTO account);

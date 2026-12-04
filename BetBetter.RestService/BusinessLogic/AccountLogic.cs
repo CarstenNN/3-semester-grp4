@@ -42,6 +42,15 @@ namespace BetBetter.RestService.BusinessLogic
             throw new NotImplementedException();
         }
 
+        // Retrieves an account by email and converts it to AccountDTO
+        public AccountDTO? GetByEmail(string email)
+        {
+            Account? foundAccount = _accountAccess.GetAccountByEmail(email);
+            return foundAccount is null
+                ? null
+                : ModelConvert.AccountDTOConvert.ConvertToAccountDTO(foundAccount, withId: true);
+        }
+
         public AccountDTO? GetById(int id)
         {
             AccountDTO? foundAccountDTO = null;

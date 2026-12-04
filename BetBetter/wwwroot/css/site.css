@@ -167,3 +167,95 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+.account-page {
+  position: relative;
+  left: 50%;
+  width: 100vw;
+  min-height: calc(100vh - 180px);
+  margin-left: -50vw;
+  padding: 1px 20px 40px;
+  box-sizing: border-box;
+  background: #1e293b;
+}
+
+.dashboard-card {
+  max-width: 772px;
+  margin: 12px auto;
+  padding: 34px;
+  border-radius: 12px;
+  background: #334155;
+  color: #ffffff;
+}
+
+.dashboard-card h1 {
+  margin: 0 0 8px;
+  font-size: clamp(2rem, 5vw, 2.5rem);
+  font-weight: 500;
+}
+
+.account-name {
+  margin: 0 0 20px;
+  color: #cbd5e1;
+  font-size: 1.125rem;
+}
+
+.balance-panel {
+  margin-bottom: 28px;
+  padding: 16px;
+  border-radius: 8px;
+  background: #1e293b;
+}
+
+.balance-panel h2,
+.active-bets h2 {
+  margin: 0 0 12px;
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.balance-value {
+  margin: 0;
+  color: #6ee7a8;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.active-bet-list {
+  display: grid;
+  gap: 12px;
+}
+
+.active-bet {
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: #1e293b;
+}
+
+.active-bet h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+.active-bet p {
+  margin: 0 0 6px;
+  color: #cbd5e1;
+}
+
+.active-bet p:last-child {
+  margin-bottom: 0;
+}
+
+.dashboard-error {
+  color: #fecaca;
+}
+
+@media (max-width: 575.98px) {
+  .account-page {
+    padding: 1px 12px 32px;
+  }
+
+  .dashboard-card {
+    padding: 24px 20px;
+  }
+}

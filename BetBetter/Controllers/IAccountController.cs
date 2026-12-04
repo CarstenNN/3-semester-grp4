@@ -7,10 +7,8 @@ namespace BetBetter.MVC.Controllers
         /*
          * Interface for Account related controller operations
          */
+        Task<Account?> GetAccountById(int id);
 
-        Account? GetAccountById(int id);
-
-        Account? GetAccountByEmail(string email);
-
+        Task<Account?> GetAccountByEmail(string email);
     }
 }

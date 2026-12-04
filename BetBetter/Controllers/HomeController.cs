@@ -1,19 +1,18 @@
-using BetBetter.DataAccess.DatabaseAccess;
-using BetBetter.DataAccess.Model;
 using BetBetter.Models;
 using BetBetter.MVC.Models;
 using Microsoft.AspNetCore.Mvc;
-using System.Diagnostics;
+using System.Net;
+using System.Net.Http.Json;
 
 namespace BetBetter.Controllers
 {
     public class HomeController : Controller
     {
-        private readonly BetAccess _betAccess;
+        private readonly HttpClient _httpClient;
 
-        public HomeController(IConfiguration configuration)
+        public HomeController(IHttpClientFactory httpClientFactory)
         {
-            _betAccess = new BetAccess(configuration);
+            _httpClient = httpClientFactory.CreateClient("RestService");
         }
 
         public IActionResult Index()
@@ -66,7 +65,7 @@ namespace BetBetter.Controllers
         }
 
         [HttpPost]
-        public IActionResult PlaceBet([FromBody] BetRequest request)
+        public async Task<IActionResult> PlaceBet([FromBody] BetRequest request)
         {
             if (request is null || request.MatchId <= 0 || request.Amount <= 0)
             {
@@ -78,27 +77,23 @@ namespace BetBetter.Controllers
                 return BadRequest("Invalid bet selection.");
             }
 
-            var bet = new Bet
+            using HttpResponseMessage response = await _httpClient.PostAsJsonAsync("api/bets", new
             {
                 AccountId = 1,
-                MatchId = request.MatchId,
-                Amount = request.Amount,
-                Selection = request.Selection
-            };
+                request.MatchId,
+                request.Amount,
+                request.Selection
+            });
 
-            try
+            if (response.StatusCode == HttpStatusCode.BadRequest)
             {
-                int betId = _betAccess.CreateBet(bet);
-                return Ok(new { betId });
+                string? errorMessage = await response.Content.ReadFromJsonAsync<string>();
+                return BadRequest(errorMessage);
             }
-            catch (ArgumentException exception)
-            {
-                return BadRequest(exception.Message);
-            }
-            catch (InvalidOperationException exception)
-            {
-                return BadRequest(exception.Message);
-            }
+
+            response.EnsureSuccessStatusCode();
+            int betId = await response.Content.ReadFromJsonAsync<int>();
+            return Ok(new { betId });
         }
     }
 }

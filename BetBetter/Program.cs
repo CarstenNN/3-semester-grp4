@@ -1,8 +1,19 @@
+using BetBetter.MVC.Controllers;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 builder.Services.AddSession();
+
+// Add HttpClient for RestService
+builder.Services.AddHttpClient("RestService", client =>
+{
+    var baseUrl = builder.Configuration["RestService:BaseUrl"]
+        ?? throw new InvalidOperationException("RestService:BaseUrl is not configured.");
+    client.BaseAddress = new Uri(baseUrl, UriKind.Absolute);
+});
+builder.Services.AddScoped<IAccountController, AccountController>();
 
 var app = builder.Build();
 

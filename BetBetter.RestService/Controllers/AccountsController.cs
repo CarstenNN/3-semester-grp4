@@ -68,6 +68,19 @@ namespace BetBetter.RestService.Controllers
             return foundReturn;
         }
 
+        // GET api/accounts/by-email?email=user@example.com
+        [HttpGet("by-email")]
+        public ActionResult<AccountDTO> GetAccountByEmail([FromQuery] string email)
+        {
+            if (string.IsNullOrWhiteSpace(email))
+            {
+                return BadRequest();
+            }
+
+            AccountDTO? foundAccount = _accountLogic.GetByEmail(email);
+            return foundAccount is null ? NotFound() : Ok(foundAccount);
+        }
+
         // POST api/accounts
         [HttpPost]
         public void Post([FromBody] string value)

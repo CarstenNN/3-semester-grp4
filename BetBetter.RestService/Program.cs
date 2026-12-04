@@ -13,6 +13,8 @@ builder.Services.AddSwaggerGen();
 
 builder.Services.AddScoped<IAccountLogic, AccountLogic>();
 builder.Services.AddScoped<IAccountAccess, AccountAccess>();
+builder.Services.AddScoped<IBetLogic, BetLogic>();
+builder.Services.AddScoped<IBetAccess, BetAccess>();
 builder.Services.AddScoped<IBettingGroupLogic, BettingGroupLogic>();
 builder.Services.AddScoped<IBettingGroupAccess, BettingGroupAccess>();
 builder.Services.AddScoped<IMembershipLogic, MembershipLogic>();
