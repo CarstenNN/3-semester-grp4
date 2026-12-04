@@ -28,7 +28,6 @@ namespace BetBetter.Controllers
         }
 
         [HttpPost]
-        [ValidateAntiForgeryToken]
         public IActionResult SelectRole(string role)
         {
             if (role != "User" && role != "Admin")
@@ -40,7 +39,7 @@ namespace BetBetter.Controllers
 
             return role == "Admin"
                 ? RedirectToAction(nameof(Admin))
-                : RedirectToAction(nameof(PlaceBet));
+                : RedirectToAction(nameof(Account));
         }
 
         [HttpGet]
@@ -100,12 +99,6 @@ namespace BetBetter.Controllers
             {
                 return BadRequest(exception.Message);
             }
-        }
-
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
-        {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
         }
     }
 }
