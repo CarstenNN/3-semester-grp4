@@ -21,7 +21,7 @@ namespace BetBetter.ClientDesktop.ServiceAccess
         public async Task<HttpResponseMessage?> CallServiceGetAsync()
         {
             HttpResponseMessage? hrm = null;
-            if(UseUrl != null)
+            if (UseUrl != null)
             {
                 hrm = await _httpEnabler.GetAsync(UseUrl);
             }
@@ -42,7 +42,7 @@ namespace BetBetter.ClientDesktop.ServiceAccess
         //Performs HTTP Put request
         public async Task<HttpResponseMessage?> CallServicePutAsync(StringContent putJson)
         {
-          throw new NotImplementedException();
+            throw new NotImplementedException();
         }
 
         //Performs HTTP Delete request

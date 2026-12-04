@@ -102,7 +102,7 @@
             // 
             button1.Location = new Point(6, 39);
             button1.Name = "button1";
-            button1.Size = new Size(112, 34);
+            button1.Size = new Size(131, 34);
             button1.TabIndex = 1;
             button1.Text = "Get Matches";
             button1.UseVisualStyleBackColor = true;

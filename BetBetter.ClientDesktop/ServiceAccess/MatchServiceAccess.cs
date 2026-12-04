@@ -47,10 +47,9 @@ namespace BetBetter.ClientDesktop.ServiceAccess
                     }
                     else if (ServiceResponse.StatusCode == HttpStatusCode.NoContent)
                     {
-                        matchesFromService = new List<Match>();
+                        matchesFromService = [];
                     }
                 }
-
                 else
                 {
                     Debug.WriteLine("Errer: HTTP statuscode is out of the 200-range");
