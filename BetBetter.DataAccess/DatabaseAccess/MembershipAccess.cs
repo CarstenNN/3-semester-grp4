@@ -14,7 +14,8 @@ namespace BetBetter.DataAccess.DatabaseAccess
 
         public MembershipAccess(IConfiguration inConfig)
         {
-            _connectionString = inConfig.GetConnectionString("BetBetterConnection");
+            _connectionString = inConfig.GetConnectionString("BetBetterConnection")
+                ?? throw new InvalidOperationException("Connectionstring mangler");
         }
         public bool JoinBettingGroup(int accountId, int bettingGroupId)
         {
@@ -34,15 +35,9 @@ namespace BetBetter.DataAccess.DatabaseAccess
 
                         if (maxMembers == null || maxMembers < 2)
                         {
-                            transaction.Commit();
+                            transaction.Rollback();
                             return false;
                         }
-
-                        // Tjekker om account allerede er medlem af en bettinggruppe
-                        int? currentGroupId = con.QueryFirstOrDefault<int?>(
-                            "SELECT bettingGroupId " +
-                            "FROM Account " +
-                            "WHERE id = @accountId", new { accountId }, transaction);
 
                         // Tjekker om account findes
                         int accountExists = con.QueryFirstOrDefault<int>(
@@ -50,16 +45,22 @@ namespace BetBetter.DataAccess.DatabaseAccess
                             "FROM Account " +
                             "WHERE id = @accountId", new { accountId }, transaction);
 
-                        if (accountExists == 0 || accountExists > 1)
+                        // Tjekker om account allerede er medlem af en bettinggruppe
+                        int? currentGroupId = con.QueryFirstOrDefault<int?>(
+                            "SELECT bettingGroupId " +
+                            "FROM Account " +
+                            "WHERE id = @accountId", new { accountId }, transaction);
+
+                        if (accountExists != 1)
                         {
                             // Accounten findes ikke
-                            transaction.Commit();
+                            transaction.Rollback();
                             return false;
                         }
                         if (currentGroupId != null)
                         {
                             // Accounten er allerede medlem af en bettinggruppe
-                            transaction.Commit();
+                            transaction.Rollback();
                             return false;
                         }
 
@@ -75,7 +76,7 @@ namespace BetBetter.DataAccess.DatabaseAccess
                         // Hvis gruppen er fyldt, kan vi ikke tilføje accounten
                         if (currentMembers >= maxMembers)
                         {
-                            transaction.Commit();
+                            transaction.Rollback();
                             return false;
                         }
                         // Opdaterer accountens bettingGroupId, hvis der er plads i gruppen

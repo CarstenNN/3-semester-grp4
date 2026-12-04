@@ -32,8 +32,7 @@ namespace BetBetter.DataAccess.DatabaseAccess
             // Tjekker om den indtastede værdi, newTransaction.Amount, stemmer overens med en afrundet værdi af newTransaction.
             // Dette sikre at vores brugere ikke forsøger at indsætte beløb med 3 eller flere decimaler.
             // Tal med 3 eller flere decimaler afrundes til nærmeste tal på andet decimal. 1 eller færre erstatter manglende decimal med 0.
-            if (decimal.Round(newTransaction.Amount, 2)
-                != newTransaction.Amount) throw new ArgumentException("Maksimalt to decimaler");
+            if (decimal.Round(newTransaction.Amount, 2) != newTransaction.Amount) throw new ArgumentException("Maksimalt to decimaler");
 
             if (newTransaction.Type != Transaction.TransactionType.Deposit)
                 throw new ArgumentException("Ugyldig TransaktionsType");

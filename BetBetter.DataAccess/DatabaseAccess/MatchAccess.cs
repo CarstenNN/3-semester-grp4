@@ -17,7 +17,8 @@ namespace BetBetter.DataAccess.DatabaseAccess
 
         public MatchAccess(IConfiguration inConfig)
         {
-            _connectionString = inConfig.GetConnectionString("BetBetterConnection");
+            _connectionString = inConfig.GetConnectionString("BetBetterConnection")
+                ?? throw new InvalidOperationException("Connectionstring mangler");
         }
         public IEnumerable<Match>? GetMatchesAll()
         {
