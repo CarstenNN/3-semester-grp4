@@ -64,6 +64,12 @@ namespace BetBetter.Controllers
             return View(model);
         }
 
+        [HttpGet]
+        public IActionResult BettingGroup()
+        {
+            return View();
+        }
+
         [HttpPost]
         public async Task<IActionResult> PlaceBet([FromBody] BetRequest request)
         {
