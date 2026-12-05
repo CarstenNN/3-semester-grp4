@@ -17,6 +17,7 @@ builder.Services.AddScoped<IBettingGroupLogic, BettingGroupLogic>();
 builder.Services.AddScoped<IBettingGroupAccess, BettingGroupAccess>();
 builder.Services.AddScoped<IMembershipLogic, MembershipLogic>();
 builder.Services.AddScoped<IMembershipAccess, MembershipAccess>();
+builder.Services.AddScoped<IBetAccess, BetAccess>();
 
 var app = builder.Build();
 
