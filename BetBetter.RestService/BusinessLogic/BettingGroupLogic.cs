@@ -12,14 +12,14 @@ namespace BetBetter.RestService.BusinessLogic
         {
             _bettingGroupAccess = bettingGroupAccess;
         }
-        public int AddBettingGroup(CreateBettingGroupDTO bettingGroup)
+        public int CreateBettingGroup(CreateBettingGroupDTO bettingGroup)
         {
-            if (string.IsNullOrEmpty(bettingGroup.GroupName) || bettingGroup.MaxMembers <= 0)
+            if (string.IsNullOrEmpty(bettingGroup.GroupName) || bettingGroup.MaxMembers <= 0 || bettingGroup.MembersCount < 0)
             {
                 throw new ArgumentException("Invalid betting group data");
             }
 
-            return _bettingGroupAccess.AddBettingGroup(ModelConvert.BettingGroupDTOConvert.ConvertToBettingGroup(bettingGroup));
+            return _bettingGroupAccess.CreateBettingGroup(ModelConvert.BettingGroupDTOConvert.ConvertToBettingGroup(bettingGroup));
 
         }
 

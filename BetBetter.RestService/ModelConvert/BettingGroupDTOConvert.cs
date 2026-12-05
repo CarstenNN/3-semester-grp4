@@ -30,7 +30,8 @@ namespace BetBetter.RestService.ModelConvert
             return new BettingGroup
             {
                 GroupName = createDTO.GroupName,
-                MaxMembers = createDTO.MaxMembers
+                MaxMembers = createDTO.MaxMembers,
+                MembersCount = createDTO.MembersCount
             };
         }
     }

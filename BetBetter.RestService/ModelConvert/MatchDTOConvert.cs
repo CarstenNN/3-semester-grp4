@@ -40,5 +40,11 @@ namespace BetBetter.RestService.ModelConvert
             }
             return aMatchDTO;
         }
+
+        public static Match ConvertToMatch(MatchDTO updatedMatch)
+        {
+            return new Match(updatedMatch.Id, updatedMatch.Team1Id, updatedMatch.Team2Id, 
+                updatedMatch.Kickoff, updatedMatch.Odds1, updatedMatch.OddsX, updatedMatch.Odds2, updatedMatch.FinalResult);
+        }
     }
 }

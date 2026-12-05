@@ -38,5 +38,16 @@ namespace BetBetter.DataAccess.DatabaseAccess
                 return con.Query<Match>(queryString, new { id = targetId }).FirstOrDefault();
             }
         }
+
+        public bool UpdateMatch(Match matchToUpdate)
+        {
+            using SqlConnection con = new(_connectionString);
+            int rowsAffected = con.Execute(
+                "UPDATE [Match] " +
+                "SET team1Id = @Team1Id, team2Id = @Team2Id, kickoff = @Kickoff, " +
+                "odds1 = @Odds1, oddsx = @OddsX, odds2 = @Odds2, finalresult = @FinalResult " +
+                "WHERE id = @Id", matchToUpdate);
+            return rowsAffected == 1;
+        }
     }
 }

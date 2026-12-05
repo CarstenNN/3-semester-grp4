@@ -11,7 +11,7 @@ namespace BetBetter.DataAccess.DatabaseAccess.Interfaces
         IEnumerable<BettingGroup> GetBettingGroupAll();
         BettingGroup? GetBettingGroupById(int targetId);
         BettingGroup? GetBettingGroupByName(string targetGroupname);
-        int AddBettingGroup(BettingGroup bettingGroup);
+        int CreateBettingGroup(BettingGroup bettingGroup);
         bool DeleteBettingGroupById(int id);
 
     }

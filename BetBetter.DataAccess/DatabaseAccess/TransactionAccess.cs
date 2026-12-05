@@ -1,5 +1,6 @@
 ﻿using BetBetter.DataAccess.DatabaseAccess.Interfaces;
 using BetBetter.DataAccess.Model;
+using Dapper;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
 using System;
@@ -19,14 +20,13 @@ namespace BetBetter.DataAccess.DatabaseAccess
                 ?? throw new InvalidOperationException("ConnectionString");
         }
 
-        public int Deposit(Transaction newTransaction)
+        public int Deposit(Transaction newTransaction) 
         {
             // Input validation
 
-            if (newTransaction == null) 
-                throw new ArgumentNullException(nameof(newTransaction));
+            ArgumentNullException.ThrowIfNull(newTransaction);
 
-            if (newTransaction.Amount <= 0) 
+            if (newTransaction.Amount <= 0)
                 throw new ArgumentException("Beløbet skal være over 0");
 
             // Tjekker om den indtastede værdi, newTransaction.Amount, stemmer overens med en afrundet værdi af newTransaction.
@@ -47,41 +47,38 @@ namespace BetBetter.DataAccess.DatabaseAccess
                     {
                         // Opdaterer balance på den specifikke Account.
                         string balanceQuery = @"
-                            UPDATE Account SET balance = balance + @amount
-                            WHERE id = @accountId";
+                        UPDATE Account SET balance = balance + @amount
+                        WHERE id = @accountId";
 
-                        using (SqlCommand balanceCommand = new(balanceQuery, con, transaction))
-                        {
-                            balanceCommand.Parameters.AddWithValue("@accountId", newTransaction.AccountId);
+                        int rowsAffected = con.Execute(
+                            balanceQuery,
+                            new
+                            {
+                                accountId = newTransaction.AccountId,
+                                amount = newTransaction.Amount
+                            },
+                            transaction);
 
-                            balanceCommand.Parameters.AddWithValue("@amount", newTransaction.Amount);
+                        if (rowsAffected != 1) throw new InvalidOperationException("Kontoen eksistere ikke");
 
-                            int rowsAffected = balanceCommand.ExecuteNonQuery();
-
-                            if (rowsAffected != 1) throw new InvalidOperationException("Kontoen eksistere ikke");
-
-                            //// Temporary exception for rollback testing
-                            //throw new InvalidOperationException("Simuleret fejl til rollback-test");
-                        }
+                        //// Temporary exception for rollback testing
+                        //throw new InvalidOperationException("Simuleret fejl til rollback-test");
 
                         // Persisterer transaktionen i transaction-tabellen
                         string insertQuery = @"
-                            INSERT INTO [Transaction] (accountId, amount, transactionType)
-                            OUTPUT INSERTED.id
-                            VALUES (@accountId, @amount, @transactionType)";
+                        INSERT INTO [Transaction] (accountId, amount, transactionType)
+                        OUTPUT INSERTED.id
+                        VALUES (@accountId, @amount, @transactionType)";
 
-                        int transactionId;
-
-                        using (SqlCommand insertCommand = new(insertQuery, con, transaction))
-                        {
-                            insertCommand.Parameters.AddWithValue("@accountId", newTransaction.AccountId);
-
-                            insertCommand.Parameters.AddWithValue("@amount", newTransaction.Amount);
-
-                            insertCommand.Parameters.AddWithValue("@transactionType", newTransaction.Type.ToString().ToUpperInvariant());
-
-                            transactionId = Convert.ToInt32(insertCommand.ExecuteScalar());
-                        }
+                        int transactionId = con.ExecuteScalar<int>(
+                            insertQuery,
+                            new
+                            {
+                                accountId = newTransaction.AccountId,
+                                amount = newTransaction.Amount,
+                                transactionType = newTransaction.Type.ToString().ToUpperInvariant()
+                            },
+                            transaction);
 
                         transaction.Commit();
 
@@ -123,41 +120,38 @@ namespace BetBetter.DataAccess.DatabaseAccess
                     {
                         // Update account balance
                         string balanceQuery = @"
-                            UPDATE Account
-                            SET balance = balance - @amount
-                            WHERE id = @accountId
-                            AND balance >= @amount";
+                    UPDATE Account
+                    SET balance = balance - @amount
+                    WHERE id = @accountId
+                    AND balance >= @amount";
 
-                        using (SqlCommand balanceCommand = new(balanceQuery, con, transaction))
-                        {
-                            balanceCommand.Parameters.AddWithValue("@accountId", newTransaction.AccountId);
+                        int rowsAffected = con.Execute(
+                            balanceQuery,
+                            new
+                            {
+                                accountId = newTransaction.AccountId,
+                                amount = newTransaction.Amount
+                            },
+                            transaction);
 
-                            balanceCommand.Parameters.AddWithValue("@amount", newTransaction.Amount);
-
-                            int rowsAffected = balanceCommand.ExecuteNonQuery();
-
-                            if (rowsAffected != 1) throw new InvalidOperationException("Utilstrækkelig saldo eller kontoen eksisterer ikke");
-                        }
+                        if (rowsAffected != 1) throw new InvalidOperationException("Utilstrækkelig saldo eller kontoen eksisterer ikke");
 
                         // Insert transaction
                         string insertQuery = @"
-                            INSERT INTO [Transaction]
-                            (accountId, amount, transactionType)
-                            OUTPUT INSERTED.id
-                            VALUES (@accountId, @amount, @transactionType)";
+                        INSERT INTO [Transaction]
+                        (accountId, amount, transactionType)
+                        OUTPUT INSERTED.id
+                        VALUES (@accountId, @amount, @transactionType)";
 
-                        int transactionId;
-
-                        using (SqlCommand insertCommand = new(insertQuery, con, transaction))
-                        {
-                            insertCommand.Parameters.AddWithValue("@accountId", newTransaction.AccountId);
-
-                            insertCommand.Parameters.AddWithValue("@amount", newTransaction.Amount);
-
-                            insertCommand.Parameters.AddWithValue("@transactionType", newTransaction.Type.ToString().ToUpperInvariant());
-
-                            transactionId = Convert.ToInt32(insertCommand.ExecuteScalar());
-                        }
+                        int transactionId = con.ExecuteScalar<int>(
+                            insertQuery,
+                            new
+                            {
+                                accountId = newTransaction.AccountId,
+                                amount = newTransaction.Amount,
+                                transactionType = newTransaction.Type.ToString().ToUpperInvariant()
+                            },
+                            transaction);
 
                         transaction.Commit();
 

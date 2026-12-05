@@ -72,13 +72,13 @@ namespace BetBetter.RestService.Controllers
 
         // POST api/<BettingGroupsController>
         [HttpPost]
-        public ActionResult<int> AddBettingGroup([FromBody] CreateBettingGroupDTO bettingGroupDTO)
+        public ActionResult<int> CreateBettingGroup([FromBody] CreateBettingGroupDTO bettingGroupDTO)
         {
             ActionResult<int> foundReturn;
 
             try
             {
-                int newId = _bettingGroupLogic.AddBettingGroup(bettingGroupDTO);
+                int newId = _bettingGroupLogic.CreateBettingGroup(bettingGroupDTO);
                 foundReturn = CreatedAtAction(nameof(GetBettingGroupById), new { id = newId }, newId);
             }
             catch (ArgumentException ex)

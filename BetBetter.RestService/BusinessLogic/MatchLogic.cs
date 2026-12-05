@@ -50,5 +50,31 @@ namespace BetBetter.RestService.BusinessLogic
             }
             return foundMatchDTO;
         }
+
+        public bool UpdateMatch(MatchDTO updatedMatch)
+        {
+            if (updatedMatch is null || updatedMatch.Id <= 0)
+            {
+                throw new ArgumentException("Invalid match data");
+            }
+
+            if (updatedMatch.Team1Id <= 0 || updatedMatch.Team2Id <= 0 || updatedMatch.Team1Id == updatedMatch.Team2Id)
+            {
+                throw new ArgumentException("Invalid team IDs");
+            }
+
+            if (updatedMatch.Kickoff <= DateTime.Now)
+            {
+                throw new ArgumentException("Kickoff time must be in the future");
+            }
+
+            if (updatedMatch.Odds1 <= 1 || updatedMatch.OddsX <= 1 || updatedMatch.Odds2 <= 1)
+            {
+                throw new ArgumentException("Odds must be greater than 1"); // Vi skal jo vinde nogle penge
+            }
+
+
+            return _matchAccess.UpdateMatch(ModelConvert.MatchDTOConvert.ConvertToMatch(updatedMatch));
+        }
     }
 }

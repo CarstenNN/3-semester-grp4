@@ -12,12 +12,8 @@ namespace BetBetter.RestService.BusinessLogic
         {
             _accountAccess = inAccountAccess;
         }
-        public int AddAccount(AccountDTO accountToAdd)
-        {
-            throw new NotImplementedException();
-        }
 
-        public bool DeleteAccountById(int id)
+        public AccountDTO? GetAccountByEmail(string email)
         {
             throw new NotImplementedException();
         }
@@ -35,11 +31,6 @@ namespace BetBetter.RestService.BusinessLogic
                 foundAccounts = null;
             }
             return foundAccounts;
-        }
-
-        public AccountDTO? GetByFirstName(string firstName)
-        {
-            throw new NotImplementedException();
         }
 
         public AccountDTO? GetById(int id)
@@ -62,11 +53,6 @@ namespace BetBetter.RestService.BusinessLogic
                 foundAccountDTO = null;
             }
             return foundAccountDTO;
-        }
-
-        public bool UpdateAccount(AccountDTO account)
-        {
-            throw new NotImplementedException();
         }
     }
 }
