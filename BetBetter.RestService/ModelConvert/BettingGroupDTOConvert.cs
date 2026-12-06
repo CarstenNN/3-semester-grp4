@@ -11,7 +11,8 @@ namespace BetBetter.RestService.ModelConvert
             {
                 Id = foundBettingGroup.Id,
                 GroupName = foundBettingGroup.GroupName,
-                MaxMembers = foundBettingGroup.MaxMembers
+                MaxMembers = BettingGroup.MaximumGroupMembers,
+                CurrentMembers = foundBettingGroup.CurrentMembers
             };
         }
 
@@ -30,7 +31,7 @@ namespace BetBetter.RestService.ModelConvert
             return new BettingGroup
             {
                 GroupName = createDTO.GroupName,
-                MaxMembers = createDTO.MaxMembers
+                MaxMembers = BettingGroup.MaximumGroupMembers
             };
         }
     }

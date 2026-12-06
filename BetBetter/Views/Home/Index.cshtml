@@ -1,4 +1,6 @@
-﻿@{
+﻿@model BetBetter.MVC.Models.UserSelectionViewModel
+
+@{
     ViewData["Title"] = "BetBetter";
 }
 
@@ -6,9 +8,16 @@
     <p class="home-eyebrow">Welcome to</p>
     <h1>BetBetter</h1>
     <p class="home-intro">Better and easier to bet by betting better</p>
-    <p>Choose how you want to continue:</p>
-    <form class="home-actions" asp-controller="Home" asp-action="SelectRole" method="post">
-        <button class="account-action" type="submit" name="role" value="User">User</button>
-        <button class="secondary-action" type="submit" name="role" value="Admin">Admin</button>
-    </form>
+    <p>Choose a user:</p>
+    @if (Model.ErrorMessage is not null)
+    {
+        <p role="alert">@Model.ErrorMessage</p>
+    }
+    else
+    {
+        <form class="home-actions" asp-controller="Home" asp-action="SelectUser" method="post">
+            <button class="account-action" type="submit" name="userId" value="@Model.Users[0].Id">User</button>
+            <button class="secondary-action" type="submit" name="userId" value="@Model.Users[1].Id">User 2</button>
+        </form>
+    }
 </section>

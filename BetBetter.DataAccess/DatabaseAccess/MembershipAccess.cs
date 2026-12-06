@@ -2,6 +2,7 @@
 using Microsoft.Extensions.Configuration;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Text;
 using Dapper;
 using BetBetter.DataAccess.DatabaseAccess.Interfaces;
@@ -22,17 +23,17 @@ namespace BetBetter.DataAccess.DatabaseAccess
             {
                 con.Open();
 
-                using (SqlTransaction transaction = con.BeginTransaction())
+                using (SqlTransaction transaction = con.BeginTransaction(IsolationLevel.Serializable))
                 {
                     try
                     {
-                        // Finder maksimalt antal medlemmer for bettinggruppen
-                        int? maxMembers = con.QueryFirstOrDefault<int?>(
-                            "SELECT maxMembers " +
+                        // Tjekker om bettinggruppen findes, og COUNT(*) tæller antallet af accounts i bettinggruppen, hvis den findes. Hvis den ikke findes, returneres 0.
+                        int groupExists = con.QueryFirstOrDefault<int>(
+                            "SELECT COUNT(*) " +
                             "FROM BettingGroup " +
                             "WHERE id = @bettingGroupId", new { bettingGroupId }, transaction);
 
-                        if (maxMembers == null || maxMembers < 2)
+                        if (groupExists == 0)
                         {
                             transaction.Commit();
                             return false;
@@ -73,7 +74,7 @@ namespace BetBetter.DataAccess.DatabaseAccess
                             "WHERE bettingGroupId = @bettingGroupId", new { bettingGroupId }, transaction);
 
                         // Hvis gruppen er fyldt, kan vi ikke tilføje accounten
-                        if (currentMembers >= maxMembers)
+                        if (currentMembers >= BetBetter.DataAccess.Model.BettingGroup.MaximumGroupMembers)
                         {
                             transaction.Commit();
                             return false;

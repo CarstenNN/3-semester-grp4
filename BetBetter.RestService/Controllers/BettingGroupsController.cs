@@ -94,7 +94,7 @@ namespace BetBetter.RestService.Controllers
         //{
         //}
 
-        [HttpPut("/join")]
+        [HttpPut("join")]
         public IActionResult JoinBettingGroup([FromBody] JoinBettingGroupDTO joinRequest)
         {
             if (joinRequest.AccountId <= 0 || joinRequest.BettingGroupId <= 0)

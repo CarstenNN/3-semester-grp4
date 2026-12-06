@@ -4,8 +4,9 @@
     {
 
         public int Id { get; set; }
-        public string GroupName { get; set; }
-        public int MaxMembers { get; set; }
+        public string GroupName { get; set; } = string.Empty;
+        public int MaxMembers { get; set; } = BetBetter.DataAccess.Model.BettingGroup.MaximumGroupMembers;
+        public int CurrentMembers { get; set; }
 
         public BettingGroupDTO(int inId, string inGroupName, int inMaxMembers)
         {

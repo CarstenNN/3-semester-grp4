@@ -1,3 +1,50 @@
-﻿@{
-    ViewData["Title"] = "Betting Group";
+﻿@model List<BetBetter.DataAccess.Model.BettingGroup>
+
+@{
+    ViewData["Title"] = "Betting Groups";
 }
+
+<section class="betting-groups-page">
+    <div class="betting-groups-card">
+        <h1>Betting groups</h1>
+        <p class="betting-groups-intro">Join a group and compete with other accounts. Each group has up to 8 places.</p>
+
+        @if (ViewBag.BettingGroupError is string errorMessage)
+        {
+            <p class="betting-group-error" role="alert">@errorMessage</p>
+        }
+
+        @if (ViewBag.BettingGroupMessage is string message)
+        {
+            <p class="betting-group-message" role="status">@message</p>
+        }
+
+        @if (Model.Count == 0 && ViewBag.BettingGroupError is null)
+        {
+            <p>No betting groups are available right now.</p>
+        }
+        else
+        {
+            <div class="betting-group-list">
+                @foreach (var group in Model)
+                {
+                    var capacity = BetBetter.DataAccess.Model.BettingGroup.MaximumGroupMembers; @*Capacity bestemmer maks antal medlemmer i en gruppe = 8*@
+                    var memberCount = Math.Clamp(group.CurrentMembers, 0, capacity); @*Clamp bestmmer rækkevidden som er aktulle antal medlemmer, og den går fra nul og op over nul, til og med 8 og ikke over 8*@
+                    var placesLeft = capacity - memberCount; @*placesLeft bestemmer hvor mange pladser der er tilbage i gruppen, og det er lig med kapacitet minus antal medlemmer*@
+
+                    <article class="betting-group-item">
+                        <h2>@group.GroupName</h2>
+                        <p>@memberCount of @capacity places taken · @placesLeft places left</p>
+                        <progress value="@memberCount" max="@capacity" aria-label="@memberCount of @capacity places taken"></progress> @*Viser status baren under antal medlemmer*@
+                        <form asp-controller="Home" asp-action="JoinBettingGroup" method="post">
+                            <input type="hidden" name="bettingGroupId" value="@group.Id" />
+                            <button class="btn btn-primary" type="submit" disabled="@(placesLeft == 0)">
+                                @(placesLeft == 0 ? "Group full" : "Join betting group")
+                            </button>
+                        </form>
+                    </article>
+                }
+            </div>
+        }
+    </div>
+</section>

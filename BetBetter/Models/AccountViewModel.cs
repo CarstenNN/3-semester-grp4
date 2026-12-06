@@ -1,5 +1,12 @@
-﻿namespace BetBetter.MVC.Models
+﻿using BetBetter.DataAccess.Model;
+
+namespace BetBetter.MVC.Models
 {
+    public class UserSelectionViewModel
+    {
+        public List<Account> Users { get; set; } = [];
+        public string? ErrorMessage { get; set; }
+    }
 
     public class AccountDashBoardViewModel
     {

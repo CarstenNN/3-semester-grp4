@@ -47,7 +47,9 @@ namespace BetBetter.DataAccess.DatabaseAccess
         {
             using (SqlConnection con = new(_connectionString))
             {
-                string queryString = "SELECT * FROM BettingGroup";
+                string queryString = "SELECT BettingGroup.*, " +
+                    "(SELECT COUNT(*) FROM Account WHERE bettingGroupId = BettingGroup.id) AS CurrentMembers " +
+                    "FROM BettingGroup";
                 return con.Query<BettingGroup>(queryString).ToList();
 
             }
@@ -57,7 +59,9 @@ namespace BetBetter.DataAccess.DatabaseAccess
         {
             using (SqlConnection con = new(_connectionString))
             {
-                string queryString = "Select * from BettingGroup where id = @id";
+                string queryString = "SELECT BettingGroup.*, " +
+                    "(SELECT COUNT(*) FROM Account WHERE bettingGroupId = BettingGroup.id) AS CurrentMembers " +
+                    "FROM BettingGroup WHERE id = @id";
                 return con.Query<BettingGroup>(queryString, new { id = targetId }).FirstOrDefault();
             }
         }
@@ -66,7 +70,9 @@ namespace BetBetter.DataAccess.DatabaseAccess
         {
             using (SqlConnection con = new(_connectionString))
             {
-                string queryString = "Select * from BettingGroup where groupname = @groupname";
+                string queryString = "SELECT BettingGroup.*, " +
+                    "(SELECT COUNT(*) FROM Account WHERE bettingGroupId = BettingGroup.id) AS CurrentMembers " +
+                    "FROM BettingGroup WHERE groupname = @groupname";
                 return con.Query<BettingGroup>(queryString, new { groupname = targetGroupName }).FirstOrDefault();
             }
         }

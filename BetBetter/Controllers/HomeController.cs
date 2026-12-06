@@ -1,6 +1,9 @@
+using BetBetter.DataAccess.Model;
 using BetBetter.Models;
+using BetBetter.MVC.Controllers;
 using BetBetter.MVC.Models;
 using Microsoft.AspNetCore.Mvc;
+using System.Diagnostics;
 using System.Net;
 using System.Net.Http.Json;
 
@@ -8,16 +11,46 @@ namespace BetBetter.Controllers
 {
     public class HomeController : Controller
     {
+        // FirsDemoAccount er accountid1 og SecondDemoAccountId er accountid2, som er de to demo accounts, der kan vælges imellem.
+        // De bruger accountid 1 og 2 i databasen gennem selecteduserId, som er den valgte account, der bruges til at placere bets og join betting groups.
+        private const int FirstDemoAccountId = 1;
+        private const int SecondDemoAccountId = 2;
         private readonly HttpClient _httpClient;
+        private readonly IAccountController _accountController;
 
-        public HomeController(IHttpClientFactory httpClientFactory)
+        private int SelectedUserId => HttpContext.Session.GetInt32("SelectedUserId") ?? FirstDemoAccountId;
+
+        // HttpClientFactory bruges til at oprette en HttpClient, som bruges til at sende HTTP-forespørgsler til REST API'en.
+        // IHttpClientFactory bruges til dependency injection gennem HomeController constructoren, hvilket gør det nemmere at genbruge HttpClient og teste controlleren.
+        public HomeController(IHttpClientFactory httpClientFactory, IAccountController accountController)
         {
             _httpClient = httpClientFactory.CreateClient("RestService");
+            _accountController = accountController;
         }
 
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
-            return View();
+            var model = new UserSelectionViewModel();
+            try
+            {
+                Account? firstUser = await _accountController.GetAccountById(FirstDemoAccountId);
+                Account? secondUser = await _accountController.GetAccountById(SecondDemoAccountId);
+
+                if (firstUser is null || secondUser is null)
+                {
+                    model.ErrorMessage = "The two demo users could not be found.";
+                    return View(model);
+                }
+
+                model.Users.Add(firstUser);
+                model.Users.Add(secondUser);
+            }
+            catch (HttpRequestException)
+            {
+                model.ErrorMessage = "Users are temporarily unavailable. Please make sure the REST service is running and try again.";
+            }
+
+            return View(model);
         }
 
         [HttpGet]
@@ -27,29 +60,15 @@ namespace BetBetter.Controllers
         }
 
         [HttpPost]
-        public IActionResult SelectRole(string role)
+        public IActionResult SelectUser(int userId)
         {
-            if (role != "User" && role != "Admin")
+            if (userId != FirstDemoAccountId && userId != SecondDemoAccountId)
             {
-                return BadRequest("Invalid role selection.");
+                return BadRequest("Invalid user selection.");
             }
 
-            HttpContext.Session.SetString("SelectedRole", role);
-
-            return role == "Admin"
-                ? RedirectToAction(nameof(Admin))
-                : RedirectToAction(nameof(Account));
-        }
-
-        [HttpGet]
-        public IActionResult Admin()
-        {
-            if (HttpContext.Session.GetString("SelectedRole") != "Admin")
-            {
-                return RedirectToAction(nameof(Index));
-            }
-
-            return View();
+            HttpContext.Session.SetInt32("SelectedUserId", userId);
+            return RedirectToAction(nameof(Account));
         }
 
         public IActionResult Privacy()
@@ -58,16 +77,93 @@ namespace BetBetter.Controllers
         }
 
         [HttpGet]
-        public IActionResult Account()
+        public async Task<IActionResult> Account()
         {
             var model = new AccountDashBoardViewModel();
+            try
+            {
+                Account? user = await _accountController.GetAccountById(SelectedUserId);
+                if (user is null)
+                {
+                    return NotFound();
+                }
+
+                model.Account = new AccountViewModel
+                {
+                    Id = user.Id,
+                    Firstname = user.Firstname,
+                    Lastname = user.Lastname,
+                    Balance = user.Balance
+                };
+            }
+            catch (HttpRequestException)
+            {
+                model.ErrorMessage = "Your account is temporarily unavailable. Please make sure the REST service is running and try again.";
+            }
+
             return View(model);
         }
 
         [HttpGet]
-        public IActionResult BettingGroup()
+        public async Task<IActionResult> BettingGroup()
         {
-            return View();
+            HttpResponseMessage response;
+            try
+            {
+                response = await _httpClient.GetAsync("api/BettingGroups");
+            }
+            catch (HttpRequestException)
+            {
+                ViewBag.BettingGroupError = "Betting groups are temporarily unavailable. Please make sure the REST service is running and try again.";
+                ViewBag.BettingGroupMessage = TempData["BettingGroupMessage"];
+                return View(new List<BettingGroup>());
+            }
+
+            using (response)
+            {
+                response.EnsureSuccessStatusCode();
+                List<BettingGroup> groups = response.StatusCode == HttpStatusCode.NoContent
+                    ? []
+                    : await response.Content.ReadFromJsonAsync<List<BettingGroup>>() ?? [];
+
+                ViewBag.BettingGroupMessage = TempData["BettingGroupMessage"];
+                return View(groups);
+            }
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> JoinBettingGroup(int bettingGroupId)
+        {
+            if (bettingGroupId <= 0)
+            {
+                return BadRequest("Invalid betting group ID.");
+            }
+
+            try
+            {
+                using HttpResponseMessage response = await _httpClient.PutAsJsonAsync("api/BettingGroups/join", new
+                {
+                    AccountId = SelectedUserId,
+                    BettingGroupId = bettingGroupId
+                });
+
+                if (response.StatusCode == HttpStatusCode.BadRequest)
+                {
+                    TempData["BettingGroupMessage"] = "Could not join this group. It may be full or your account may already belong to a group.";
+                }
+                else
+                {
+                    response.EnsureSuccessStatusCode();
+                    TempData["BettingGroupMessage"] = "You joined the betting group.";
+                }
+            }
+            catch (HttpRequestException)
+            {
+                TempData["BettingGroupMessage"] = "Could not reach the betting service. Please make sure it is running and try again.";
+            }
+
+            return RedirectToAction(nameof(BettingGroup));
         }
 
         [HttpPost]
@@ -85,7 +181,7 @@ namespace BetBetter.Controllers
 
             using HttpResponseMessage response = await _httpClient.PostAsJsonAsync("api/bets", new
             {
-                AccountId = 1,
+                AccountId = SelectedUserId,
                 request.MatchId,
                 request.Amount,
                 request.Selection
@@ -100,6 +196,14 @@ namespace BetBetter.Controllers
             response.EnsureSuccessStatusCode();
             int betId = await response.Content.ReadFromJsonAsync<int>();
             return Ok(new { betId });
+        }
+
+        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+        public IActionResult Error()
+        {
+            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+
+
         }
     }
 }
