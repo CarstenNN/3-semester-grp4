@@ -23,10 +23,10 @@ namespace BetBetter.DataAccess.Test
             _accountAccess = new AccountAccess(_inConfig);
         }
 
+        //Tester deposit transaction, opdatering af balance og retunering af transaktionsId
         [Fact]
         public void Deposit_ValidTransaction()
         {
-            //Tester deposit transaction, opdatering af balance og retunering af transaktionsId
 
             // Arrange 
             int accountId = 1;
@@ -55,10 +55,10 @@ namespace BetBetter.DataAccess.Test
             Assert.Equal(balanceBefore + amount, accountAfter.Balance);
         }
 
+        //Tester withdraw transaction, opdatering af balance og retunering af transaktionsId
         [Fact]
         public void Withdraw_ValidTransaction()
         {
-            //Tester withdraw transaction, opdatering af balance og retunering af transaktionsId
 
             // Arrange
             int accountId = 1;
@@ -150,10 +150,11 @@ namespace BetBetter.DataAccess.Test
             Assert.Equal(0.00m, accountAfter.Balance);
         }
 
-        [Fact]
+        // Tester Rollback i forbindelse med med oprettelse af bet.
+        // Simuleret fejl indsat i TransactionAccess linje 64. husk at udkommentere exception efter kørsel af test
+        [Fact(Skip = "Kræver simuleret exception i BetAccess")]
         public void Deposit_OperationFails_RollsBackBalance()
         {
-            // Simuleret fejl indsat i deposit(). husk at udkommentere midlertidig exception efter kørsel af test
             
             // Arrange
             int accountId = 1;

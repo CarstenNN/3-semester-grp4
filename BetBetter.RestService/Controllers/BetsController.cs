@@ -1,7 +1,6 @@
-﻿using BetBetter.DataAccess.DatabaseAccess.Interfaces;
-using Microsoft.AspNetCore.Http;
+﻿using BetBetter.RestService.BusinessLogic;
+using BetBetter.RestService.DTO;
 using Microsoft.AspNetCore.Mvc;
-using BetBetter.DataAccess.Model;
 
 namespace BetBetter.RestService.Controllers
 {
@@ -9,21 +8,45 @@ namespace BetBetter.RestService.Controllers
     [ApiController]
     public class BetsController : ControllerBase
     {
-        private readonly IBetAccess _betAccess;
+        private readonly IBetLogic _betLogic;
 
         //Constructor for the Bet Controller with dependency injection of the IBetLogic interface
-        public BetsController(IBetAccess betAccess)
+        public BetsController(IBetLogic betLogic)
         {
-            _betAccess = betAccess;
+            _betLogic = betLogic;
         }
-            
-        // POST /api/bet
-        [HttpPost]
-        public async Task<IActionResult> CreateBet([FromBody] Bet newBet)
-        {
-            int BetId = await _betAccess.CreateBetAsync(newBet);
 
-            return StatusCode(201, new { id = BetId });
+        // POST /api/Bets
+        [HttpPost]
+        public async Task<IActionResult> CreateBet([FromBody] CreateBetDTO newBet)
+        {
+            IActionResult foundReturn;
+
+            try
+            {
+                int betId = await _betLogic.CreateBetAsync(newBet);
+
+                foundReturn = StatusCode(201, new { id = betId });
+            }
+            catch (ArgumentException exception)
+            {
+                foundReturn = BadRequest(exception.Message);
+            }
+            catch (InvalidOperationException exception)
+                when (exception.Message == "Kampen findes ikke")
+            {
+                foundReturn = NotFound(exception.Message);
+            }
+            catch (InvalidOperationException exception)
+                when (exception.Message == "Kampen er allerede startet" ||
+                      exception.Message == "Ugyldigt odds på kampen" ||
+                      exception.Message == "Oddset er ændret. Accepter det nye odds og prøv igen" ||
+                      exception.Message == "Konto findes ikke eller saldo er for lav")
+            {
+                foundReturn = Conflict(exception.Message);
+            }
+
+            return foundReturn;
         }
 
 

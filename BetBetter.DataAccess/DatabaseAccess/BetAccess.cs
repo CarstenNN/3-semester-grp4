@@ -101,6 +101,8 @@ namespace BetBetter.DataAccess.DatabaseAccess
                         }
 
                         // Insert bet
+                        
+                        // throw new InvalidOperationException("Simuleret fejl ved oprettelse af bet");
                         string insertQuery = @"
                             INSERT INTO Bet (accountId, matchId, amount, oddsAtPlacement, selection)
                             OUTPUT INSERTED.id

@@ -1,4 +1,4 @@
-﻿namespace BetBetter.RestService.DTOs
+﻿namespace BetBetter.RestService.DTO
 {
     public class CreateBetDTO
     {

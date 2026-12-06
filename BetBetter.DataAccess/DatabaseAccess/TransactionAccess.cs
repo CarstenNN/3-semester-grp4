@@ -61,7 +61,6 @@ namespace BetBetter.DataAccess.DatabaseAccess
 
                             if (rowsAffected != 1) throw new InvalidOperationException("Kontoen eksistere ikke");
 
-                            //// Temporary exception for rollback testing
                             //throw new InvalidOperationException("Simuleret fejl til rollback-test");
                         }
 
