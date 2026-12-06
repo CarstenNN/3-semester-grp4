@@ -25,7 +25,7 @@ namespace BetBetter.DataAccess.Test
 
         //Tester deposit transaction, opdatering af balance og retunering af transaktionsId
         [Fact]
-        public void Deposit_ValidTransaction()
+        public async Task Deposit_ValidTransaction()
         {
 
             // Arrange 
@@ -42,7 +42,7 @@ namespace BetBetter.DataAccess.Test
 
 
             // Act
-            int transactionId = _transactionAccess.Deposit(newTransaction);
+            int transactionId = await _transactionAccess.DepositAsync(newTransaction);
 
 
             // Assert
@@ -57,7 +57,7 @@ namespace BetBetter.DataAccess.Test
 
         //Tester withdraw transaction, opdatering af balance og retunering af transaktionsId
         [Fact]
-        public void Withdraw_ValidTransaction()
+        public async Task Withdraw_ValidTransaction()
         {
 
             // Arrange
@@ -77,7 +77,7 @@ namespace BetBetter.DataAccess.Test
 
             // Act
 
-            int transactionId = _transactionAccess.Withdraw(newTransaction);
+            int transactionId = await _transactionAccess.WithdrawAsync(newTransaction);
 
 
             //Assert
@@ -92,7 +92,7 @@ namespace BetBetter.DataAccess.Test
         }
 
         [Fact]
-        public void Withdraw_InsufficientBalance_ThrowsException()
+        public async Task Withdraw_InsufficientBalance_ThrowsException()
         {
             // Arrange
             int accountId = 1;
@@ -109,8 +109,8 @@ namespace BetBetter.DataAccess.Test
 
 
             // Act & Assert
-            Assert.Throws<InvalidOperationException>(() =>
-                _transactionAccess.Withdraw(newTransaction));
+            await Assert.ThrowsAsync<InvalidOperationException>(() =>
+                _transactionAccess.WithdrawAsync(newTransaction));
 
             Account? accountAfter = _accountAccess.GetAccountById(accountId);
 
@@ -120,7 +120,7 @@ namespace BetBetter.DataAccess.Test
         }
 
         [Fact]
-        public void Withdraw_ExactBalance_UpdatesBalanceToZero()
+        public async Task Withdraw_ExactBalance_UpdatesBalanceToZero()
         {
             // Arrange
             int accountId = 1;
@@ -137,7 +137,7 @@ namespace BetBetter.DataAccess.Test
 
 
             // Act
-            int transactionId = _transactionAccess.Withdraw(newTransaction);
+            int transactionId = await _transactionAccess.WithdrawAsync(newTransaction);
 
 
             // Assert
@@ -150,10 +150,12 @@ namespace BetBetter.DataAccess.Test
             Assert.Equal(0.00m, accountAfter.Balance);
         }
 
-        // Tester Rollback i forbindelse med med oprettelse af bet.
+        // Tester Rollback i forbindelse med oprettelse af bet.
+        // Formålet er at verificere, at RocllbackAsync() tilbagefører en alle udført saldoændring,
+        // hvis der opstår en exception inden transaktionen registreres.
         // Simuleret fejl indsat i TransactionAccess linje 64. husk at udkommentere exception efter kørsel af test
         [Fact(Skip = "Kræver simuleret exception i BetAccess")]
-        public void Deposit_OperationFails_RollsBackBalance()
+        public async Task Deposit_OperationFails_RollsBackBalance()
         {
             
             // Arrange
@@ -170,8 +172,8 @@ namespace BetBetter.DataAccess.Test
 
             // Act & Assert
             InvalidOperationException exception =
-                Assert.Throws<InvalidOperationException>(() =>
-                    _transactionAccess.Deposit(newTransaction));
+                await Assert.ThrowsAsync<InvalidOperationException>(() =>
+                    _transactionAccess.DepositAsync(newTransaction));
 
             Assert.Equal("Simuleret fejl til rollback-test",exception.Message);
 

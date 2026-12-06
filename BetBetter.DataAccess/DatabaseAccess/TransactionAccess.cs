@@ -2,6 +2,7 @@
 using BetBetter.DataAccess.Model;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
+using System.Data;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -19,7 +20,7 @@ namespace BetBetter.DataAccess.DatabaseAccess
                 ?? throw new InvalidOperationException("ConnectionString");
         }
 
-        public int Deposit(Transaction newTransaction)
+        public async Task<int> DepositAsync(Transaction newTransaction)
         {
             // Input validation
 
@@ -40,9 +41,9 @@ namespace BetBetter.DataAccess.DatabaseAccess
 
             using (SqlConnection con = new(_connectionString))
             {
-                con.Open();
+                await con.OpenAsync();
 
-                using (SqlTransaction transaction = con.BeginTransaction())
+                using (SqlTransaction transaction = (SqlTransaction) await con.BeginTransactionAsync(IsolationLevel.ReadCommitted))
                 {
                     try
                     {
@@ -57,7 +58,7 @@ namespace BetBetter.DataAccess.DatabaseAccess
 
                             balanceCommand.Parameters.AddWithValue("@amount", newTransaction.Amount);
 
-                            int rowsAffected = balanceCommand.ExecuteNonQuery();
+                            int rowsAffected = await balanceCommand.ExecuteNonQueryAsync();
 
                             if (rowsAffected != 1) throw new InvalidOperationException("Kontoen eksistere ikke");
 
@@ -80,24 +81,24 @@ namespace BetBetter.DataAccess.DatabaseAccess
 
                             insertCommand.Parameters.AddWithValue("@transactionType", newTransaction.Type.ToString().ToUpperInvariant());
 
-                            transactionId = Convert.ToInt32(insertCommand.ExecuteScalar());
+                            transactionId = Convert.ToInt32(await insertCommand.ExecuteScalarAsync());
                         }
 
-                        transaction.Commit();
+                        await transaction.CommitAsync();
 
                         return transactionId;
 
                     }
                     catch
                     {
-                        transaction.Rollback();
+                        await transaction.RollbackAsync();
                         throw;
                     }
                 }
             }
         }
 
-        public int Withdraw(Transaction newTransaction)
+        public async Task<int> WithdrawAsync(Transaction newTransaction)
         {
             // Validate input
             if (newTransaction == null)
@@ -115,9 +116,9 @@ namespace BetBetter.DataAccess.DatabaseAccess
 
             using (SqlConnection con = new(_connectionString))
             {
-                con.Open();
+                await con.OpenAsync();
 
-                using (SqlTransaction transaction = con.BeginTransaction())
+                using (SqlTransaction transaction = (SqlTransaction) await con.BeginTransactionAsync(IsolationLevel.ReadCommitted))
                 {
                     try
                     {
@@ -134,7 +135,7 @@ namespace BetBetter.DataAccess.DatabaseAccess
 
                             balanceCommand.Parameters.AddWithValue("@amount", newTransaction.Amount);
 
-                            int rowsAffected = balanceCommand.ExecuteNonQuery();
+                            int rowsAffected = await balanceCommand.ExecuteNonQueryAsync();
 
                             if (rowsAffected != 1) throw new InvalidOperationException("Utilstrækkelig saldo eller kontoen eksisterer ikke");
                         }
@@ -156,16 +157,16 @@ namespace BetBetter.DataAccess.DatabaseAccess
 
                             insertCommand.Parameters.AddWithValue("@transactionType", newTransaction.Type.ToString().ToUpperInvariant());
 
-                            transactionId = Convert.ToInt32(insertCommand.ExecuteScalar());
+                            transactionId = Convert.ToInt32(await insertCommand.ExecuteScalarAsync());
                         }
 
-                        transaction.Commit();
+                        await transaction.CommitAsync();
 
                         return transactionId;
                     }
                     catch
                     {
-                        transaction.Rollback();
+                        await transaction.RollbackAsync();
                         throw;
                     }
                 }
