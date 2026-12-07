@@ -7,7 +7,7 @@ namespace BetBetter.DataAccess.DatabaseAccess.Interfaces
 {
     public interface IAccountAccess
     {
-        IEnumerable<Account>? GetAccountAll();
+        IEnumerable<Account?>? GetAccountAll();
         Account? GetAccountById(int targetId);
 
         Account? GetAccountByEmail(string targetEmail);

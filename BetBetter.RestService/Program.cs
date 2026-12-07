@@ -1,6 +1,7 @@
 using BetBetter.DataAccess.DatabaseAccess;
 using BetBetter.DataAccess.DatabaseAccess.Interfaces;
 using BetBetter.RestService.BusinessLogic;
+using BetBetter.RestService.BusinessLogic.Interfaces;
 using Microsoft.Extensions.Caching.Memory;
 
 var builder = WebApplication.CreateBuilder(args);

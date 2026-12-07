@@ -1,6 +1,7 @@
 ﻿using BetBetter.RestService.DTO;
 using BetBetter.DataAccess.Model;
 using BetBetter.DataAccess.DatabaseAccess.Interfaces;
+using BetBetter.RestService.BusinessLogic.Interfaces;
 
 namespace BetBetter.RestService.BusinessLogic
 {
@@ -17,9 +18,9 @@ namespace BetBetter.RestService.BusinessLogic
             throw new NotImplementedException();
         }
 
-        public IEnumerable<AccountDTO>? GetAllAccounts()
+        public IEnumerable<AccountDTO?>? GetAllAccounts()
         {
-            IEnumerable<AccountDTO>? foundAccounts = null;
+            IEnumerable<AccountDTO?>? foundAccounts = null;
             bool withId = true;
             try
             {

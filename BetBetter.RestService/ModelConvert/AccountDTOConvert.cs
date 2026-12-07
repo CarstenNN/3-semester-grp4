@@ -4,7 +4,7 @@ namespace BetBetter.RestService.ModelConvert
 {
     public class AccountDTOConvert
     {
-        public static IEnumerable<AccountDTO>? GetAccountDTOCollection(IEnumerable<Account> inAccounts, bool withId)
+        public static IEnumerable<AccountDTO?>? GetAccountDTOCollection(IEnumerable<Account> inAccounts, bool withId)
         {
             List<AccountDTO?>? accountDTOCollection = null;
             if (inAccounts is not null && inAccounts.Any())
@@ -15,7 +15,7 @@ namespace BetBetter.RestService.ModelConvert
                 {
                     if (account is not null)
                     {
-                        tempDTO = ModelConvert.AccountDTOConvert.ConvertToAccountDTO(account, withId);
+                        tempDTO = AccountDTOConvert.ConvertToAccountDTO(account, withId);
                         accountDTOCollection.Add(tempDTO);
                     }
                 }

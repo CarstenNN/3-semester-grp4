@@ -1,6 +1,7 @@
 ﻿using BetBetter.RestService.DTO;
 using BetBetter.DataAccess.Model;
 using BetBetter.DataAccess.DatabaseAccess.Interfaces;
+using BetBetter.RestService.BusinessLogic.Interfaces;
 
 namespace BetBetter.RestService.BusinessLogic
 {

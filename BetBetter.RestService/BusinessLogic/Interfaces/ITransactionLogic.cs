@@ -1,6 +1,6 @@
 ﻿using BetBetter.RestService.DTO;
 
-namespace BetBetter.RestService.BusinessLogic
+namespace BetBetter.RestService.BusinessLogic.Interfaces
 {
     public interface ITransactionLogic
     {

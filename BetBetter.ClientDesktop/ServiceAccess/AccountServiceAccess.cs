@@ -50,7 +50,6 @@ namespace BetBetter.ClientDesktop.ServiceAccess
                         accountsFromService = new List<Account>();
                     }
                 }
-
                 else
                 {
                     Debug.WriteLine("Errer: HTTP statuscode is out of the 200-range");

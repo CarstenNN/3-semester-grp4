@@ -1,4 +1,4 @@
-﻿using BetBetter.RestService.BusinessLogic;
+﻿using BetBetter.RestService.BusinessLogic.Interfaces;
 using BetBetter.RestService.DTO;
 using Microsoft.AspNetCore.Mvc;
 
