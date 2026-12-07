@@ -1,8 +1,5 @@
 using BetBetter.ClientDesktop.Model;
-using System;
-using System.Drawing;
 using System.Globalization;
-using System.Windows.Forms;
 
 namespace BetBetter.ClientDesktop.Gui
 {
@@ -39,19 +36,22 @@ namespace BetBetter.ClientDesktop.Gui
             MaximizeBox = false;
             MinimizeBox = false;
 
-            AddField("Hold 1 ID", _team1IdTextBox, 20, match.Team1Id.ToString());
-            AddField("Hold 2 ID", _team2IdTextBox, 60, match.Team2Id.ToString());
-            AddField("Kickoff", _kickoffPicker, 100, null);
-            AddField("Odds 1", _odds1TextBox, 140, match.Odds1.ToString(CultureInfo.InvariantCulture));
-            AddField("Odds X", _oddsXTextBox, 180, match.OddsX.ToString(CultureInfo.InvariantCulture));
-            AddField("Odds 2", _odds2TextBox, 220, match.Odds2.ToString(CultureInfo.InvariantCulture));
-            AddField("Slutresultat", _finalResultTextBox, 260, match.FinalResult);
+            AddTextField("Hold 1 ID", _team1IdTextBox, 20, match.Team1Id.ToString());
+            AddTextField("Hold 2 ID", _team2IdTextBox, 60, match.Team2Id.ToString());
+            AddTextField("Odds 1", _odds1TextBox, 140, match.Odds1.ToString(CultureInfo.InvariantCulture));
+            AddTextField("Odds X", _oddsXTextBox, 180, match.OddsX.ToString(CultureInfo.InvariantCulture));
+            AddTextField("Odds 2", _odds2TextBox, 220, match.Odds2.ToString(CultureInfo.InvariantCulture));
+            AddTextField("Slutresultat", _finalResultTextBox, 260, match.FinalResult);
 
+            AddLabel("Kickoff", 100);
+            _kickoffPicker.Location = new Point(150, 100);
+            _kickoffPicker.Size = new Size(240, 30);
             _kickoffPicker.Format = DateTimePickerFormat.Custom;
             _kickoffPicker.CustomFormat = "yyyy-MM-dd HH:mm";
             _kickoffPicker.Value = match.Kickoff > DateTimePicker.MinimumDateTime
                 ? match.Kickoff
                 : DateTime.Now.AddHours(1);
+            Controls.Add(_kickoffPicker);
 
             Button saveButton = new()
             {
@@ -59,7 +59,7 @@ namespace BetBetter.ClientDesktop.Gui
                 Size = new Size(95, 34),
                 Text = "Gem"
             };
-            saveButton.Click += saveButton_Click;
+            saveButton.Click += SaveButton_Click;
 
             Button cancelButton = new()
             {
@@ -75,25 +75,26 @@ namespace BetBetter.ClientDesktop.Gui
             CancelButton = cancelButton;
         }
 
-        private void AddField(string labelText, Control control, int y, string? text)
+        private void AddTextField(string labelText, TextBox textBox, int y, string value)
         {
-            Label label = new()
+            AddLabel(labelText, y);
+            textBox.Location = new Point(150, y);
+            textBox.Size = new Size(240, 30);
+            textBox.Text = value;
+            Controls.Add(textBox);
+        }
+
+        private void AddLabel(string text, int y)
+        {
+            Controls.Add(new Label
             {
                 AutoSize = true,
                 Location = new Point(20, y + 5),
-                Text = labelText
-            };
-            control.Location = new Point(150, y);
-            control.Size = new Size(240, 30);
-            if (control is TextBox textBox && text != null)
-            {
-                textBox.Text = text;
-            }
-            Controls.Add(label);
-            Controls.Add(control);
+                Text = text
+            });
         }
 
-        private void saveButton_Click(object? sender, EventArgs e)
+        private void SaveButton_Click(object? sender, EventArgs e)
         {
             if (!int.TryParse(_team1IdTextBox.Text, out int team1Id) ||
                 !int.TryParse(_team2IdTextBox.Text, out int team2Id) ||

@@ -90,13 +90,13 @@ namespace BetBetter.RestService.Controllers
 
         // PUT api/<BettingGroupsController>/5
         [HttpPut("join")]
-        public IActionResult JoinBettingGroup([FromBody] JoinBettingGroupDTO joinRequest)
+        public async Task<IActionResult> JoinBettingGroupAsync([FromBody] JoinBettingGroupDTO joinRequest)
         {
             if (joinRequest.AccountId <= 0 || joinRequest.BettingGroupId <= 0)
             {
                 throw new ArgumentException("Invalid account ID or betting group ID.");
             }
-            bool success = _membershipLogic.JoinBettingGroup(joinRequest.AccountId, joinRequest.BettingGroupId);
+            bool success = await _membershipLogic.JoinBettingGroupAsync(joinRequest.AccountId, joinRequest.BettingGroupId);
 
             if (success)
             {
