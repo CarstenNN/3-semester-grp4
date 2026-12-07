@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Data;
 using BetBetter.DataAccess.DatabaseAccess.Interfaces;
 using BetBetter.DataAccess.Model;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
-using Dapper;
 
 namespace BetBetter.DataAccess.DatabaseAccess
 {
@@ -19,14 +19,17 @@ namespace BetBetter.DataAccess.DatabaseAccess
                 ?? throw new InvalidOperationException("Connectionstring mangler");
         }
 
-        public int CreateBet(Bet newBet)
+        public async Task<int> CreateBetAsync(Bet newBet)
         {
-            // Validate input
+            // Validate user input
             if (newBet == null)
                 throw new ArgumentNullException(nameof(newBet));
 
             if (newBet.Amount <= 0)
                 throw new ArgumentException("Indsatsen skal være over 0");
+
+            if (newBet.OddsAtPlacement <= 1)
+                throw new ArgumentException("Ugyldigt odds");
 
             if (newBet.Selection != "1" &&
                 newBet.Selection != "X" &&
@@ -35,62 +38,99 @@ namespace BetBetter.DataAccess.DatabaseAccess
 
             using (SqlConnection con = new(_connectionString))
             {
-                con.Open();
+                await con.OpenAsync();
 
-                using (SqlTransaction transaction = con.BeginTransaction())
+                using (SqlTransaction transaction = (SqlTransaction)await con.BeginTransactionAsync(IsolationLevel.RepeatableRead))
                 {
                     try
                     {
-                        // Find kampens starttid
-                        DateTime? kickoff = con.QueryFirstOrDefault<DateTime?>(
-                            "SELECT kickoff " +
-                            "FROM [Match] " +
-                            "WHERE id = @MatchId", new { newBet.MatchId }, transaction) ?? throw new InvalidOperationException("Kampen findes ikke");
-                        
-                        if (kickoff <= DateTime.Now)
-                            throw new InvalidOperationException("Kampen er allerede startet");
+                        // Find match and selected odds
+                        string matchQuery = @"
+                            SELECT kickoff, odds1, oddsx, odds2
+                            FROM [Match] WHERE id = @matchId";
 
-                        // Find odds for det valgte udfald (1, X eller 2)
-                        decimal? selectedOdds = con.QueryFirstOrDefault<decimal?>(
-                            "SELECT CASE @Selection " +
-                            "WHEN '1' THEN odds1 " +
-                            "WHEN 'X' THEN oddsx " +
-                            "WHEN '2' THEN odds2 END " +
-                            "FROM [Match] " +
-                            "WHERE id = @MatchId", new { newBet.Selection, newBet.MatchId }, transaction);
+                        decimal selectedOdds;
 
-                        if (selectedOdds == null || selectedOdds <= 1)
+                        using (SqlCommand matchCommand = new(matchQuery, con, transaction))
+                        {
+                            matchCommand.Parameters.AddWithValue("@matchId", newBet.MatchId);
+
+                            using (SqlDataReader reader = await matchCommand.ExecuteReaderAsync())
+                            {
+                                if (!await reader.ReadAsync())
+                                    throw new InvalidOperationException("Kampen findes ikke");
+
+                                DateTime kickoff = reader.GetDateTime(0);
+
+                                if (kickoff <= DateTime.Now)
+                                    throw new InvalidOperationException("Kampen er allerede startet");
+
+                                selectedOdds = newBet.Selection switch
+                                {
+                                    "1" => reader.GetDecimal(1),
+                                    "X" => reader.GetDecimal(2),
+                                    "2" => reader.GetDecimal(3),
+                                    _ => throw new ArgumentException("Ugyldigt valg")
+                                };
+                            }
+                        }
+
+                        if (selectedOdds <= 1)
                             throw new InvalidOperationException("Ugyldigt odds på kampen");
 
-                        // Træk saldo, kun hvis der er penge nok
-                        int rowsAffected = con.Execute(
-                            "UPDATE Account " +
-                            "SET balance = balance - @Amount " +
-                            "WHERE id = @AccountId " +
-                            "AND balance >= @Amount", new { newBet.Amount, newBet.AccountId }, transaction);
+                        if (newBet.OddsAtPlacement != selectedOdds)
+                            throw new InvalidOperationException("Oddset er ændret. Accepter det nye odds og prøv igen");
 
-                        if (rowsAffected != 1) throw new InvalidOperationException("Konto findes ikke eller saldo er for lav");
+                        // Deduct balance only if sufficient
+                        string balanceQuery = @"
+                            UPDATE Account
+                            SET balance = balance - @amount
+                            WHERE id = @accountId
+                            AND balance >= @amount";
 
-                        // Opret bet og hent det nye id
-                        int betId = con.ExecuteScalar<int>(
-                            "INSERT INTO Bet (accountId, matchId, amount, oddsAtPlacement, selection) " +
-                            "OUTPUT INSERTED.id " +
-                            "VALUES (@AccountId, @MatchId, @Amount, @Odds, @Selection)",
-                            new
-                            {
-                                newBet.AccountId,
-                                newBet.MatchId,
-                                newBet.Amount,
-                                Odds = selectedOdds,
-                                newBet.Selection
-                            }, transaction);
+                        using (SqlCommand balanceCommand = new(balanceQuery, con, transaction))
+                        {
+                            balanceCommand.Parameters.AddWithValue("@amount", newBet.Amount);
 
-                        transaction.Commit();
+                            balanceCommand.Parameters.AddWithValue("@accountId", newBet.AccountId);
+
+                            int rowsAffected = await balanceCommand.ExecuteNonQueryAsync();
+
+                            if (rowsAffected != 1)
+                                throw new InvalidOperationException("Konto findes ikke eller saldo er for lav");
+                        }
+
+                        // Insert bet
+
+                        // throw new InvalidOperationException("Simuleret fejl ved oprettelse af bet");
+                        string insertQuery = @"
+                            INSERT INTO Bet (accountId, matchId, amount, oddsAtPlacement, selection)
+                            OUTPUT INSERTED.id
+                            VALUES (@accountId, @matchId, @amount, @odds, @selection)";
+
+                        int betId;
+
+                        using (SqlCommand insertCommand = new(insertQuery, con, transaction))
+                        {
+                            insertCommand.Parameters.AddWithValue("@accountId", newBet.AccountId);
+
+                            insertCommand.Parameters.AddWithValue("@matchId", newBet.MatchId);
+
+                            insertCommand.Parameters.AddWithValue("@amount", newBet.Amount);
+
+                            insertCommand.Parameters.AddWithValue("@odds", selectedOdds);
+
+                            insertCommand.Parameters.AddWithValue("@selection", newBet.Selection);
+
+                            betId = Convert.ToInt32(await insertCommand.ExecuteScalarAsync());
+                        }
+
+                        await transaction.CommitAsync();
                         return betId;
                     }
                     catch
                     {
-                        transaction.Rollback();
+                        await transaction.RollbackAsync();
                         throw;
                     }
                 }
