@@ -16,17 +16,18 @@ namespace BetBetter.DataAccess.DatabaseAccess
 
         public BettingGroupAccess(IConfiguration inConfig)
         {
-            _connectionString = inConfig.GetConnectionString("BetBetterConnection");
+            _connectionString = inConfig.GetConnectionString("BetBetterConnection")
+                ?? throw new InvalidOperationException("Connectionstring mangler");
         }
 
-        public int AddBettingGroup(BettingGroup bettingGroup)
+        public int CreateBettingGroup(BettingGroup bettingGroup)
         {
             using (SqlConnection con = new(_connectionString))
             {
                 int newId = con.QuerySingle<int>(
-            "INSERT INTO BettingGroup (groupName, maxMembers) " +
+            "INSERT INTO BettingGroup (groupName, maxMembers, memberCount) " +
             "OUTPUT INSERTED.id " +
-            "VALUES (@GroupName, @MaxMembers)",
+            "VALUES (@GroupName, @MaxMembers, 0)",
             bettingGroup);
 
                 return newId;

@@ -16,7 +16,8 @@ namespace BetBetter.DataAccess.DatabaseAccess
 
         public AccountAccess(IConfiguration inConfig)
         {
-            _connectionString = inConfig.GetConnectionString("BetBetterConnection");
+            _connectionString = inConfig.GetConnectionString("BetBetterConnection")
+                ?? throw new InvalidOperationException("Connectionstring mangler");
         }
 
         public IEnumerable<Account>? GetAccountAll()

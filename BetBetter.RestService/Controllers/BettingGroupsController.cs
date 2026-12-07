@@ -72,13 +72,13 @@ namespace BetBetter.RestService.Controllers
 
         // POST api/<BettingGroupsController>
         [HttpPost]
-        public ActionResult<int> AddBettingGroup([FromBody] CreateBettingGroupDTO bettingGroupDTO)
+        public ActionResult<int> CreateBettingGroup([FromBody] CreateBettingGroupDTO bettingGroupDTO)
         {
             ActionResult<int> foundReturn;
 
             try
             {
-                int newId = _bettingGroupLogic.AddBettingGroup(bettingGroupDTO);
+                int newId = _bettingGroupLogic.CreateBettingGroup(bettingGroupDTO);
                 foundReturn = CreatedAtAction(nameof(GetBettingGroupById), new { id = newId }, newId);
             }
             catch (ArgumentException ex)
@@ -89,12 +89,7 @@ namespace BetBetter.RestService.Controllers
         }
 
         // PUT api/<BettingGroupsController>/5
-        //[HttpPut("{id}")]
-        //public void Put(int id, [FromBody] string value)
-        //{
-        //}
-
-        [HttpPut("/join")]
+        [HttpPut("join")]
         public IActionResult JoinBettingGroup([FromBody] JoinBettingGroupDTO joinRequest)
         {
             if (joinRequest.AccountId <= 0 || joinRequest.BettingGroupId <= 0)
@@ -114,7 +109,7 @@ namespace BetBetter.RestService.Controllers
         }
 
         // PUT api/<BettingGroupsController>/leave/5
-        [HttpPut("/leave/{id}")]
+        [HttpPut("leave/{id}")]
         public IActionResult LeaveBettingGroup(int id)
         {
             if (id <= 0)
