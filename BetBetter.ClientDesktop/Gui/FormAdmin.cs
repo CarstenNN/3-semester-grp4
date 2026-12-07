@@ -83,6 +83,10 @@ namespace BetBetter.ClientDesktop.Gui
             labelProcess2.Text = processText;
         }
 
-        
+        private void ButtonManageMatches_Click(object? sender, EventArgs e)
+        {
+            using FormManageMatches manageMatchesForm = new();
+            manageMatchesForm.ShowDialog(this);
+        }
     }
 }

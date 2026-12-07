@@ -39,5 +39,10 @@ namespace BetBetter.ClientDesktop.BusinessLogic
             }
             return foundMatch;
         }
+
+        public async Task<bool> UpdateMatchAsync(Match matchToUpdate)
+        {
+            return await _matchAccess.UpdateMatchAsync(matchToUpdate);
+        }
     }
 }

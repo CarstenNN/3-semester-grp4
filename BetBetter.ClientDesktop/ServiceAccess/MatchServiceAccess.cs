@@ -67,6 +67,42 @@ namespace BetBetter.ClientDesktop.ServiceAccess
         {
             throw new NotImplementedException();
         }
+
+        public async Task<bool> UpdateMatchAsync(Match matchToUpdate)
+        {
+            bool updateSuccessful = false;
+            if (matchToUpdate != null && matchToUpdate.Id > 0)
+            {
+                UseUrl = BaseUrl + matchToUpdate.Id;
+                string jsonContent = JsonConvert.SerializeObject(matchToUpdate);
+                StringContent putJson = new(jsonContent, Encoding.UTF8, "application/json");
+                try
+                {
+                    var ServiceResponse = await CallServicePutAsync(putJson);
+                    if (ServiceResponse != null && ServiceResponse.IsSuccessStatusCode)
+                    {
+                        if (ServiceResponse.StatusCode == HttpStatusCode.OK)
+                        {
+                            updateSuccessful = true;
+                        }
+                        else if (ServiceResponse.StatusCode == HttpStatusCode.NoContent)
+                        {
+                            updateSuccessful = false;
+                        }
+                    }
+                    else
+                    {
+                        Debug.WriteLine("Error: HTTP statuscode is out of the 200-range");
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Debug.WriteLine("Error: " + ex.ToString());
+                    updateSuccessful = false;
+                }
+            }
+            return updateSuccessful;
+        }
     }
 }
 

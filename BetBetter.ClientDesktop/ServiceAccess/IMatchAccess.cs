@@ -9,5 +9,6 @@ namespace BetBetter.ClientDesktop.ServiceAccess
     {
         Task<IEnumerable<Match>> GetMatchesAsync(int id = -1);
         Task<int> SaveMatchAsync(Match matchToSave);
+        Task<bool> UpdateMatchAsync(Match matchToUpdate);
     }
 }

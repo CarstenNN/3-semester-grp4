@@ -65,14 +65,13 @@ namespace BetBetter.RestService.BusinessLogic
 
             if (updatedMatch.Kickoff <= DateTime.Now)
             {
-                throw new ArgumentException("Kickoff time must be in the future");
+                throw new ArgumentException("Kickoff time must be in the future to update it");
             }
 
             if (updatedMatch.Odds1 <= 1 || updatedMatch.OddsX <= 1 || updatedMatch.Odds2 <= 1)
             {
                 throw new ArgumentException("Odds must be greater than 1"); // Vi skal jo vinde nogle penge
             }
-
 
             return _matchAccess.UpdateMatch(ModelConvert.MatchDTOConvert.ConvertToMatch(updatedMatch));
         }

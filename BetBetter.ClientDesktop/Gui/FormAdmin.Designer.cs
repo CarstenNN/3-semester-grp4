@@ -36,6 +36,7 @@
             labelProcess2 = new Label();
             button1 = new Button();
             listBoxMatches = new ListBox();
+            buttonManageMatches = new Button();
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
             SuspendLayout();
@@ -116,11 +117,22 @@
             listBoxMatches.Size = new Size(306, 179);
             listBoxMatches.TabIndex = 0;
             // 
+            // buttonManageMatches
+            // 
+            buttonManageMatches.Location = new Point(402, 384);
+            buttonManageMatches.Name = "buttonManageMatches";
+            buttonManageMatches.Size = new Size(112, 34);
+            buttonManageMatches.TabIndex = 2;
+            buttonManageMatches.Text = "Manage Matches";
+            buttonManageMatches.UseVisualStyleBackColor = true;
+            buttonManageMatches.Click += ButtonManageMatches_Click;
+            // 
             // FormAdmin
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(buttonManageMatches);
             Controls.Add(groupBox2);
             Controls.Add(groupBox1);
             Name = "FormAdmin";
@@ -142,5 +154,6 @@
         private Button button1;
         private ListBox listBoxMatches;
         private Label labelProcess2;
+        private Button buttonManageMatches;
     }
 }

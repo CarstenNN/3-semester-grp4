@@ -172,7 +172,7 @@ namespace BetBetter.DataAccess.Test
                 Assert.Throws<InvalidOperationException>(() =>
                     _transactionAccess.Deposit(newTransaction));
 
-            Assert.Equal("Simuleret fejl til rollback-test",exception.Message);
+            Assert.Equal("Simuleret fejl til rollback-test", exception.Message);
 
             Account? accountAfter = _accountAccess.GetAccountById(accountId);
 

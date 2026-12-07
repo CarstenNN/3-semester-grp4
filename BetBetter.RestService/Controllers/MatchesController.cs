@@ -76,8 +76,31 @@ namespace BetBetter.RestService.Controllers
 
         // PUT api/<MatchesController>/5
         [HttpPut("{id}")]
-        public void Put(int id, [FromBody] string value)
+        public ActionResult Put(int id, [FromBody] MatchDTO match)
         {
+            // Formattet for datetime er: "2026-12-14T18:30:00"
+            if (id != match.Id)
+            {
+                return BadRequest("ID in URL does not match ID in body");
+            }
+
+            try
+            {
+                bool updateSuccessful = _matchLogic.UpdateMatch(match);
+                if (updateSuccessful)
+                {
+                    return Ok("Match updated successfully");
+                }
+                else
+                {
+                    return StatusCode(500, "Failed to update match");
+                }
+
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(ex.Message);
+            }
         }
 
         // DELETE api/<MatchesController>/5
