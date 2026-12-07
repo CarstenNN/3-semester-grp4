@@ -25,7 +25,7 @@ namespace BetBetter.DataAccess.DatabaseAccess
 
                 while (true)
                 {
-                    using (SqlTransaction transaction = con.BeginTransaction())
+                    using (SqlTransaction transaction = con.BeginTransaction(System.Data.IsolationLevel.RepeatableRead))
                     {
                         try
                         {
@@ -57,30 +57,42 @@ namespace BetBetter.DataAccess.DatabaseAccess
                             // Accounten findes og er ikke medlem af en bettinggruppe, så vi kan komme videre
 
 
-                            // Finder maksimalt antal medlemmer for bettinggruppen
-                            int? maxMembers = con.QueryFirstOrDefault<int?>(
-                                "SELECT maxMembers " +
-                                "FROM BettingGroup " +
-                                "WHERE id = @bettingGroupId", new { bettingGroupId }, transaction);
+                            //// Finder maksimalt antal medlemmer for bettinggruppen
+                            //int? maxMembers = con.QueryFirstOrDefault<int?>(
+                            //    "SELECT maxMembers " +
+                            //    "FROM BettingGroup " +
+                            //    "WHERE id = @bettingGroupId", new { bettingGroupId }, transaction);
 
-                            // Finder antallet af medlemmer i bettinggruppen
-                            int memberCount = con.QueryFirstOrDefault<int>(
-                                "select memberCount " +
-                                "from BettingGroup " +
-                                "WHERE id = @bettingGroupId", new { bettingGroupId }, transaction);
+                            //// Finder antallet af medlemmer i bettinggruppen
+                            //int memberCount = con.QueryFirstOrDefault<int>(
+                            //    "select memberCount " +
+                            //    "from BettingGroup " +
+                            //    "WHERE id = @bettingGroupId", new { bettingGroupId }, transaction);
 
-                            if (maxMembers == null || maxMembers < 2 || memberCount >= maxMembers)
+                            //if (maxMembers == null || maxMembers < 2 || memberCount >= maxMembers)
+                            //{
+                            //    transaction.Rollback();
+                            //    return false;
+                            //}
+
+                            //// Opdaterer memberCount for bettinggruppen
+                            //con.Execute(
+                            //    "UPDATE BettingGroup " +
+                            //    "SET memberCount = memberCount + 1 " +
+                            //    "WHERE id = @bettingGroupId", new { bettingGroupId }, transaction);
+
+                            int reserved = con.Execute(
+                            "UPDATE BettingGroup " +
+                            "SET memberCount = memberCount + 1 " +
+                            "WHERE id = @bettingGroupId AND memberCount < maxMembers",
+                            new { bettingGroupId }, transaction);
+
+                            if (reserved != 1)
                             {
+                                // Gruppen er fyldt eller findes ikke
                                 transaction.Rollback();
                                 return false;
                             }
-
-                            // Opdaterer memberCount for bettinggruppen
-                            con.Execute(
-                                "UPDATE BettingGroup " +
-                                "SET memberCount = memberCount + 1 " +
-                                "WHERE id = @bettingGroupId", new { bettingGroupId }, transaction);
-
 
                             // Opdaterer accountens bettingGroupId, hvis der er plads i gruppen
                             int rowsAffected = con.Execute(
@@ -88,12 +100,17 @@ namespace BetBetter.DataAccess.DatabaseAccess
                             "SET bettingGroupId = @bettingGroupId " +
                             "WHERE id = @accountId AND bettingGroupId IS NULL", new { accountId, bettingGroupId }, transaction);
 
-                            transaction.Commit();
-
                             // Returnerer true, hvis opdateringen lykkedes (dvs. en række blev påvirket)
-                            return rowsAffected == 1;
+                            if (rowsAffected != 1)
+                            {
+                                transaction.Rollback();
+                                return false;
+                            }
+
+                            transaction.Commit();
+                            return true;
                         }
-                        catch (SqlException ex) when (ex.Number == 1205) // Deadlock
+                        catch (SqlException exception) when (exception.Number == 1205) // Deadlock
                         {
                             continue; // Prøv igen, "Here we go again"
                         }
@@ -134,7 +151,7 @@ namespace BetBetter.DataAccess.DatabaseAccess
                             "UPDATE BettingGroup " +
                             "SET memberCount = memberCount - 1 " +
                             "WHERE id = @bettingGroupId", new { bettingGroupId }, transaction);
-                        
+
                         // Sætter bettingGroupId til null på account, så account ikke er en del af gruppen
                         int rowsAffected = con.Execute(
                             "UPDATE Account " +

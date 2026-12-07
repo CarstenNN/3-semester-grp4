@@ -69,8 +69,7 @@ namespace BetBetter.DataAccess.DatabaseAccess
                             "WHERE id = @AccountId " +
                             "AND balance >= @Amount", new { newBet.Amount, newBet.AccountId }, transaction);
 
-                        if (rowsAffected != 1)
-                            throw new InvalidOperationException("Konto findes ikke eller saldo er for lav");
+                        if (rowsAffected != 1) throw new InvalidOperationException("Konto findes ikke eller saldo er for lav");
 
                         // Opret bet og hent det nye id
                         int betId = con.ExecuteScalar<int>(
