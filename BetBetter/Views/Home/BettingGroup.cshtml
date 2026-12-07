@@ -28,7 +28,7 @@
             <div class="betting-group-list">
                 @foreach (var group in Model)
                 {
-                    var capacity = BetBetter.DataAccess.Model.BettingGroup.MaximumGroupMembers; @*Capacity bestemmer maks antal medlemmer i en gruppe = 8*@
+                    var capacity = BetBetter.DataAccess.Model.BettingGroup.MaxMembers; @*Capacity bestemmer maks antal medlemmer i en gruppe = 8*@
                     var memberCount = Math.Clamp(group.CurrentMembers, 0, capacity); @*Clamp bestmmer rækkevidden som er aktulle antal medlemmer, og den går fra nul og op over nul, til og med 8 og ikke over 8*@
                     var placesLeft = capacity - memberCount; @*placesLeft bestemmer hvor mange pladser der er tilbage i gruppen, og det er lig med kapacitet minus antal medlemmer*@
 
