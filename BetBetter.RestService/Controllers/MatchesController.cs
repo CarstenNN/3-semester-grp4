@@ -68,12 +68,6 @@ namespace BetBetter.RestService.Controllers
             return foundReturn;
         }
 
-        // POST api/<MatchesController>
-        [HttpPost]
-        public void Post([FromBody] string value)
-        {
-        }
-
         // PUT api/<MatchesController>/5
         [HttpPut("{id}")]
         public ActionResult Put(int id, [FromBody] MatchDTO match)
@@ -101,12 +95,6 @@ namespace BetBetter.RestService.Controllers
             {
                 return BadRequest(ex.Message);
             }
-        }
-
-        // DELETE api/<MatchesController>/5
-        [HttpDelete("{id}")]
-        public void Delete(int id)
-        {
         }
     }
 }
