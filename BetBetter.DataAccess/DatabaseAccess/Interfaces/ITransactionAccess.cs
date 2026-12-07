@@ -7,8 +7,8 @@ namespace BetBetter.DataAccess.DatabaseAccess.Interfaces
 {
     public interface ITransactionAccess
     {
-        int Deposit(Transaction newTransaction);
+        Task<int> DepositAsync(Transaction newTransaction);
 
-        int Withdraw(Transaction newTransaction);
+        Task<int> WithdrawAsync(Transaction newTransaction);
     }
 }

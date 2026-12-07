@@ -40,7 +40,7 @@ namespace BetBetter.DataAccess.DatabaseAccess
             {
                 await con.OpenAsync();
 
-                using (SqlTransaction transaction = (SqlTransaction)await con.BeginTransactionAsync(IsolationLevel.RepeatableRead))
+                using (SqlTransaction transaction = (SqlTransaction) await con.BeginTransactionAsync(IsolationLevel.RepeatableRead))
                 {
                     try
                     {
@@ -101,7 +101,7 @@ namespace BetBetter.DataAccess.DatabaseAccess
                         }
 
                         // Insert bet
-
+                        
                         // throw new InvalidOperationException("Simuleret fejl ved oprettelse af bet");
                         string insertQuery = @"
                             INSERT INTO Bet (accountId, matchId, amount, oddsAtPlacement, selection)

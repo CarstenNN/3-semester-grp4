@@ -3,6 +3,7 @@ using BetBetter.DataAccess.Model;
 using Dapper;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
+using System.Data;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -20,7 +21,7 @@ namespace BetBetter.DataAccess.DatabaseAccess
                 ?? throw new InvalidOperationException("ConnectionString");
         }
 
-        public int Deposit(Transaction newTransaction) 
+        public async Task<int> DepositAsync(Transaction newTransaction)
         {
             // Input validation
 
@@ -39,9 +40,9 @@ namespace BetBetter.DataAccess.DatabaseAccess
 
             using (SqlConnection con = new(_connectionString))
             {
-                con.Open();
+                await con.OpenAsync();
 
-                using (SqlTransaction transaction = con.BeginTransaction())
+                using (SqlTransaction transaction = (SqlTransaction) await con.BeginTransactionAsync(IsolationLevel.ReadCommitted))
                 {
                     try
                     {
@@ -59,10 +60,12 @@ namespace BetBetter.DataAccess.DatabaseAccess
                             },
                             transaction);
 
-                        if (rowsAffected != 1) throw new InvalidOperationException("Kontoen eksistere ikke");
+                            int rowsAffected = await balanceCommand.ExecuteNonQueryAsync();
 
-                        //// Temporary exception for rollback testing
-                        //throw new InvalidOperationException("Simuleret fejl til rollback-test");
+                            if (rowsAffected != 1) throw new InvalidOperationException("Kontoen eksistere ikke");
+
+                            //throw new InvalidOperationException("Simuleret fejl til rollback-test");
+                        }
 
                         // Persisterer transaktionen i transaction-tabellen
                         string insertQuery = @"
@@ -80,21 +83,24 @@ namespace BetBetter.DataAccess.DatabaseAccess
                             },
                             transaction);
 
-                        transaction.Commit();
+                            transactionId = Convert.ToInt32(await insertCommand.ExecuteScalarAsync());
+                        }
+
+                        await transaction.CommitAsync();
 
                         return transactionId;
 
                     }
                     catch
                     {
-                        transaction.Rollback();
+                        await transaction.RollbackAsync();
                         throw;
                     }
                 }
             }
         }
 
-        public int Withdraw(Transaction newTransaction)
+        public async Task<int> WithdrawAsync(Transaction newTransaction)
         {
             // Validate input
             if (newTransaction == null)
@@ -112,9 +118,9 @@ namespace BetBetter.DataAccess.DatabaseAccess
 
             using (SqlConnection con = new(_connectionString))
             {
-                con.Open();
+                await con.OpenAsync();
 
-                using (SqlTransaction transaction = con.BeginTransaction())
+                using (SqlTransaction transaction = (SqlTransaction) await con.BeginTransactionAsync(IsolationLevel.ReadCommitted))
                 {
                     try
                     {
@@ -134,7 +140,12 @@ namespace BetBetter.DataAccess.DatabaseAccess
                             },
                             transaction);
 
-                        if (rowsAffected != 1) throw new InvalidOperationException("Utilstrækkelig saldo eller kontoen eksisterer ikke");
+                            balanceCommand.Parameters.AddWithValue("@amount", newTransaction.Amount);
+
+                            int rowsAffected = await balanceCommand.ExecuteNonQueryAsync();
+
+                            if (rowsAffected != 1) throw new InvalidOperationException("Utilstrækkelig saldo eller kontoen eksisterer ikke");
+                        }
 
                         // Insert transaction
                         string insertQuery = @"
@@ -143,23 +154,26 @@ namespace BetBetter.DataAccess.DatabaseAccess
                         OUTPUT INSERTED.id
                         VALUES (@accountId, @amount, @transactionType)";
 
-                        int transactionId = con.ExecuteScalar<int>(
-                            insertQuery,
-                            new
-                            {
-                                accountId = newTransaction.AccountId,
-                                amount = newTransaction.Amount,
-                                transactionType = newTransaction.Type.ToString().ToUpperInvariant()
-                            },
-                            transaction);
+                        int transactionId;
 
-                        transaction.Commit();
+                        using (SqlCommand insertCommand = new(insertQuery, con, transaction))
+                        {
+                            insertCommand.Parameters.AddWithValue("@accountId", newTransaction.AccountId);
+
+                            insertCommand.Parameters.AddWithValue("@amount", newTransaction.Amount);
+
+                            insertCommand.Parameters.AddWithValue("@transactionType", newTransaction.Type.ToString().ToUpperInvariant());
+
+                            transactionId = Convert.ToInt32(await insertCommand.ExecuteScalarAsync());
+                        }
+
+                        await transaction.CommitAsync();
 
                         return transactionId;
                     }
                     catch
                     {
-                        transaction.Rollback();
+                        await transaction.RollbackAsync();
                         throw;
                     }
                 }

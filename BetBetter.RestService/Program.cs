@@ -19,6 +19,10 @@ builder.Services.AddScoped<IMembershipLogic, MembershipLogic>();
 builder.Services.AddScoped<IMembershipAccess, MembershipAccess>();
 builder.Services.AddScoped<IMatchAccess, MatchAccess>();
 builder.Services.AddScoped<IMatchLogic, MatchLogic>();
+builder.Services.AddScoped<IBetLogic, BetLogic>();
+builder.Services.AddScoped<IBetAccess, BetAccess>();
+builder.Services.AddScoped<ITransactionLogic, TransactionLogic>();
+builder.Services.AddScoped<ITransactionAccess, TransactionAccess>();
 
 var app = builder.Build();
 
