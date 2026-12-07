@@ -12,7 +12,6 @@ namespace BetBetter.RestService.BusinessLogic
         {
             _accountAccess = inAccountAccess;
         }
-
         public AccountDTO? GetAccountByEmail(string email)
         {
             throw new NotImplementedException();

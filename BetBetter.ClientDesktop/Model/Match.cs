@@ -42,7 +42,7 @@ namespace BetBetter.ClientDesktop.Model
 
         public override string ToString()
         {
-            return $"Team1Id: {Team1Id} vs. Team2Id: {Team2Id}, Kickoff: {Kickoff}, Odds1: {Odds1}, OddsX: {OddsX}, Odds2: {Odds2}";
+            return $"Team1Id: {Team1Id} vs. Team2Id: {Team2Id}, Kickoff: {Kickoff}, Odds1: {Odds1}, OddsX: {OddsX}, Odds2: {Odds2}, FinalResult: {FinalResult}";
         }
     }
 }

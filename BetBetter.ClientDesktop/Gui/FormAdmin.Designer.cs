@@ -33,10 +33,12 @@
             listBoxAccounts = new ListBox();
             buttonAccountsAll = new Button();
             groupBox2 = new GroupBox();
-            labelProcess2 = new Label();
-            button1 = new Button();
-            listBoxMatches = new ListBox();
+            labelProcessBettingGroups = new Label();
+            buttonBettingGroupsAll = new Button();
+            listBoxBettingGroups = new ListBox();
             buttonManageMatches = new Button();
+            listBoxDemoResult = new ListBox();
+            buttonTestDemo = new Button();
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
             SuspendLayout();
@@ -48,7 +50,7 @@
             groupBox1.Controls.Add(buttonAccountsAll);
             groupBox1.Location = new Point(39, 51);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(292, 327);
+            groupBox1.Size = new Size(324, 264);
             groupBox1.TabIndex = 0;
             groupBox1.TabStop = false;
             groupBox1.Text = "Accounts";
@@ -66,7 +68,7 @@
             listBoxAccounts.FormattingEnabled = true;
             listBoxAccounts.Location = new Point(6, 79);
             listBoxAccounts.Name = "listBoxAccounts";
-            listBoxAccounts.Size = new Size(261, 179);
+            listBoxAccounts.Size = new Size(295, 179);
             listBoxAccounts.TabIndex = 1;
             // 
             // buttonAccountsAll
@@ -81,58 +83,78 @@
             // 
             // groupBox2
             // 
-            groupBox2.Controls.Add(labelProcess2);
-            groupBox2.Controls.Add(button1);
-            groupBox2.Controls.Add(listBoxMatches);
+            groupBox2.Controls.Add(labelProcessBettingGroups);
+            groupBox2.Controls.Add(buttonBettingGroupsAll);
+            groupBox2.Controls.Add(listBoxBettingGroups);
             groupBox2.Location = new Point(396, 51);
             groupBox2.Name = "groupBox2";
-            groupBox2.Size = new Size(332, 327);
+            groupBox2.Size = new Size(332, 264);
             groupBox2.TabIndex = 1;
             groupBox2.TabStop = false;
-            groupBox2.Text = "Matches";
+            groupBox2.Text = "Betting Groups";
             // 
-            // labelProcess2
+            // labelProcessBettingGroups
             // 
-            labelProcess2.AutoSize = true;
-            labelProcess2.Location = new Point(32, 289);
-            labelProcess2.Name = "labelProcess2";
-            labelProcess2.Size = new Size(0, 25);
-            labelProcess2.TabIndex = 2;
+            labelProcessBettingGroups.AutoSize = true;
+            labelProcessBettingGroups.Location = new Point(6, 289);
+            labelProcessBettingGroups.Name = "labelProcessBettingGroups";
+            labelProcessBettingGroups.Size = new Size(0, 25);
+            labelProcessBettingGroups.TabIndex = 4;
             // 
-            // button1
+            // buttonBettingGroupsAll
             // 
-            button1.Location = new Point(6, 39);
-            button1.Name = "button1";
-            button1.Size = new Size(131, 34);
-            button1.TabIndex = 1;
-            button1.Text = "Get Matches";
-            button1.UseVisualStyleBackColor = true;
-            button1.Click += buttonMatchesAll_Click;
+            buttonBettingGroupsAll.Location = new Point(6, 39);
+            buttonBettingGroupsAll.Name = "buttonBettingGroupsAll";
+            buttonBettingGroupsAll.Size = new Size(135, 34);
+            buttonBettingGroupsAll.TabIndex = 1;
+            buttonBettingGroupsAll.Text = "Get Groups";
+            buttonBettingGroupsAll.UseVisualStyleBackColor = true;
+            buttonBettingGroupsAll.Click += buttonBettingGroupsAll_Click;
             // 
-            // listBoxMatches
+            // listBoxBettingGroups
             // 
-            listBoxMatches.FormattingEnabled = true;
-            listBoxMatches.Location = new Point(6, 79);
-            listBoxMatches.Name = "listBoxMatches";
-            listBoxMatches.Size = new Size(306, 179);
-            listBoxMatches.TabIndex = 0;
+            listBoxBettingGroups.FormattingEnabled = true;
+            listBoxBettingGroups.Location = new Point(6, 79);
+            listBoxBettingGroups.Name = "listBoxBettingGroups";
+            listBoxBettingGroups.Size = new Size(306, 179);
+            listBoxBettingGroups.TabIndex = 0;
             // 
             // buttonManageMatches
             // 
-            buttonManageMatches.Location = new Point(402, 384);
+            buttonManageMatches.Location = new Point(548, 11);
             buttonManageMatches.Name = "buttonManageMatches";
-            buttonManageMatches.Size = new Size(112, 34);
-            buttonManageMatches.TabIndex = 2;
+            buttonManageMatches.Size = new Size(180, 34);
+            buttonManageMatches.TabIndex = 3;
             buttonManageMatches.Text = "Manage Matches";
             buttonManageMatches.UseVisualStyleBackColor = true;
             buttonManageMatches.Click += ButtonManageMatches_Click;
+            // 
+            // listBoxDemoResult
+            // 
+            listBoxDemoResult.FormattingEnabled = true;
+            listBoxDemoResult.Location = new Point(48, 354);
+            listBoxDemoResult.Name = "listBoxDemoResult";
+            listBoxDemoResult.Size = new Size(660, 129);
+            listBoxDemoResult.TabIndex = 2;
+            // 
+            // buttonTestDemo
+            // 
+            buttonTestDemo.Location = new Point(45, 315);
+            buttonTestDemo.Name = "buttonTestDemo";
+            buttonTestDemo.Size = new Size(112, 34);
+            buttonTestDemo.TabIndex = 3;
+            buttonTestDemo.Text = "Test demo";
+            buttonTestDemo.UseVisualStyleBackColor = true;
+            buttonTestDemo.Click += ButtonTestDemo_Click;
             // 
             // FormAdmin
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(800, 494);
             Controls.Add(buttonManageMatches);
+            Controls.Add(buttonTestDemo);
+            Controls.Add(listBoxDemoResult);
             Controls.Add(groupBox2);
             Controls.Add(groupBox1);
             Name = "FormAdmin";
@@ -151,9 +173,11 @@
         private ListBox listBoxAccounts;
         private Button buttonAccountsAll;
         private GroupBox groupBox2;
-        private Button button1;
-        private ListBox listBoxMatches;
-        private Label labelProcess2;
+        private Button buttonBettingGroupsAll;
+        private ListBox listBoxBettingGroups;
+        private Label labelProcessBettingGroups;
         private Button buttonManageMatches;
+        private ListBox listBoxDemoResult;
+        private Button buttonTestDemo;
     }
 }
