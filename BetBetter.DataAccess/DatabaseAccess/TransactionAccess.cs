@@ -1,6 +1,5 @@
 ﻿using BetBetter.DataAccess.DatabaseAccess.Interfaces;
 using BetBetter.DataAccess.Model;
-using Dapper;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
 using System.Data;
@@ -25,7 +24,8 @@ namespace BetBetter.DataAccess.DatabaseAccess
         {
             // Input validation
 
-            ArgumentNullException.ThrowIfNull(newTransaction);
+            if (newTransaction == null)
+                throw new ArgumentNullException(nameof(newTransaction));
 
             if (newTransaction.Amount <= 0)
                 throw new ArgumentException("Beløbet skal være over 0");
@@ -33,7 +33,8 @@ namespace BetBetter.DataAccess.DatabaseAccess
             // Tjekker om den indtastede værdi, newTransaction.Amount, stemmer overens med en afrundet værdi af newTransaction.
             // Dette sikre at vores brugere ikke forsøger at indsætte beløb med 3 eller flere decimaler.
             // Tal med 3 eller flere decimaler afrundes til nærmeste tal på andet decimal. 1 eller færre erstatter manglende decimal med 0.
-            if (decimal.Round(newTransaction.Amount, 2) != newTransaction.Amount) throw new ArgumentException("Maksimalt to decimaler");
+            if (decimal.Round(newTransaction.Amount, 2)
+                != newTransaction.Amount) throw new ArgumentException("Maksimalt to decimaler");
 
             if (newTransaction.Type != Transaction.TransactionType.Deposit)
                 throw new ArgumentException("Ugyldig TransaktionsType");
@@ -42,23 +43,20 @@ namespace BetBetter.DataAccess.DatabaseAccess
             {
                 await con.OpenAsync();
 
-                using (SqlTransaction transaction = (SqlTransaction) await con.BeginTransactionAsync(IsolationLevel.ReadCommitted))
+                using (SqlTransaction transaction = (SqlTransaction)await con.BeginTransactionAsync(IsolationLevel.ReadCommitted))
                 {
                     try
                     {
                         // Opdaterer balance på den specifikke Account.
                         string balanceQuery = @"
-                        UPDATE Account SET balance = balance + @amount
-                        WHERE id = @accountId";
+                            UPDATE Account SET balance = balance + @amount
+                            WHERE id = @accountId";
 
-                        int rowsAffected = con.Execute(
-                            balanceQuery,
-                            new
-                            {
-                                accountId = newTransaction.AccountId,
-                                amount = newTransaction.Amount
-                            },
-                            transaction);
+                        using (SqlCommand balanceCommand = new(balanceQuery, con, transaction))
+                        {
+                            balanceCommand.Parameters.AddWithValue("@accountId", newTransaction.AccountId);
+
+                            balanceCommand.Parameters.AddWithValue("@amount", newTransaction.Amount);
 
                             int rowsAffected = await balanceCommand.ExecuteNonQueryAsync();
 
@@ -69,19 +67,19 @@ namespace BetBetter.DataAccess.DatabaseAccess
 
                         // Persisterer transaktionen i transaction-tabellen
                         string insertQuery = @"
-                        INSERT INTO [Transaction] (accountId, amount, transactionType)
-                        OUTPUT INSERTED.id
-                        VALUES (@accountId, @amount, @transactionType)";
+                            INSERT INTO [Transaction] (accountId, amount, transactionType)
+                            OUTPUT INSERTED.id
+                            VALUES (@accountId, @amount, @transactionType)";
 
-                        int transactionId = con.ExecuteScalar<int>(
-                            insertQuery,
-                            new
-                            {
-                                accountId = newTransaction.AccountId,
-                                amount = newTransaction.Amount,
-                                transactionType = newTransaction.Type.ToString().ToUpperInvariant()
-                            },
-                            transaction);
+                        int transactionId;
+
+                        using (SqlCommand insertCommand = new(insertQuery, con, transaction))
+                        {
+                            insertCommand.Parameters.AddWithValue("@accountId", newTransaction.AccountId);
+
+                            insertCommand.Parameters.AddWithValue("@amount", newTransaction.Amount);
+
+                            insertCommand.Parameters.AddWithValue("@transactionType", newTransaction.Type.ToString().ToUpperInvariant());
 
                             transactionId = Convert.ToInt32(await insertCommand.ExecuteScalarAsync());
                         }
@@ -120,25 +118,20 @@ namespace BetBetter.DataAccess.DatabaseAccess
             {
                 await con.OpenAsync();
 
-                using (SqlTransaction transaction = (SqlTransaction) await con.BeginTransactionAsync(IsolationLevel.ReadCommitted))
+                using (SqlTransaction transaction = (SqlTransaction)await con.BeginTransactionAsync(IsolationLevel.ReadCommitted))
                 {
                     try
                     {
                         // Update account balance
                         string balanceQuery = @"
-                    UPDATE Account
-                    SET balance = balance - @amount
-                    WHERE id = @accountId
-                    AND balance >= @amount";
+                            UPDATE Account
+                            SET balance = balance - @amount
+                            WHERE id = @accountId
+                            AND balance >= @amount";
 
-                        int rowsAffected = con.Execute(
-                            balanceQuery,
-                            new
-                            {
-                                accountId = newTransaction.AccountId,
-                                amount = newTransaction.Amount
-                            },
-                            transaction);
+                        using (SqlCommand balanceCommand = new(balanceQuery, con, transaction))
+                        {
+                            balanceCommand.Parameters.AddWithValue("@accountId", newTransaction.AccountId);
 
                             balanceCommand.Parameters.AddWithValue("@amount", newTransaction.Amount);
 
@@ -149,10 +142,10 @@ namespace BetBetter.DataAccess.DatabaseAccess
 
                         // Insert transaction
                         string insertQuery = @"
-                        INSERT INTO [Transaction]
-                        (accountId, amount, transactionType)
-                        OUTPUT INSERTED.id
-                        VALUES (@accountId, @amount, @transactionType)";
+                            INSERT INTO [Transaction]
+                            (accountId, amount, transactionType)
+                            OUTPUT INSERTED.id
+                            VALUES (@accountId, @amount, @transactionType)";
 
                         int transactionId;
 
