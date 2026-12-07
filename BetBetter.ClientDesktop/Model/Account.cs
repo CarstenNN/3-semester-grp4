@@ -45,7 +45,14 @@ namespace BetBetter.ClientDesktop.Model
 
         public override string ToString()
         {
-            return $"Id: {Id}, Name: {Firstname} {Lastname}, Email: {Email}, Phone: {Phone}, Date of Birth: {DateOfBirth}, Balance: {Balance}, Betting Group Id: {BettingGroupId}";
+            if (this.BettingGroupId != null)
+            {
+                return $"{Firstname} er med i gruppenr. {BettingGroupId}";
+            }
+            else
+            {
+                return $"{Firstname} er ikke i en gruppe";
+            }
         }
     }
 }

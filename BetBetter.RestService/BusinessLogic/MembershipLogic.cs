@@ -12,14 +12,15 @@ namespace BetBetter.RestService.BusinessLogic
         {
             _membershipAccess = membershipAccess;
         }
-        public bool JoinBettingGroup(int accountId, int bettingGroupId)
+        public async Task<bool> JoinBettingGroupAsync(int accountId, int bettingGroupId)
         {
             if (accountId <= 0 || bettingGroupId <= 0)
             {
                 throw new ArgumentException("Invalid account ID or betting group ID.");
             }
+            bool result = await _membershipAccess.JoinBettingGroupAsync(accountId, bettingGroupId);
 
-            return _membershipAccess.JoinBettingGroup(accountId, bettingGroupId);
+            return result;
         }
 
         public void LeaveBettingGroup(int accountId)

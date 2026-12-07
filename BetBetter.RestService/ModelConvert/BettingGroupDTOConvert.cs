@@ -11,7 +11,9 @@ namespace BetBetter.RestService.ModelConvert
             {
                 Id = foundBettingGroup.Id,
                 GroupName = foundBettingGroup.GroupName,
-                MaxMembers = foundBettingGroup.MaxMembers
+                MaxMembers = foundBettingGroup.MaxMembers,
+                MembersCount = foundBettingGroup.MembersCount
+
             };
         }
 

@@ -6,7 +6,8 @@ namespace BetBetter.DataAccess.DatabaseAccess.Interfaces
 {
     public interface IMembershipAccess
     {
-        bool JoinBettingGroup(int accountId, int bettingGroupId);
+        
+        Task<bool> JoinBettingGroupAsync(int accountId, int bettingGroupId);
         void LeaveBettingGroup(int accountId);
     }
 }

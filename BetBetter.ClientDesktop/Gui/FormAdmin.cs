@@ -14,13 +14,15 @@ namespace BetBetter.ClientDesktop.Gui
     public partial class FormAdmin : Form
     {
         private readonly AccountLogic _accountLogic;
-        private readonly MatchLogic _matchLogic;
+        private readonly BettingGroupLogic _bettingGroupLogic;
+        private readonly MembershipLogic _membershipLogic;
 
         public FormAdmin()
         {
             InitializeComponent();
             _accountLogic = new AccountLogic();
-            _matchLogic = new MatchLogic();
+            _bettingGroupLogic = new BettingGroupLogic();
+            _membershipLogic = new MembershipLogic();
         }
 
         private async void buttonAccountsAll_Click(object sender, EventArgs e)
@@ -53,26 +55,26 @@ namespace BetBetter.ClientDesktop.Gui
             labelProcess1.Text = processText;
         }
 
-        private async void buttonMatchesAll_Click(object sender, EventArgs e)
+        private async void buttonBettingGroupsAll_Click(object sender, EventArgs e)
         {
             string processText;
-            listBoxAccounts.Items.Clear();
+            listBoxBettingGroups.Items.Clear();
 
-            IEnumerable<Match>? allMatches = await _matchLogic.GetAllMatchesAsync();
+            IEnumerable<BettingGroup>? allBettingGroups = await _bettingGroupLogic.GetAllBettingGroupsAsync();
 
-            if (allMatches != null)
+            if (allBettingGroups != null)
             {
-                if (allMatches.Any())
+                if (allBettingGroups.Any())
                 {
-                    foreach (Match match in allMatches)
+                    foreach (BettingGroup bettingGroup in allBettingGroups)
                     {
-                        listBoxMatches.Items.Add(match);
+                        listBoxBettingGroups.Items.Add(bettingGroup);
                     }
                     processText = "Ok";
                 }
                 else
                 {
-                    processText = "No matches found";
+                    processText = "No betting groups found";
                 }
             }
             else
@@ -80,13 +82,37 @@ namespace BetBetter.ClientDesktop.Gui
                 processText = "Failure: An error happened";
             }
 
-            labelProcess2.Text = processText;
+            labelProcessBettingGroups.Text = processText;
         }
 
         private void ButtonManageMatches_Click(object? sender, EventArgs e)
         {
             using FormManageMatches manageMatchesForm = new();
             manageMatchesForm.ShowDialog(this);
+        }
+
+        private async void ButtonTestDemo_Click(object sender, EventArgs e)
+        {
+            listBoxDemoResult.Items.Clear();
+            int groupId = 1007;
+
+            // Begge kald startes uden at vente på hinanden
+            Task<bool> userA = TryJoinAsync("Anders", 3, groupId);
+            Task<bool> userB = TryJoinAsync("Emma", 4, groupId);
+
+            await Task.WhenAll(userA, userB);
+
+            listBoxDemoResult.Items.Add("Færdig");
+        }
+
+        private async Task<bool> TryJoinAsync(string name, int accountId, int groupId)
+        {
+            bool success = await _membershipLogic.JoinBettingGroupAsync(accountId, groupId);
+
+            listBoxDemoResult.Items.Add(
+                $"{name}: " + (success ? "Fik pladsen" : "Gruppen er fuld"));
+
+            return success;
         }
     }
 }

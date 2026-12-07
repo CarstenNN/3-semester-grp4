@@ -2,7 +2,8 @@
 {
     public interface IMembershipLogic
     {
-        bool JoinBettingGroup(int accountId, int bettingGroupId);
+        
+        Task<bool> JoinBettingGroupAsync(int accountId, int bettingGroupId);
         void LeaveBettingGroup(int accountId);
     }
 }
