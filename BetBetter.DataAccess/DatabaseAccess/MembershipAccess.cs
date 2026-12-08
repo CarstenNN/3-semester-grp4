@@ -23,7 +23,7 @@ namespace BetBetter.DataAccess.DatabaseAccess
             {
                 await con.OpenAsync();
 
-                using (SqlTransaction transaction = con.BeginTransaction(System.Data.IsolationLevel.RepeatableRead))
+                using (SqlTransaction transaction = con.BeginTransaction(System.Data.IsolationLevel.ReadUncommitted))
                 {
                     try
                     {
