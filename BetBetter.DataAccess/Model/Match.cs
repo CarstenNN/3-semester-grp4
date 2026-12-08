@@ -12,6 +12,10 @@ namespace BetBetter.DataAccess.Model
 
         public int Team2Id { get; set; }
 
+        public string HomeTeam { get; set; } = string.Empty;
+
+        public string AwayTeam { get; set; } = string.Empty;
+
         public DateTime Kickoff { get; set; }
 
         public decimal Odds1 { get; set; }

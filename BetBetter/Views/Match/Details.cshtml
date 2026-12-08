@@ -1,0 +1,116 @@
+﻿@model BetBetter.MVC.Model.Match
+
+@{
+    ViewData["Title"] = "Kampdetaljer";
+}
+
+<h1>Kampdetaljer</h1>
+
+<h3>@Model.HomeTeam - @Model.AwayTeam</h3>
+
+<p>Kampstart: @Model.Kickoff.ToString("dd-MM-yyyy HH:mm")</p>
+
+<table class="table table-bordered text-center">
+    <thead>
+        <tr>
+            <th>1 - Hjemmesejr</th>
+            <th>X - Uafgjort</th>
+            <th>2 - Udesejr</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>@Model.Odds1.ToString("F2")</td>
+            <td>@Model.OddsX.ToString("F2")</td>
+            <td>@Model.Odds2.ToString("F2")</td>
+        </tr>
+        <tr>
+            <td>
+                <form asp-controller="Betting"
+                      asp-action="Create"
+                      method="post">
+
+                    <input type="hidden" name="MatchId"
+                           value="@Model.Id" />
+
+                    <input type="hidden" name="Selection"
+                           value="1" />
+
+                    <input type="hidden" name="OddsAtPlacement"
+                           value="@Model.Odds1" />
+
+                    <label>Indsats (kr.)</label>
+
+                    <input type="text" name="Amount"
+                           inputmode="decimal"
+                           class="form-control mb-2"
+                           required />
+
+                    <button type="submit" class="btn btn-primary">
+                        Placér bet
+                    </button>
+                </form>
+            </td>
+
+            <td>
+                <form asp-controller="Betting"
+                      asp-action="Create"
+                      method="post">
+
+                    <input type="hidden" name="MatchId"
+                           value="@Model.Id" />
+
+                    <input type="hidden" name="Selection"
+                           value="X" />
+
+                    <input type="hidden" name="OddsAtPlacement"
+                           value="@Model.OddsX" />
+
+                    <label>Indsats (kr.)</label>
+
+                    <input type="text" name="Amount"
+                           inputmode="decimal"
+                           class="form-control mb-2"
+                           required />
+
+                    <button type="submit" class="btn btn-primary">
+                        Placér bet
+                    </button>
+                </form>
+            </td>
+
+            <td>
+                <form asp-controller="Betting"
+                      asp-action="Create"
+                      method="post">
+
+                    <input type="hidden" name="MatchId"
+                           value="@Model.Id" />
+
+                    <input type="hidden" name="Selection"
+                           value="2" />
+
+                    <input type="hidden" name="OddsAtPlacement"
+                           value="@Model.Odds2" />
+
+                    <label>Indsats (kr.)</label>
+
+                    <input type="text" name="Amount"
+                           inputmode="decimal"
+                           class="form-control mb-2"
+                           required />
+
+                    <button type="submit" class="btn btn-primary">
+                        Placér bet
+                    </button>
+                </form>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+<a asp-controller="Match"
+   asp-action="Index"
+   class="btn btn-secondary">
+    Tilbage til kampoversigten
+</a>
