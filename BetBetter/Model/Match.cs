@@ -4,7 +4,7 @@
     {
         // Da vi primært håndtere repræsentation af data og ikke forretningslogic
         // så har vi valgt at bruge en implicit parameterløs constructor i vores Models
-        public int id { get; set; }
+        public int Id { get; set; }
         public int Team1Id { get; set; }
         public int Team2Id { get; set; }
         public DateTime Kickoff { get; set; }

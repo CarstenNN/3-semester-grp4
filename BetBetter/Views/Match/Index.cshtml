@@ -1,0 +1,50 @@
+﻿@model IEnumerable<BetBetter.MVC.Model.Match>
+
+@{
+    ViewData["Title"] = "Kampe";
+}
+
+<h1>Kampe og odds</h1>
+
+@if (!Model.Any())
+{
+    <p>Der er ingen tilgængelige kampe.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Hjemmehold</th>
+                <th>Udehold</th>
+                <th>Kampstart</th>
+                <th>1</th>
+                <th>X</th>
+                <th>2</th>
+                <th></th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var match in Model)
+            {
+                <tr>
+                    <td>@match.Team1Id</td>
+                    <td>@match.Team2Id</td>
+                    <td>@match.Kickoff.ToString("dd-MM-yyyy HH:mm")</td>
+                    <td>@match.Odds1.ToString("F2")</td>
+                    <td>@match.OddsX.ToString("F2")</td>
+                    <td>@match.Odds2.ToString("F2")</td>
+                    <td>
+                        <a asp-controller="Match"
+                           asp-action="Details"
+                           asp-route-id="@match.Id"
+                           class="btn btn-primary">
+                            Se kamp
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

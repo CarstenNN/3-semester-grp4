@@ -7,7 +7,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.ConstrainedExecution;
 using System.Text;
-using Dapper;
 
 namespace BetBetter.DataAccess.DatabaseAccess
 {

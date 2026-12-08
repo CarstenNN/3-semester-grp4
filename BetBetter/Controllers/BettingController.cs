@@ -1,83 +1,42 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using BetBetter.MVC.BusinessLogic;
+using BetBetter.MVC.Model;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BetBetter.MVC.Controllers
 {
     public class BettingController : Controller
     {
-        // GET: BettingController
-        public ActionResult Index()
+        private readonly IBetLogic _betLogic;
+
+        public BettingController(IBetLogic betLogic)
         {
-            return View();
+            _betLogic = betLogic;
         }
 
-        // GET: BettingController/Details/5
-        public ActionResult Details(int id)
-        {
-            return View();
-        }
-
-        // GET: BettingController/Create
-        public ActionResult Create()
-        {
-            return View();
-        }
-
-        // POST: BettingController/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Create(IFormCollection collection)
+        public async Task<IActionResult> Create(Bet newBet)
         {
-            try
-            {
-                return RedirectToAction(nameof(Index));
-            }
-            catch
-            {
-                return View();
-            }
-        }
+            int? accountId = HttpContext.Session.GetInt32("AccountId");
 
-        // GET: BettingController/Edit/5
-        public ActionResult Edit(int id)
-        {
-            return View();
-        }
+            if (accountId == null)
+            {
+                return RedirectToAction("Index", "Home");
+            }
 
-        // POST: BettingController/Edit/5
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Edit(int id, IFormCollection collection)
-        {
-            try
-            {
-                return RedirectToAction(nameof(Index));
-            }
-            catch
-            {
-                return View();
-            }
-        }
+            newBet.AccountId = accountId.Value;
 
-        // GET: BettingController/Delete/5
-        public ActionResult Delete(int id)
-        {
-            return View();
-        }
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
 
-        // POST: BettingController/Delete/5
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Delete(int id, IFormCollection collection)
-        {
-            try
-            {
-                return RedirectToAction(nameof(Index));
-            }
-            catch
-            {
-                return View();
-            }
+            int betId = await _betLogic.CreateBetAsync(newBet);
+
+            TempData["SuccessMessage"] =
+                $"Dit bet er oprettet med ID: {betId}";
+            
+            return RedirectToAction("Index", "Match");  // Omdirigerer brugeren til en anden Controller. Brugeren kan opdaterer siden uden POST-request sendes igen.
         }
     }
 }
