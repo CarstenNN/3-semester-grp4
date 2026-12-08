@@ -1,4 +1,4 @@
-using BetBetter.Models;
+using BetBetter.MVC.Model;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 

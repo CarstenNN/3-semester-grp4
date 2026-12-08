@@ -1,4 +1,4 @@
-namespace BetBetter.Models
+namespace BetBetter.MVC.Model
 {
     public class ErrorViewModel
     {
