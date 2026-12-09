@@ -23,7 +23,8 @@ namespace BetBetter.DataAccess.DatabaseAccess
             {
                 await con.OpenAsync();
 
-                using (SqlTransaction transaction = con.BeginTransaction(System.Data.IsolationLevel.ReadUncommitted))
+                // Gøres optimistsk, da vi lader logik løse problemet, hvis det sker. Gøres med vores betingede update
+                using (SqlTransaction transaction = con.BeginTransaction())
                 {
                     try
                     {
