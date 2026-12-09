@@ -45,6 +45,7 @@ namespace BetBetter.DataAccess.DatabaseAccess
                             transaction.Rollback();
                             return false;
                         }
+
                         if (currentGroupId != null)
                         {
                             // Accounten er allerede medlem af en bettinggruppe

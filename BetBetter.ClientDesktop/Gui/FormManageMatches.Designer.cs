@@ -20,60 +20,60 @@ namespace BetBetter.ClientDesktop.Gui
 
         private void InitializeComponent()
         {
-            _buttonRefresh = new System.Windows.Forms.Button();
-            _buttonEditMatch = new System.Windows.Forms.Button();
-            _listBoxMatches = new System.Windows.Forms.ListBox();
-            _labelStatus = new System.Windows.Forms.Label();
+            _buttonRefresh = new Button();
+            _buttonEditMatch = new Button();
+            _listBoxMatches = new ListBox();
+            _labelStatus = new Label();
             SuspendLayout();
-            //
+            // 
             // _buttonRefresh
-            //
-            _buttonRefresh.Location = new System.Drawing.Point(20, 20);
+            // 
+            _buttonRefresh.Location = new Point(20, 20);
             _buttonRefresh.Name = "_buttonRefresh";
-            _buttonRefresh.Size = new System.Drawing.Size(140, 34);
+            _buttonRefresh.Size = new Size(140, 34);
             _buttonRefresh.TabIndex = 0;
             _buttonRefresh.Text = "Get Matches";
             _buttonRefresh.UseVisualStyleBackColor = true;
             _buttonRefresh.Click += buttonRefresh_Click;
-            //
+            // 
             // _buttonEditMatch
-            //
-            _buttonEditMatch.Location = new System.Drawing.Point(175, 20);
+            // 
+            _buttonEditMatch.Location = new Point(175, 20);
             _buttonEditMatch.Name = "_buttonEditMatch";
-            _buttonEditMatch.Size = new System.Drawing.Size(140, 34);
+            _buttonEditMatch.Size = new Size(140, 34);
             _buttonEditMatch.TabIndex = 1;
-            _buttonEditMatch.Text = "Ret en kamp";
+            _buttonEditMatch.Text = "Edit Match";
             _buttonEditMatch.UseVisualStyleBackColor = true;
             _buttonEditMatch.Click += buttonEditMatch_Click;
-            //
+            // 
             // _listBoxMatches
-            //
+            // 
             _listBoxMatches.FormattingEnabled = true;
             _listBoxMatches.HorizontalScrollbar = true;
-            _listBoxMatches.Location = new System.Drawing.Point(20, 70);
+            _listBoxMatches.Location = new Point(20, 70);
             _listBoxMatches.Name = "_listBoxMatches";
-            _listBoxMatches.Size = new System.Drawing.Size(700, 280);
+            _listBoxMatches.Size = new Size(700, 279);
             _listBoxMatches.TabIndex = 2;
-            //
+            // 
             // _labelStatus
-            //
+            // 
             _labelStatus.AutoSize = true;
-            _labelStatus.Location = new System.Drawing.Point(20, 370);
+            _labelStatus.Location = new Point(20, 370);
             _labelStatus.Name = "_labelStatus";
-            _labelStatus.Size = new System.Drawing.Size(0, 25);
+            _labelStatus.Size = new Size(0, 25);
             _labelStatus.TabIndex = 3;
-            //
+            // 
             // FormManageMatches
-            //
-            AutoScaleDimensions = new System.Drawing.SizeF(10F, 25F);
-            AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            ClientSize = new System.Drawing.Size(760, 430);
+            // 
+            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(760, 430);
             Controls.Add(_labelStatus);
             Controls.Add(_listBoxMatches);
             Controls.Add(_buttonEditMatch);
             Controls.Add(_buttonRefresh);
             Name = "FormManageMatches";
-            StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
+            StartPosition = FormStartPosition.CenterParent;
             Text = "Manage Matches";
             ResumeLayout(false);
             PerformLayout();

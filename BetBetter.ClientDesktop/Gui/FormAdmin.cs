@@ -25,7 +25,7 @@ namespace BetBetter.ClientDesktop.Gui
             _membershipLogic = new MembershipLogic();
         }
 
-        private async void buttonAccountsAll_Click(object sender, EventArgs e)
+        private async void ButtonAccountsAll_Click(object sender, EventArgs e)
         {
             string processText;
             listBoxAccounts.Items.Clear();
@@ -55,7 +55,7 @@ namespace BetBetter.ClientDesktop.Gui
             labelProcess1.Text = processText;
         }
 
-        private async void buttonBettingGroupsAll_Click(object sender, EventArgs e)
+        private async void ButtonBettingGroupsAll_Click(object sender, EventArgs e)
         {
             string processText;
             listBoxBettingGroups.Items.Clear();

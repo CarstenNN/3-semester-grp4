@@ -79,7 +79,7 @@
             buttonAccountsAll.TabIndex = 0;
             buttonAccountsAll.Text = "Get Accounts";
             buttonAccountsAll.UseVisualStyleBackColor = true;
-            buttonAccountsAll.Click += buttonAccountsAll_Click;
+            buttonAccountsAll.Click += ButtonAccountsAll_Click;
             // 
             // groupBox2
             // 
@@ -109,7 +109,7 @@
             buttonBettingGroupsAll.TabIndex = 1;
             buttonBettingGroupsAll.Text = "Get Groups";
             buttonBettingGroupsAll.UseVisualStyleBackColor = true;
-            buttonBettingGroupsAll.Click += buttonBettingGroupsAll_Click;
+            buttonBettingGroupsAll.Click += ButtonBettingGroupsAll_Click;
             // 
             // listBoxBettingGroups
             // 

@@ -28,7 +28,7 @@ namespace BetBetter.DataAccess.Test
         {
             // Arrange
             int accountId = 1;
-            int bettingGroupId = 1;
+            int bettingGroupId = 1007;
 
             // Act
             _membershipAccess.JoinBettingGroupAsync(accountId, bettingGroupId);

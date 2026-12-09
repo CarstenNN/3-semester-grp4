@@ -5,14 +5,14 @@
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development"
       },
-      "launchBrowser": false,
+      "launchBrowser": true,
       "launchUrl": "Swagger",
       "dotnetRunMessages": true,
       "applicationUrl": "http://localhost:5167"
     },
     "https": {
       "commandName": "Project",
-      "launchBrowser": false,
+      "launchBrowser": true,
       "launchUrl": "Swagger",
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development"
