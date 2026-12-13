@@ -1,0 +1,84 @@
+﻿@model BetBetter.MVC.Model.Account
+
+@{
+    ViewData["Title"] = "Min konto";
+}
+
+<h1>Min konto</h1>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success" role="alert">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+<h3>@Model.Firstname @Model.Lastname</h3>
+
+<p>Email: @Model.Email</p>
+
+<h4>Saldo</h4>
+
+<p>@Model.Balance.ToString("F2") kr.</p>
+
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+
+        <h4>Indbetaling</h4>
+
+        <form asp-controller="Transaction"
+              asp-action="Deposit"
+              method="post">
+
+            <label for="depositAmount">Beløb (kr.)</label>
+
+            <input type="text"
+                   id="depositAmount"
+                   name="Amount"
+                   inputmode="decimal"
+                   class="form-control mb-2"
+                   required />
+
+            <button type="submit" class="btn btn-primary">
+                Indbetal
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="col-md-6">
+
+        <h4>Udbetaling</h4>
+
+        <form asp-controller="Transaction"
+              asp-action="Withdraw"
+              method="post">
+
+            <label for="withdrawAmount">Beløb (kr.)</label>
+
+            <input type="text"
+                   id="withdrawAmount"
+                   name="Amount"
+                   inputmode="decimal"
+                   class="form-control mb-2"
+                   required />
+
+            <button type="submit" class="btn btn-primary">
+                Udbetal
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+<hr />
+
+<a asp-controller="Match"
+   asp-action="Index"
+   class="btn btn-primary">
+    Se kampe
+</a>

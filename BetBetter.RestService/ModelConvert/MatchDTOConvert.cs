@@ -7,7 +7,7 @@ namespace BetBetter.RestService.ModelConvert
     {
         public static IEnumerable<MatchDTO>? GetMatchDTOCollection(IEnumerable<Match> inMatches, bool withId)
         {
-            List<MatchDTO?>? matchDTOCollection = null;
+            List<MatchDTO>? matchDTOCollection = null; // Har ændret fra List<MatchDTO?>? så elementerne i samlingen ikke må være null
             if (inMatches is not null && inMatches.Any())
             {
                 matchDTOCollection = [];
@@ -17,7 +17,10 @@ namespace BetBetter.RestService.ModelConvert
                     if (match is not null)
                     {
                         tempDTO = ModelConvert.MatchDTOConvert.ConvertToMatchDTO(match, withId);
-                        matchDTOCollection.Add(tempDTO);
+                        if (tempDTO != null)
+                        {
+                            matchDTOCollection.Add(tempDTO); // Har lavet en null-kontrol i inden tempDTO tilføjes. Dette Eliminerede CS8619 warning.
+                        }
                     }
                 }
             }
@@ -37,6 +40,9 @@ namespace BetBetter.RestService.ModelConvert
                 {
                     aMatchDTO = new MatchDTO(inMatch.Team1Id, inMatch.Team2Id, inMatch.Kickoff, inMatch.Odds1, inMatch.OddsX, inMatch.Odds2, inMatch.FinalResult);
                 }
+                
+                aMatchDTO.HomeTeam = inMatch.HomeTeam; // Implementeret i forbindelse med hold visning i WebClient
+                aMatchDTO.AwayTeam = inMatch.AwayTeam; // Implementeret i forbindelse med hold visning i WebClient
             }
             return aMatchDTO;
         }

@@ -3,6 +3,27 @@
 }
 
 <div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+    <h1 class="display-4">Velkommen til BetBetter</h1>
+
+    <p>Vælg en bruger for at fortsætte.</p>
+
+    <form asp-controller="Home"
+          asp-action="SelectAccount"
+          method="post">
+
+        <button type="submit"
+                name="accountId"
+                value="1"
+                class="btn btn-primary">
+            Bruger 1
+        </button>
+
+        <button type="submit"
+                name="accountId"
+                value="2"
+                class="btn btn-primary">
+            Bruger 2
+        </button>
+
+    </form>
 </div>
