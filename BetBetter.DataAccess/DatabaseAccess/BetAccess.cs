@@ -37,7 +37,8 @@ namespace BetBetter.DataAccess.DatabaseAccess
             {
                 await con.OpenAsync();
 
-                using (SqlTransaction transaction = (SqlTransaction) await con.BeginTransactionAsync(IsolationLevel.RepeatableRead))
+                using (SqlTransaction transaction = (SqlTransaction) 
+                    await con.BeginTransactionAsync(IsolationLevel.ReadCommitted))
                 {
                     try
                     {
@@ -48,7 +49,8 @@ namespace BetBetter.DataAccess.DatabaseAccess
 
                         decimal selectedOdds;
 
-                        using (SqlCommand matchCommand = new(matchQuery, con, transaction))
+                        using (SqlCommand matchCommand = 
+                            new(matchQuery, con, transaction))
                         {
                             matchCommand.Parameters.AddWithValue("@matchId", newBet.MatchId);
 

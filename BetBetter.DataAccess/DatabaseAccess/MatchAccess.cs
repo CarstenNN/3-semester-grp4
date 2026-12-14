@@ -19,7 +19,14 @@ namespace BetBetter.DataAccess.DatabaseAccess
         {
             using (SqlConnection con = new(_connectionString))
             {
-                string queryString = "SELECT * FROM Match";
+                //string queryString = "SELECT * FROM Match";
+                string queryString = @"
+                    SELECT m.*,
+                           t1.teamname AS HomeTeam,
+                           t2.teamname AS AwayTeam
+                    FROM [Match] m
+                    INNER JOIN Team t1 ON m.team1Id = t1.id
+                    INNER JOIN Team t2 ON m.team2Id = t2.id";
                 return con.Query<Match>(queryString).ToList();
 
             }
@@ -29,7 +36,15 @@ namespace BetBetter.DataAccess.DatabaseAccess
         {
             using (SqlConnection con = new(_connectionString))
             {
-                string queryString = "Select * from Match where id = @id";
+                //string queryString = "Select * from Match where id = @id";
+                string queryString = @"
+                    SELECT m.*,
+                           t1.teamname AS HomeTeam,
+                           t2.teamname AS AwayTeam
+                    FROM [Match] m
+                    INNER JOIN Team t1 ON m.team1Id = t1.id
+                    INNER JOIN Team t2 ON m.team2Id = t2.id
+                    WHERE m.id = @id";
                 return con.Query<Match>(queryString, new { id = targetId }).FirstOrDefault();
             }
         }

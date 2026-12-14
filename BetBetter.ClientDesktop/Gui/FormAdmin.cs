@@ -90,29 +90,5 @@ namespace BetBetter.ClientDesktop.Gui
             using FormManageMatches manageMatchesForm = new();
             manageMatchesForm.ShowDialog(this);
         }
-
-        private async void ButtonTestDemo_Click(object sender, EventArgs e)
-        {
-            listBoxDemoResult.Items.Clear();
-            int groupId = 1007;
-
-            // Begge kald startes uden at vente på hinanden
-            Task<bool> userA = TryJoinAsync("Anders", 3, groupId);
-            Task<bool> userB = TryJoinAsync("Emma", 4, groupId);
-
-            await Task.WhenAll(userA, userB);
-
-            listBoxDemoResult.Items.Add("Færdig");
-        }
-
-        private async Task<bool> TryJoinAsync(string name, int accountId, int groupId)
-        {
-            bool success = await _membershipLogic.JoinBettingGroupAsync(accountId, groupId);
-
-            listBoxDemoResult.Items.Add(
-                $"{name}: " + (success ? "Fik pladsen" : "Gruppen er fuld"));
-
-            return success;
-        }
     }
 }

@@ -1,0 +1,74 @@
+﻿@model IEnumerable<BetBetter.MVC.Model.BettingGroup>
+
+@{
+    ViewData["Title"] = "Bettinggrupper";
+}
+
+<h1>Bettinggrupper</h1>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success" role="alert">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger" role="alert">
+        @TempData["ErrorMessage"]
+    </div>
+}
+
+@if (!Model.Any())
+{
+    <p>Der er ingen tilgængelige bettinggrupper.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Gruppenavn</th>
+                <th>Medlemmer</th>
+                <th>Maks. medlemmer</th>
+                <th>Ledige pladser</th>
+                <th>Tilmelding</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var group in Model)
+            {
+                <tr>
+                    <td>@group.GroupName</td>
+                    <td>@group.MembersCount</td>
+                    <td>@group.MaxMembers</td>
+                    <td>@(group.MaxMembers - group.MembersCount)</td>
+                    <td>
+                        @if (group.MembersCount < group.MaxMembers)
+                        {
+                            <form asp-controller="BettingGroup"
+                                  asp-action="Join"
+                                  method="post">
+
+                                <input type="hidden"
+                                       name="BettingGroupId"
+                                       value="@group.Id" />
+
+                                <button type="submit" class="btn btn-primary">
+                                    Tilmeld
+                                </button>
+                            </form>
+                        }
+                        else
+                        {
+                            <button class="btn btn-secondary" disabled>
+                                Gruppen er fyldt
+                            </button>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
