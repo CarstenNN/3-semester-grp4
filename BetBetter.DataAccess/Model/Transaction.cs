@@ -1,13 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Text;
-
-namespace BetBetter.DataAccess.Model
+﻿namespace BetBetter.DataAccess.Model
 {
-
-
-
     public class Transaction
     {
 
@@ -29,9 +21,7 @@ namespace BetBetter.DataAccess.Model
 
 
         public Transaction ()
-        {
-
-        }
+        {}
 
         public Transaction (int inAccountId, decimal inAmount, TransactionType inType)
         {

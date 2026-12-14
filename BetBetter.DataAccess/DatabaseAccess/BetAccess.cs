@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Data;
+﻿using System.Data;
 using BetBetter.DataAccess.DatabaseAccess.Interfaces;
 using BetBetter.DataAccess.Model;
 using Microsoft.Data.SqlClient;

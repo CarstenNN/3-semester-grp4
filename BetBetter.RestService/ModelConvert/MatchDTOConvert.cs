@@ -5,7 +5,7 @@ namespace BetBetter.RestService.ModelConvert
 {
     public static class MatchDTOConvert
     {
-        public static IEnumerable<MatchDTO>? GetMatchDTOCollection(IEnumerable<Match> inMatches, bool withId)
+        public static IEnumerable<MatchDTO?>? GetMatchDTOCollection(IEnumerable<Match> inMatches, bool withId)
         {
             List<MatchDTO?>? matchDTOCollection = null;
             if (inMatches is not null && inMatches.Any())
@@ -16,7 +16,7 @@ namespace BetBetter.RestService.ModelConvert
                 {
                     if (match is not null)
                     {
-                        tempDTO = ModelConvert.MatchDTOConvert.ConvertToMatchDTO(match, withId);
+                        tempDTO = MatchDTOConvert.ConvertToMatchDTO(match, withId);
                         matchDTOCollection.Add(tempDTO);
                     }
                 }

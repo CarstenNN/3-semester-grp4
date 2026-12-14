@@ -70,7 +70,7 @@ namespace BetBetter.RestService.BusinessLogic
 
             if (updatedMatch.Odds1 <= 1 || updatedMatch.OddsX <= 1 || updatedMatch.Odds2 <= 1)
             {
-                throw new ArgumentException("Odds must be greater than 1"); // Vi skal jo vinde nogle penge
+                throw new ArgumentException("Odds must be greater than 1");
             }
 
             return _matchAccess.UpdateMatch(ModelConvert.MatchDTOConvert.ConvertToMatch(updatedMatch));

@@ -1,8 +1,5 @@
 ﻿using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
-using System;
-using System.Collections.Generic;
-using System.Text;
 using Dapper;
 using BetBetter.DataAccess.DatabaseAccess.Interfaces;
 
@@ -130,10 +127,12 @@ namespace BetBetter.DataAccess.DatabaseAccess
 
                         if (rowsAffected == 0)
                         {
+                            transaction.Rollback();
                             throw new ArgumentException("Account not found or not a member of any betting group.");
                         }
 
                         transaction.Commit();
+
                     }
                     catch (Exception)
                     {

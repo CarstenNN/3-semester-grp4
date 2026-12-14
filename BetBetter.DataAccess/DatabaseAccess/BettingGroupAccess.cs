@@ -1,9 +1,6 @@
 ﻿using BetBetter.DataAccess.Model;
-using System;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
-using System.Collections.Generic;
-using System.Text;
 using Dapper;
 using BetBetter.DataAccess.DatabaseAccess.Interfaces;
 

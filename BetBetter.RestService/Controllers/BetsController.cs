@@ -48,7 +48,5 @@ namespace BetBetter.RestService.Controllers
 
             return foundReturn;
         }
-
-
     }
 }
