@@ -13,6 +13,10 @@ builder.Services.AddScoped<IBetLogic, BetLogic>();
 builder.Services.AddScoped<IBetServiceAccess, BetServiceAccess>();
 builder.Services.AddScoped<ITransactionLogic, TransactionLogic>();
 builder.Services.AddScoped<ITransactionServiceAccess, TransactionServiceAccess>();
+builder.Services.AddScoped<IBettingGroupLogic, BettingGroupLogic>();
+builder.Services.AddScoped<IBettingGroupServiceAccess, BettingGroupServiceAccess>();
+builder.Services.AddScoped<IMembershipLogic, MembershipLogic>();
+builder.Services.AddScoped<IMembershipServiceAccess, MembershipServiceAccess>();
 builder.Services.AddDistributedMemoryCache();  // Registrerer en cache, som gør det muligt at gemme sessionsdata i serverens RAM. Bruges i forbindelse med simulering af Login.
 builder.Services.AddSession(); // Registrerer de services vi skal brug for at håndtere Session State. Bruges i forbindelse med simulering af Login.
 

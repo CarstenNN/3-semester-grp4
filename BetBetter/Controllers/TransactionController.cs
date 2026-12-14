@@ -47,7 +47,14 @@ namespace BetBetter.MVC.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Withdraw(Transaction newTransaction)
         {
-            newTransaction.AccountId = 1;
+            int? accountId = HttpContext.Session.GetInt32("AccountId");
+
+            if (accountId == null)
+            {
+                return RedirectToAction("Index", "Home");
+            }
+
+            newTransaction.AccountId = accountId.Value;
 
             if (!ModelState.IsValid)
             {

@@ -23,10 +23,14 @@ namespace BetBetter.ServiceAccess
         // Ved at bruge System.Net.Http.Json til automatisk at konverterer til JSON kan vi i stedet sende objektet.
         // Vi bruger den Generisk type T, compileren udleder selv typen udfra de parameter vi sender med
         // Metoden kan genbruges til alle typer.
-        public async Task<HttpResponseMessage> CallServicePostAsync<T>(
-            string url, T data)
+        public async Task<HttpResponseMessage> CallServicePostAsync<T>(string url, T data)
         {
             return await _httpEnabler.PostAsJsonAsync(BaseUrl + url, data);
+        }
+
+        public async Task<HttpResponseMessage> CallServicePutAsync<T>(string url, T data)
+        {
+            return await _httpEnabler.PutAsJsonAsync(BaseUrl + url, data);
         }
     }
 }
