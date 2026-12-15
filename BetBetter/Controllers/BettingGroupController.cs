@@ -30,7 +30,7 @@ namespace BetBetter.MVC.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Join(JoinBettingGroup newMembership)
         {
-            int? accountId = HttpContext.Session.GetInt32("accountId");
+            int? accountId = HttpContext.Session.GetInt32("AccountId");
 
             if (accountId == null)
             {

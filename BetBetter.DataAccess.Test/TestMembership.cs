@@ -24,14 +24,14 @@ namespace BetBetter.DataAccess.Test
         }
 
         [Fact]
-        public void JoinBettingGroup_Test()
+        public async Task JoinBettingGroup_Test()
         {
             // Arrange
             int accountId = 1;
             int bettingGroupId = 1007;
 
             // Act
-            _membershipAccess.JoinBettingGroupAsync(accountId, bettingGroupId);
+            await _membershipAccess.JoinBettingGroupAsync(accountId, bettingGroupId);
             Account? foundAccount = _accountAccess.GetAccountById(accountId);
 
             // Assert
@@ -40,11 +40,11 @@ namespace BetBetter.DataAccess.Test
         }
 
         [Fact]
-        public void LeaveBettingGroup_Test()
+        public async Task LeaveBettingGroup_Test()
         {
             // Arrange
             int accountId = 1;
-            _membershipAccess.JoinBettingGroupAsync(accountId, 1);
+            await _membershipAccess.JoinBettingGroupAsync(accountId, 1);
 
             // Act
             _membershipAccess.LeaveBettingGroup(accountId);
