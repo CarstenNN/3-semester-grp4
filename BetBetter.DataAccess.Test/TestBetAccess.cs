@@ -12,12 +12,14 @@ namespace BetBetter.DataAccess.Test
         private readonly IConfiguration _inConfig;
         private readonly BetAccess _betAccess;
         private readonly AccountAccess _accountAccess;
+        private readonly TestDataHelper _testDataHelper; //Hjælpeklasse til forberedelse af testdata
 
         public TestBetAccess()
         {
             _inConfig = ConfigurationHelper.GetIConfigurationRoot();
             _betAccess = new BetAccess(_inConfig);
             _accountAccess = new AccountAccess(_inConfig);
+            _testDataHelper = new TestDataHelper(_inConfig);
         }
 
         // Tester om der returneres gyldigt betId efter skrivning til Databasen
@@ -25,6 +27,9 @@ namespace BetBetter.DataAccess.Test
         public async Task CreateBet_ValidBet_ReturnsId()
         {
             // Arrange
+            await _testDataHelper.ResetAccountBalanceAsync(1, 1000.00m);
+            await _testDataHelper.ResetMatchAsync(1, DateTime.Now.AddDays(1), 3.20m);
+
             int accountId = 1;
             int matchId = 1;
             decimal amount = 10.00m;
@@ -45,6 +50,9 @@ namespace BetBetter.DataAccess.Test
         public async Task CreateBet_ChangedOdds_ThrowsException()
         {
             // Arrange
+            await _testDataHelper.ResetAccountBalanceAsync(1, 1000.00m);
+            await _testDataHelper.ResetMatchAsync(1, DateTime.Now.AddDays(1), 3.20m);
+
             int accountId = 1;
             int matchId = 1;
             decimal amount = 10.00m;
@@ -66,6 +74,9 @@ namespace BetBetter.DataAccess.Test
         public async Task CreateBet_ValidBet_DecreasesBalance()
         {
             // Arrange
+            await _testDataHelper.ResetAccountBalanceAsync(1, 1000.00m);
+            await _testDataHelper.ResetMatchAsync(1, DateTime.Now.AddDays(1), 3.20m);
+
             int accountId = 1;
             int matchId = 1;
             decimal amount = 10.00m;
@@ -97,6 +108,9 @@ namespace BetBetter.DataAccess.Test
         public async Task CreateBet_ChangedOdds_BalanceUnchanged()
         {
             // Arrange
+            await _testDataHelper.ResetAccountBalanceAsync(1, 1000.00m);
+            await _testDataHelper.ResetMatchAsync(1, DateTime.Now.AddDays(1), 3.20m);
+
             int accountId = 1;
             int matchId = 1;
             decimal amount = 10.00m;
@@ -130,6 +144,9 @@ namespace BetBetter.DataAccess.Test
         public async Task CreateBet_InsufficientBalance_ThrowsException()
         {
             // Arrange
+            await _testDataHelper.ResetAccountBalanceAsync(1, 1000.00m);
+            await _testDataHelper.ResetMatchAsync(1, DateTime.Now.AddDays(1), 3.20m);
+
             int accountId = 1;
             int matchId = 1;
             decimal oddsAtPlacement = 3.20m;
@@ -162,6 +179,9 @@ namespace BetBetter.DataAccess.Test
         public async Task CreateBet_MatchStarted_ThrowsException()
         {
             // Arrange
+            await _testDataHelper.ResetAccountBalanceAsync(1, 1000.00m);
+            await _testDataHelper.ResetMatchAsync(2, DateTime.Now.AddDays(-1), 3.20m);
+
             int accountId = 1;
             int matchId = 2;
             decimal amount = 10.00m;
@@ -195,6 +215,8 @@ namespace BetBetter.DataAccess.Test
         public async Task CreateBet_MatchNotFound_ThrowsException()
         {
             // Arrange
+            await _testDataHelper.ResetAccountBalanceAsync(1, 1000.00m);
+
             int accountId = 1;
             int matchId = 999999;
             decimal amount = 10.00m;
@@ -263,6 +285,9 @@ namespace BetBetter.DataAccess.Test
         public async Task CreateBet_ConcurrentBets_PreventsNegativeBalance()
         {
             // Arrange
+            await _testDataHelper.ResetAccountBalanceAsync(4, 100.00m);
+            await _testDataHelper.ResetMatchAsync(1, DateTime.Now.AddDays(1), 3.20m);
+
             int accountId = 4;
             int matchId = 1;
             decimal amount = 75.00m;

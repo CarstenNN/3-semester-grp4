@@ -14,6 +14,7 @@ namespace BetBetter.DataAccess.Test
         private readonly IConfiguration _inConfig;
         private readonly ITransactionAccess _transactionAccess;
         private readonly IAccountAccess _accountAccess;
+        private readonly TestDataHelper _testDataHelper; //Hjælpeklasse til forberedelse af testdata
 
         public TestTransactionAccess()
         {
@@ -21,6 +22,7 @@ namespace BetBetter.DataAccess.Test
 
             _transactionAccess = new TransactionAccess(_inConfig);
             _accountAccess = new AccountAccess(_inConfig);
+            _testDataHelper = new TestDataHelper(_inConfig);
         }
 
         //Tester deposit transaction, opdatering af balance og retunering af transaktionsId
@@ -29,6 +31,7 @@ namespace BetBetter.DataAccess.Test
         {
 
             // Arrange 
+            await _testDataHelper.ResetAccountBalanceAsync(1, 1000.00m);
             int accountId = 1;
             decimal amount = 100m;
 
@@ -61,6 +64,7 @@ namespace BetBetter.DataAccess.Test
         {
 
             // Arrange
+            await _testDataHelper.ResetAccountBalanceAsync(1, 1000.00m);
             int accountId = 1;
             decimal amount = 50.00m;
 
@@ -95,6 +99,7 @@ namespace BetBetter.DataAccess.Test
         public async Task Withdraw_InsufficientBalance_ThrowsException()
         {
             // Arrange
+            await _testDataHelper.ResetAccountBalanceAsync(1, 1000.00m);
             int accountId = 1;
 
             Account? accountBefore = _accountAccess.GetAccountById(accountId);
@@ -123,6 +128,7 @@ namespace BetBetter.DataAccess.Test
         public async Task Withdraw_ExactBalance_UpdatesBalanceToZero()
         {
             // Arrange
+            await _testDataHelper.ResetAccountBalanceAsync(1, 1000.00m);
             int accountId = 1;
 
             Account? accountBefore = _accountAccess.GetAccountById(accountId);
