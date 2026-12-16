@@ -5,8 +5,8 @@ namespace BetBetter.DataAccess.Test
 {
     internal class TestDataHelper
     {
-        // Dette er et forsøg på en hjælpeklasse der sikre vores tests kan køres om og om igen.
-        // Laves med hjælp fra ChatGPT
+        // Dette er en hjælpeklasse der sikre vores tests kan køres om og om igen,
+        // Lavet med hjælp fra ChatGPT
         private readonly string _connectionString;
 
         public TestDataHelper(IConfiguration inConfig)
@@ -17,6 +17,7 @@ namespace BetBetter.DataAccess.Test
                     "Connectionstring mangler");
         }
 
+        // sætter balance på accountID til given værdi.
         public async Task ResetAccountBalanceAsync(
             int accountId, decimal balance)
         {
@@ -38,6 +39,7 @@ namespace BetBetter.DataAccess.Test
             }
         }
 
+        // Sætter Kick-off og odds1(bruges i test) på matchID til givne værdier.
         public async Task ResetMatchAsync(
             int matchId, DateTime kickoff, decimal odds1)
         {
@@ -60,6 +62,9 @@ namespace BetBetter.DataAccess.Test
             }
         }
 
+        // Fjerner bettingGroupId fra Account og opdatere membersCount.
+        // SET XACT_ABORT ON; sikre at transaktionen afsluttes og rulles tilbage ved fejl.
+        // Lavet med h Chat-GPT.
         public async Task ResetMembershipAsync(int accountId)
         {
             using (SqlConnection con = new(_connectionString))
